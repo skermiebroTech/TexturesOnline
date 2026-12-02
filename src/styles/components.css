@@ -1070,9 +1070,10 @@ input[type='number']::-webkit-outer-spin-button {
   width: min(420px, calc(100vw - 32px));
   pointer-events: none;
 }
-/* when promoted to the top layer (a modal is open) */
+/* when promoted to the top layer (a modal is open): at the top, clear of the dialog's buttons */
 .toast-region[popover] {
-  inset: auto 16px 16px auto;
+  inset: 16px 16px auto auto;
+  flex-direction: column;
   margin: 0;
   padding: 0;
   border: 0;
@@ -1146,10 +1147,14 @@ input[type='number']::-webkit-outer-spin-button {
     align-items: stretch;
     bottom: max(16px, env(safe-area-inset-bottom));
   }
+  .toast-region[popover] {
+    top: max(16px, env(safe-area-inset-top));
+    bottom: auto;
+  }
 }
 /* keep toasts above the editors' bottom tab bar on phones */
 @media (max-width: 720px) {
-  body:has(.editor-layout.has-tabs) .toast-region {
+  body:has(.editor-layout.has-tabs) .toast-region:not([popover]) {
     bottom: calc(76px + env(safe-area-inset-bottom));
   }
 }
