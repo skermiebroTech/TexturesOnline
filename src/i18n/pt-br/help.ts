@@ -194,7 +194,7 @@ export const HELP: HelpText = {
         tabbed(
           'iris',
           [
-            { value: 'iris', label: 'Iris (recomendado)', icon: 'sparkles', content: [steps(IRIS_STEPS)] },
+            { value: 'iris', label: 'Iris (recomendado)', icon: 'gpu', content: [steps(IRIS_STEPS)] },
             {
               value: 'optifine',
               label: 'OptiFine',
@@ -320,7 +320,7 @@ export const HELP: HelpText = {
         p(
           'Sim. Escolha ',
           strong('Mobs'),
-          ' na lista de texturas (Blocks · Items · Mobs · All) ou abra qualquer textura da pasta entity. O mob aparece em 3D e é pintado como um bloco. Use as opções ao lado (variante, idade, cor da lã, profissão etc.) para chegar a cada textura que ele usa; camadas como a lã da ovelha, os olhos brilhantes e as roupas dos aldeões são pintadas nas próprias texturas. Na lista Parts, clique em uma parte para escondê-la e pintar o que ela cobre, clique duas vezes para ver só essa parte, e use Show all para trazer tudo de volta. Os mobs do Bedrock usam os modelos do próprio Bedrock, e as máscaras de tonalidade escondidas nos pixels transparentes são mantidas.',
+          ' na lista de texturas (Blocks / Items / Mobs / All) ou abra qualquer textura da pasta entity. O mob aparece em 3D e é pintado como um bloco. Use as opções ao lado (variante, idade, cor da lã, profissão etc.) para chegar a cada textura que ele usa; camadas como a lã da ovelha, os olhos brilhantes e as roupas dos aldeões são pintadas nas próprias texturas. Na lista Parts, clique em uma parte para escondê-la e pintar o que ela cobre, clique duas vezes para ver só essa parte, e use Show all para trazer tudo de volta. Os mobs do Bedrock usam os modelos do próprio Bedrock, e as máscaras de tonalidade escondidas nos pixels transparentes são mantidas.',
         ),
       ],
     },
@@ -399,7 +399,7 @@ export const HELP: HelpText = {
       id: 'sounds',
       q: 'Posso mudar os sons do meu pack?',
       a: [
-        p('Sim. No editor de texture packs, aperte a nota musical no fim do seletor Blocks · Items · Mobs · All. Procure um som pelo nome ou categoria e aperte play para ouvir. Abra o som e use ', strong('Replace'), ' para trocar um arquivo pelo seu próprio áudio (MP3, WAV, OGG, M4A e outros) ou grave um com o microfone. Arraste as alças na forma de onda para cortar, ajuste o volume ou aperte ', strong('Normalise'), ', e use Reset para voltar ao som do jogo. Os sons substituídos são salvos em Ogg Vorbis e exportados com o pack: no Java vão para ', code('assets/minecraft/sounds'), ' e no Bedrock para ', code('sounds/'), ' com as entradas em ', code('sound_definitions.json'), '.'),
+        p('Sim. No editor de texture packs, aperte a nota musical no fim do seletor Blocks / Items / Mobs / All. Procure um som pelo nome ou categoria e aperte play para ouvir. Abra o som e use ', strong('Replace'), ' para trocar um arquivo pelo seu próprio áudio (MP3, WAV, OGG, M4A e outros) ou grave um com o microfone. Arraste as alças na forma de onda para cortar, ajuste o volume ou aperte ', strong('Normalise'), ', e use Reset para voltar ao som do jogo. Os sons substituídos são salvos em Ogg Vorbis e exportados com o pack: no Java vão para ', code('assets/minecraft/sounds'), ' e no Bedrock para ', code('sounds/'), ' com as entradas em ', code('sound_definitions.json'), '.'),
         p('A gravação só pede acesso ao microfone quando você aperta Start; se estiver bloqueado, libere para este site pelo ícone na barra de endereço. As gravações nunca saem do seu aparelho. Deixe a maioria dos sons em mono para que venham de onde acontecem no mundo, e use estéreo para música e sons de menu. Os sons do Java tocam direto dos servidores da Mojang, que não deixam sites lerem o áudio, então você pode ouvi-los, mas só corta os sons que enviar ou gravar. A edição de sons funciona no Java 1.7.10 ou mais novo e no Bedrock.'),
       ],
     },
@@ -491,7 +491,7 @@ export const HELP: HelpText = {
       q: 'Posso fazer shaders sem mods?',
       a: [
         p(
-          `Sim. No Java 1.17 e mais novos, um pacote de recursos pode mudar os shaders do próprio Minecraft (cor, vinheta, neblina e bloom na ${LATEST}). No Bedrock, um pacote de Visuais Vibrantes muda a iluminação, o céu, a neblina e a água do jogo. Sombras e reflexos de verdade no Java ainda precisam de Iris ou OptiFine. `,
+          `Sim. No Java 1.17 e mais novos, um pacote de recursos pode mudar os shaders do próprio Minecraft (cor, vinheta, neblina e bloom na ${LATEST}). No Bedrock, um pacote de Visuais Vibrantes muda a iluminação, o céu, a neblina e a água do jogo. Sombras do sol e reflexos no Java ainda precisam de Iris ou OptiFine. `,
           link('/guides/make-shaders-without-mods', 'Como funciona'),
           '.',
         ),
@@ -529,7 +529,6 @@ export const HELP: HelpText = {
     allGuides: 'Todos os guias',
   },
   bothEditions: 'Java e Bedrock',
-  eyebrow: 'Guia de instalação e ajuda',
   title: 'Como instalar texture packs, skins e shaders',
   lead: 'Leve suas criações para o Minecraft: guias passo a passo para Java e Bedrock no PC, Mac, celular e console, e respostas para as dúvidas mais comuns.',
   faqTitle: 'Perguntas frequentes',

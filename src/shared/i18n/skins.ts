@@ -11,7 +11,7 @@ export const skinText = defineText('shared.skins', {
   wrongSize: 'This image is {width}×{height} pixels. Minecraft skins are exactly 64×64 pixels, 128×128 for HD Bedrock skins, or the old 64×32 size.{hint}',
   enlargedHint: ' It looks like a {factor}× enlarged skin; use the original 64×64 (or HD 128×128) file instead.',
   screenshotHint: ' Make sure you picked the skin file itself, not a screenshot or a render of it.',
-  invisible: 'This skin is completely see-through, so there is nothing to see yet. Paint away!',
+  invisible: 'This skin is completely see-through, so there is nothing to see yet. Pick a colour and start painting.',
   tooBig: 'That file is too big to be a skin. Skins are small 64×64 (or HD 128×128) PNG images, usually well under 50 KB.',
   jpeg: 'This is a JPEG photo. Skins must be PNG files, because they need see-through pixels. Save your skin as .png and try again.',
   notPng: '"{name}" is not a PNG image. Skins are 64×64 .png files.',

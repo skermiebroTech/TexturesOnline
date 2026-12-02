@@ -7,7 +7,6 @@ import type { ToolIntroBody } from '../tools';
 
 export const INTRO: ToolIntroBody = {
   base: 'totem',
-  eyebrow: 'Totem maker',
   heading: 'Custom Totem of Undying Maker',
   appName: 'Custom Totem of Undying Maker',
   lead: [

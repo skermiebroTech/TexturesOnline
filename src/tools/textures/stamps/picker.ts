@@ -156,7 +156,7 @@ export function createStampControls(getCanvas: () => PixelCanvas | null, library
     }
     const on = p.kind === pick.kind && p.id === pick.id;
     const b = h('button', { type: 'button', class: 'tx-st-tile', 'aria-pressed': String(on), dataset: { stamp: `${p.kind}:${p.id}` } }, h('span', { class: 'tx-st-tilebox checker' }, c), h('span', { class: 'tx-st-tilename' }, name));
-    if (img) tooltip(b, `${name} · ${fmt(ts.size, { width: img.width, height: img.height })}`);
+    if (img) tooltip(b, `${name}, ${fmt(ts.size, { width: img.width, height: img.height })}`);
     b.addEventListener('click', () => choose(p));
     return h('div', { class: 'tx-st-cell' }, b, extra ?? null);
   }

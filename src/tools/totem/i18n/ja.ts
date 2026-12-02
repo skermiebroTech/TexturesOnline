@@ -5,7 +5,6 @@ import type { TotemLanguage } from './load';
 const JA: TotemLanguage = {
   totem: {
     hero: {
-      eyebrow: 'トーテム作成',
       title: 'オリジナルの不死のトーテムを作成',
       lead: 'どんなMinecraftのスキンも、そのプレイヤーそっくりの不死のトーテムにして、Java版か統合版のリソースパックとしてダウンロードできます。すべてブラウザの中で行われます。',
       yourSkin: 'あなたのスキン',

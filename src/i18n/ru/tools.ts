@@ -13,12 +13,11 @@ const p = (...c: Child[]) => el('p', null, ...c);
 // Tools without an entry here have no page in this language (yet).
 export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
   textures: {
-    eyebrow: 'Текстурпаки',
     heading: 'Редактор текстурпаков и конструктор ресурспаков Minecraft',
     appName: 'Редактор текстурпаков Minecraft',
     screenshotCaption: `Редактор текстур в Texture Pack Maker: стили в один клик и новый пак для Java ${LATEST} или Bedrock`,
     lead: [
-      'Сделай текстурпак для Minecraft онлайн: перерисуй любой блок, предмет или моба на его настоящей 3D-модели, используя текстуры своей версии игры, и скачай ресурспак, который Minecraft сразу загрузит. Работает для ',
+      'Сделай текстурпак для Minecraft онлайн: перерисуй любой блок, предмет или моба на его 3D-модели, используя текстуры своей версии игры, и скачай ресурспак, который Minecraft сразу загрузит. Работает для ',
       strong('Java Edition'),
       ` (${LATEST} и все версии вплоть до 1.6.1) и `,
       strong('Bedrock Edition'),
@@ -75,7 +74,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
       'Браузер скачает текстуры этой версии напрямую у Mojang и сохранит их на устройстве на следующий раз.',
       'Выбери текстуру в списке и нарисуй её заново или загрузи свою картинку.',
       'Если хочешь, добавь эффекты, иконку пака и описание.',
-      ['Экспортируй. В Java положи ', code('.zip'), ' в папку ', code('resourcepacks'), '; в Bedrock открой ', code('.mcpack'), ', чтобы импортировать его.'],
+      ['Экспортируй пак. В Java положи ', code('.zip'), ' в папку ', code('resourcepacks'), '; в Bedrock открой ', code('.mcpack'), ', чтобы импортировать его.'],
     ],
     faq: [
       {
@@ -187,7 +186,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
         'div',
         { class: 'tool-intro-card' },
         el(sub, null, 'Что умеет редактор текстур'),
-        el('p', null, 'Текстурпак (в Java его называют набором ресурсов) заменяет картинки, которые рисует Minecraft: блоки, предметы, мобов, броню, частицы, небо и интерфейс. Редактор загружает с серверов Mojang настоящие текстуры выбранной версии, так что ты начинаешь ровно с того, что показывает игра, а экспортированный пак содержит только изменённые файлы — по тем путям и в том формате, которые читает эта версия.'),
+        el('p', null, 'Текстурпак (в Java его называют набором ресурсов) заменяет картинки, которые рисует Minecraft: блоки, предметы, мобов, броню, частицы, небо и интерфейс. Редактор загружает с серверов Mojang игровые текстуры выбранной версии, так что ты начинаешь ровно с того, что показывает игра, а экспортированный пак содержит только изменённые файлы — по тем путям и в том формате, которые читает эта версия.'),
         el('p', null, 'Всё работает в браузере. Пак сохраняется на этом устройстве по ходу работы, ничего не загружается на сервер, а скачанный файл — обычный пак: его можно установить, отправить друзьям, позже снова открыть здесь или дорисовать в любом другом графическом редакторе.'),
         el('p', null, 'Первый пак? Руководство ', link('/guides/make-a-texture-pack', 'Как сделать текстурпак'), ' проведёт по всем шагам, а ', link('/guides/texture-pack-not-working', 'решения для паков, которые не работают'), ' разбирают каждое сообщение об ошибке.'),
       ),
@@ -223,7 +222,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Создать текстурпак',
   },
   painting: {
-    eyebrow: 'Редактор картин',
     heading: 'Свои картины для Minecraft',
     appName: 'Редактор картин Minecraft',
     screenshotCaption: 'Редактор картин Texture Pack Maker: новый пак, который открывается на картинах игры, для Java или Bedrock',
@@ -308,7 +306,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Создать пак с картинами',
   },
   gui: {
-    eyebrow: 'Редактор интерфейса',
     heading: 'Редактор интерфейса и HUD для Minecraft',
     appName: 'Редактор интерфейса Minecraft',
     screenshotCaption: 'Редактор интерфейса Texture Pack Maker: новый пак, который открывается на панели быстрого доступа, сердцах и меню с живым предпросмотром',
@@ -386,7 +383,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Создать пак интерфейса',
   },
   disc: {
-    eyebrow: 'Редактор пластинок',
     heading: 'Свои пластинки для Minecraft',
     appName: 'Редактор пластинок Minecraft',
     screenshotCaption: 'Редактор пластинок Texture Pack Maker: новый пак, который открывается на пластинках и готов к твоей песне',
@@ -477,7 +473,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Создать пак с пластинками',
   },
   glint: {
-    eyebrow: 'Блеск зачарования',
     heading: 'Свой блеск зачарования для Minecraft',
     appName: 'Редактор блеска зачарования Minecraft',
     screenshotCaption: 'Редактор блеска Texture Pack Maker: новый пак, который открывается на блеске зачарования с движущимся предпросмотром',
@@ -555,7 +550,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
   },
   converter: {
     extra: () => [el('div', { class: 'tool-intro-grid' }, figure(SHOTS.convertPack), figure(SHOTS.convertResult))],
-    eyebrow: 'Конвертер',
     heading: 'Конвертер текстурпаков Minecraft',
     appName: 'Конвертер текстурпаков Minecraft',
     screenshotCaption: 'Конвертер текстурпаков в Texture Pack Maker: из Java в Bedrock, из Bedrock в Java и обновление версий Java',
@@ -626,7 +620,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
   },
   merge: {
     extra: () => [el('div', { class: 'tool-intro-grid' }, figure(SHOTS.mergeSettings), figure(SHOTS.mergeResult))],
-    eyebrow: 'Объединение паков',
     heading: 'Объединение текстурпаков Minecraft',
     appName: 'Объединение текстурпаков Minecraft',
     screenshotCaption: 'Объединение паков в Texture Pack Maker: несколько текстурпаков Java или Bedrock в одном, верхний пак первый',
@@ -718,7 +711,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Объединить паки',
   },
   doctor: {
-    eyebrow: 'Доктор паков',
     heading: 'Почини сломанный текстурпак Minecraft',
     appName: 'Доктор паков Minecraft',
     screenshotCaption: 'Доктор паков Texture Pack Maker: сломанный текстурпак проверен, каждая проблема объяснена и исправлена',
@@ -791,7 +783,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Проверить пак',
   },
   totem: {
-    eyebrow: 'Свой тотем',
     heading: 'Создай свой тотем бессмертия',
     appName: 'Свой тотем бессмертия для Minecraft',
     screenshotCaption: 'Создание тотема в Texture Pack Maker: скин игрока в виде своего тотема бессмертия в ресурспаке',
@@ -925,7 +916,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Сделать тотем',
   },
   fonts: {
-    eyebrow: 'Свой шрифт',
     heading: 'Создание шрифта для Minecraft',
     appName: 'Создание шрифта для Minecraft',
     screenshotCaption: 'Создание шрифта в Texture Pack Maker: пиксельные буквы, нарисованные на сетке, в чате Minecraft',
@@ -1030,7 +1020,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
       toolCallout('Делаешь набор скинов?', ['Собери несколько скинов в один ', code('.mcpack'), ' для Bedrock, у каждого своё имя, обычные и тонкие вперемешку: конструктор наборов соберёт его из скинов, которые ты рисуешь здесь.'], { to: '/skin-pack-maker', label: 'Открыть конструктор наборов', icon: 'package' }),
       el('div', { class: 'tool-intro-grid' }, figure(SHOTS.skin2d), figure(SHOTS.skin3d)),
     ],
-    eyebrow: 'Скины',
     heading: 'Редактор скинов Minecraft: сделай свой скин',
     appName: 'Редактор скинов Minecraft',
     screenshotCaption: 'Редактор скинов в Texture Pack Maker: стартовые скины, обычные или тонкие руки',
@@ -1092,7 +1081,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Создать скин',
   },
   skinpack: {
-    eyebrow: 'Наборы скинов',
     heading: 'Конструктор своих наборов скинов (скинпаков) Minecraft',
     appName: 'Конструктор наборов скинов Minecraft',
     screenshotCaption: 'Конструктор наборов скинов в Texture Pack Maker: три скина, с обычными и тонкими руками, в одном .mcpack для Bedrock',
@@ -1199,7 +1187,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Создать набор скинов',
   },
   cape: {
-    eyebrow: 'Редактор плащей',
     heading: 'Редактор плащей Minecraft',
     appName: 'Редактор плащей Minecraft',
     screenshotCaption: 'Редактор плащей в Texture Pack Maker: свой плащ и элитры на шаблоне 64×32',
@@ -1275,7 +1262,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
   },
   shaders: {
     extra: () => [el('div', { class: 'tool-intro-grid' }, figure(SHOTS.shaderIris), figure(SHOTS.vibrantVisuals))],
-    eyebrow: 'Шейдеры',
     heading: 'Создавай шейдеры для Minecraft онлайн',
     appName: 'Конструктор шейдеров Minecraft',
     screenshotCaption: 'Конструктор шейдеров в Texture Pack Maker: Iris / OptiFine, ванильная Java или Vibrant Visuals в Bedrock',
@@ -1288,7 +1274,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
       'Каждый созданный шейдер проверяется на компиляцию',
     ],
     features: [
-      [strong('Шейдерпаки Iris / OptiFine'), ` (Java, нужен мод): настоящие тени, колышущиеся растения, вода, bloom, божественные лучи, тональная компрессия и цветокоррекция — всё это можно настроить и в игре. Iris поддерживает Java от 1.16.5 до ${LATEST}, OptiFine — до 26.2.`],
+      [strong('Шейдерпаки Iris / OptiFine'), ` (Java, нужен мод): тени от солнца, колышущиеся растения, вода, bloom, божественные лучи, тональная компрессия и цветокоррекция — всё это можно настроить и в игре. Iris поддерживает Java от 1.16.5 до ${LATEST}, OptiFine — до 26.2.`],
       [strong('Ванильная Java, без модов:'), ` ресурспак, который правит собственные шейдеры твоей версии: цветокоррекция, виньетка, туман, а с ${LATEST} ещё и bloom на весь экран. Нужна Java 1.17 или новее.`],
       [strong('Vibrant Visuals в Bedrock:'), ' набор настроек для солнечного света, неба, тумана, воды и цветокоррекции на устройствах, которые поддерживают Vibrant Visuals.'],
       ['Пресеты, сгруппированные ползунки и живое 3D-превью со сменой дня и ночи. Каждый созданный шейдер проверяется на компиляцию.'],
@@ -1314,7 +1300,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
       },
       {
         id: 'bedrock',
-        q: 'Можно ли в Bedrock поставить настоящие шейдерпаки?',
+        q: 'Можно ли в Bedrock поставить свои шейдерпаки?',
         a: [p('Со своим кодом шейдеров — нет: это перестало работать, когда Bedrock перешёл на движок RenderDragon. Вместо этого наборы Vibrant Visuals настраивают встроенные свет, небо, туман, воду и цветокоррекцию. ', link('/guides/bedrock-vibrant-visuals-settings', 'Разбор настроек Vibrant Visuals'), '.')],
       },
       {

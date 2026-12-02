@@ -123,7 +123,7 @@ export function createPvpPanel(opts: PvpPanelOptions): PvpPanel {
 
   // ---------------------------------------------------------------- changing
   function report(name: string, verb: 'on' | 'off' | 'updated', change: TweakChange, undo: () => void) {
-    const kept = change.kept ? ` · ${fmt(tv.toasts.kept, { count: change.kept })}` : '';
+    const kept = change.kept ? `, ${fmt(tv.toasts.kept, { count: change.kept })}` : '';
     toast(`${fmt(tv.toasts[verb], { name })}${kept}`, {
       tone: 'success',
       action: {
@@ -260,7 +260,7 @@ export function createPvpPanel(opts: PvpPanelOptions): PvpPanel {
   // ---------------------------------------------------------------- layout
   const presetBtn = button({
     label: tv.preset.button,
-    icon: 'sparkles',
+    icon: 'sword',
     variant: 'primary',
     class: 'pvp-preset-btn',
     onClick: async () => {

@@ -4,7 +4,6 @@ import { LATEST } from '../../app/content/facts';
 import type { AllText } from '../../tools/all/content';
 
 export const ALL: AllText = {
-  eyebrow: 'Tudo',
   title: 'Tudo o que tem no Texture Pack Maker',
   lead: 'Todas as ferramentas, recursos, guias e páginas de ajuda em um só lugar. Escolha um cartão para ir direto. Tudo é grátis e roda no seu navegador.',
   jumpLabel: 'Ir para',
@@ -34,7 +33,7 @@ export const ALL: AllText = {
     swap: { title: 'Troca de cor', desc: 'Substitua uma cor, cores parecidas ou uma escala de tons inteira em uma textura, na seleção ou no pack inteiro, com um único desfazer.' },
     biomes: { title: 'Cores de bioma', desc: 'Edite os mapas de cor da grama, das folhas e da serrapilheira com os biomas marcados e veja a grama e as folhas em qualquer bioma.' },
     paint3d: { title: 'Pinte em 3D', desc: 'Pinte direto no modelo 3D de um bloco e veja todas as faces mudarem ao mesmo tempo.' },
-    mobs: { title: 'Mobs e entidades', desc: 'Repinte mobs nos modelos 3D reais, uma parte do corpo por vez.' },
+    mobs: { title: 'Mobs e entidades', desc: 'Repinte mobs nos modelos 3D, uma parte do corpo por vez.' },
     gear: { title: 'Selas, armaduras e acabamentos', desc: 'Veja selas, armaduras de cavalo, conjuntos de armadura e acabamentos de armadura no mob que os usa.' },
     effects: { title: 'Efeitos com um clique', desc: 'Mude o estilo do pack inteiro de uma vez: cor, contraste, contornos, pastel, retrô e mais.' },
     animation: { title: 'Texturas animadas', desc: 'Anime qualquer bloco ou item: pinte quadros com papel vegetal, ajuste a velocidade em ticks e importe ou salve GIFs.' },

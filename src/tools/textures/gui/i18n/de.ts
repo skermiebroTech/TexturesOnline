@@ -119,7 +119,7 @@ const DE: GuiLanguage = {
       scale: 'GUI-Größe {scale}',
       hint: 'Klick einen Teil an, um ihn zu bemalen.',
       hintTouch: 'Tipp einen Teil an, um ihn zu bemalen.',
-      hitTip: '{name} · {file}',
+      hitTip: '{name}, {file}',
       paused: 'Die Animationen stehen still, weil dein Gerät um weniger Bewegung bittet.',
       panoramaMissing: 'Das Panorama dieser Version konnte nicht geladen werden, darum bleibt es dunkel. Es lädt, sobald du online bist.',
     },

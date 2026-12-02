@@ -4,7 +4,6 @@ import { LATEST } from '../../app/content/facts';
 import type { AllText } from '../../tools/all/content';
 
 export const ALL: AllText = {
-  eyebrow: 'すべて',
   title: 'Texture Pack Makerでできること',
   lead: 'ツール、機能、ガイド、ヘルプをすべて1ページにまとめました。カードを選ぶとそのページへ移動します。どれも無料で、ブラウザだけで使えます。',
   jumpLabel: '移動先',
@@ -34,7 +33,7 @@ export const ALL: AllText = {
     swap: { title: '色の置き換え', desc: '1 つの色、近い色、濃淡の段階全体を、テクスチャ・選択範囲・パック全体で置き換え。1 回で元に戻せます。' },
     biomes: { title: 'バイオームの色', desc: '草・葉・枯れ葉のカラーマップをバイオームの位置を見ながら編集し、どのバイオームの草や葉も確認できます。' },
     paint3d: { title: '3Dで描く', desc: 'ブロックの3Dモデルに直接描くと、使われているすべての面が同時に変わります。' },
-    mobs: { title: 'モブとエンティティ', desc: '本物の3Dモデルの上で、モブを体のパーツごとに描き直せます。' },
+    mobs: { title: 'モブとエンティティ', desc: '3Dモデルの上で、モブを体のパーツごとに描き直せます。' },
     gear: { title: '鞍・防具・装飾', desc: '鞍、馬鎧、防具一式、防具の装飾を、それを身につけるモブの上で確認できます。' },
     effects: { title: 'ワンクリック効果', desc: '色、コントラスト、輪郭、パステル、レトロなどで、パック全体を一度に変えられます。' },
     animation: { title: 'アニメーションテクスチャ', desc: 'どのブロックやアイテムもアニメーションに。オニオンスキンでフレームを描き、tickで速さを決め、GIFの読み込みと保存もできます。' },

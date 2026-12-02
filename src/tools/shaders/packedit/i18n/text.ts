@@ -137,7 +137,7 @@ export const pt = defineText('shaders.packedit', {
     /** Find: "3 of 12" */
     matchOf: '{index} of {count}',
     noMatches: 'No matches',
-    binary: '{size} · binary file',
+    binary: '{size}, binary file',
     noImage: "This image can't be shown.",
     binaryText: 'Binary file ({size}). It is kept exactly as it is in the pack.',
     reverted: 'Reverted {file}',

@@ -269,7 +269,7 @@ try {
       await page.mouse.click(px, py);
       await hoverPixel(page, 18, 20);
       const tip = (await page.textContent('.sk-status-text')) ?? '';
-      check(`de skins ${tag}: hover names part, face and layer in German`, /Kopf · Vorne · Grundebene/.test(tip), tip);
+      check(`de skins ${tag}: hover names part, face and layer in German`, /Kopf, Vorne, Grundebene/.test(tip), tip);
       await inspect(page, `de-skins-3-editor-${tag}`, 'de');
       // Parts list and a part's menu.
       await showPanel(page, phone, 'left');
@@ -332,7 +332,7 @@ try {
       await page.click('.sk-starter-explorer');
       await waitEditor(page);
       await hoverPixel(page, 44, 22);
-      check(`ja skins ${tag}: hover in Japanese`, /右腕 · 前 · ベースレイヤー/.test((await page.textContent('.sk-status-text')) ?? ''), await page.textContent('.sk-status-text'));
+      check(`ja skins ${tag}: hover in Japanese`, /右腕, 前, ベースレイヤー/.test((await page.textContent('.sk-status-text')) ?? ''), await page.textContent('.sk-status-text'));
       await inspect(page, `ja-skins-2-editor-${tag}`, 'ja');
       await showPanel(page, phone, 'right');
       await inspect(page, `ja-skins-3-preview-${tag}`, 'ja', { wait: 600 });
@@ -439,7 +439,7 @@ try {
       await page.mouse.click(px, py);
       await hoverPixel(page, 18, 20);
       const tip = (await page.textContent('.sk-status-text')) ?? '';
-      check(`ru skins ${tag}: hover names part, face and layer in Russian`, /Голова · Спереди · Основа/.test(tip), tip);
+      check(`ru skins ${tag}: hover names part, face and layer in Russian`, /Голова, Спереди, Основа/.test(tip), tip);
       await inspect(page, `ru-skins-3-editor-${tag}`, 'ru');
       await showPanel(page, phone, 'left');
       await inspect(page, `ru-skins-4-left-${tag}`, 'ru');
@@ -569,7 +569,7 @@ try {
       await page.mouse.click(px, py);
       await hoverPixel(page, 18, 20);
       const tip = (await page.textContent('.sk-status-text')) ?? '';
-      check(`pl skins ${tag}: hover names part, face and layer in Polish`, /Głowa · Przód · Baza/.test(tip), tip);
+      check(`pl skins ${tag}: hover names part, face and layer in Polish`, /Głowa, Przód, Baza/.test(tip), tip);
       await inspect(page, `pl-skins-3-editor-${tag}`, 'pl');
       await showPanel(page, phone, 'left');
       await inspect(page, `pl-skins-4-left-${tag}`, 'pl');
@@ -699,7 +699,7 @@ try {
       await page.mouse.click(px, py);
       await hoverPixel(page, 18, 20);
       const tip = (await page.textContent('.sk-status-text')) ?? '';
-      check(`fr skins ${tag}: hover names part, face and layer in French`, /Tête · Devant · Base/.test(tip), tip);
+      check(`fr skins ${tag}: hover names part, face and layer in French`, /Tête, Devant, Base/.test(tip), tip);
       await inspect(page, `fr-skins-3-editor-${tag}`, 'fr');
       await showPanel(page, phone, 'left');
       await inspect(page, `fr-skins-4-left-${tag}`, 'fr');

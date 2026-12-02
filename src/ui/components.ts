@@ -663,7 +663,7 @@ export function progressBar(opts: { label?: string } = {}): HTMLElement & { set(
       const pct = Math.max(0, Math.min(1, p.fraction)) * 100;
       bar.style.width = `${pct}%`;
       track.setAttribute('aria-valuenow', String(Math.round(pct)));
-      meta.textContent = bytes ? `${bytes} · ${Math.floor(pct)}%` : `${Math.floor(pct)}%`;
+      meta.textContent = bytes ? `${bytes}, ${Math.floor(pct)}%` : `${Math.floor(pct)}%`;
     }
   };
   return el;

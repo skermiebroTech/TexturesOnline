@@ -31,7 +31,6 @@
   position: relative;
   min-height: 0;
   background:
-    radial-gradient(circle at 50% 42%, var(--tool-accent-soft), transparent 68%),
     linear-gradient(var(--grid-line) 2px, transparent 2px) 0 0 / 16px 16px,
     linear-gradient(90deg, var(--grid-line) 2px, transparent 2px) 0 0 / 16px 16px,
     var(--bg-elev);
@@ -184,9 +183,7 @@
   background: conic-gradient(var(--checker-a) 25%, var(--checker-b) 0 50%, var(--checker-a) 0 75%, var(--checker-b) 0) 0 0 / 8px 8px;
 }
 .sk-pose-bg[data-id='studio'] {
-  background:
-    radial-gradient(circle at 50% 45%, var(--tool-accent-soft), transparent 70%),
-    var(--bg-elev);
+  background: var(--bg-elev);
 }
 .sk-pose-nocape a {
   color: var(--tool-accent);

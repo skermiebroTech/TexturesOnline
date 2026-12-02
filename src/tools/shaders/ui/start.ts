@@ -22,7 +22,7 @@ import vanillaShowcase from './showcase/java-vanilla.webp';
 import bedrockShowcase from './showcase/bedrock-vibrant.webp';
 import { t as tx } from '../i18n/text';
 import { kit } from '../../../ui/i18n/kit';
-import { fmt, fmtNodes } from '../../../i18n/editor-text';
+import { fmt } from '../../../i18n/editor-text';
 import { projectsText } from '../../../shared/i18n/projects';
 import { onProjectsChanged } from '../../../shared/project-file/handoff';
 import { saveProjectFile } from '../../../shared/project-file/entry';
@@ -43,7 +43,7 @@ function artEl(svg: string, cls: string): HTMLElement {
 function projectMeta(p: ShaderProjectData): string {
   const when = fmt(tx.recent.edited, { when: timeAgo(p.updatedAt) });
   if (isImportedPack(p)) return fmt(tx.recent.files, { count: String(p.fileCount), when });
-  if (p.target === 'java-vanilla') return `${fmt(kit.edition.javaVersion, { version: p.version })} · ${when}`;
+  if (p.target === 'java-vanilla') return `${fmt(kit.edition.javaVersion, { version: p.version })}, ${when}`;
   return when;
 }
 
@@ -78,7 +78,7 @@ export function mountStart(root: HTMLElement): () => void {
         t.needsMods ? badge(tx.card.needsMod, 'gold') : badge(tx.card.noMods, 'purple'),
       ),
     );
-    const start = button({ label: tx.card.start, iconEnd: 'arrow-right', variant: 'primary', class: 'sh-card-start', onClick: () => openNewProjectDialog(t.id) });
+    const start = button({ label: tx.card.start, icon: 'plus', variant: 'primary', class: 'sh-card-start', onClick: () => openNewProjectDialog(t.id) });
     start.setAttribute('aria-label', fmt(tx.card.startLabel, { name: t.name }));
     const card = h(
       'article',
@@ -133,7 +133,7 @@ export function mountStart(root: HTMLElement): () => void {
   const recent = h(
     'section',
     { class: 'container sh-recent', hidden: true, 'aria-labelledby': 'sh-recent-title' },
-    h('div', { class: 'sh-recent-head' }, h('span', { class: 'eyebrow' }, icon('clock'), tx.recent.eyebrow), h('h2', { id: 'sh-recent-title' }, tx.recent.title)),
+    h('div', { class: 'sh-recent-head' }, h('h2', { id: 'sh-recent-title' }, tx.recent.title)),
     recentGrid,
   );
 
@@ -152,7 +152,7 @@ export function mountStart(root: HTMLElement): () => void {
     if (isImportedPack(p)) thumb.appendChild(h('span', { class: 'pe-recent-badge' }, badge(tx.recent.imported, 'gold')));
     const menuBtn = iconButton('more-vertical', fmt(tx.recent.more, { name: p.name }), () => {
       openMenu(menuBtn, [
-        { label: tx.recent.open, icon: 'arrow-right', onClick: () => navigate(`/shaders/${p.id}`) },
+        { label: tx.recent.open, icon: 'pen-square', onClick: () => navigate(`/shaders/${p.id}`) },
         { label: tx.recent.rename, icon: 'pencil', onClick: () => void rename(p) },
         { label: tx.recent.duplicate, icon: 'copy', onClick: () => void duplicate(p) },
         { label: projectsText.save, icon: 'save', onClick: () => void saveProjectFile({ id: p.id }) },
@@ -249,8 +249,7 @@ export function mountStart(root: HTMLElement): () => void {
     h(
       'header',
       { class: 'container sh-hero' },
-      h('span', { class: 'eyebrow' }, icon('sparkles'), tx.hero.eyebrow),
-      h('h1', { class: 'pixel-shadow' }, fmtNodes(tx.hero.title, { look: h('span', { class: 'accent' }, tx.hero.look) })),
+      h('h1', { class: 'pixel-shadow' }, tx.hero.title),
       h('p', { class: 'lead' }, tx.hero.lead),
     ),
     h('div', { class: 'container' }, chooser),

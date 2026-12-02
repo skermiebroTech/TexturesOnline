@@ -28,7 +28,7 @@ export interface PackPanel {
 const FEATURE_LABELS: { id: keyof typeof et.pack.features; icon: IconName }[] = [
   { id: 'grading', icon: 'colors-swatch' },
   { id: 'vignette', icon: 'aspect-ratio' },
-  { id: 'bloom', icon: 'sparkle' },
+  { id: 'bloom', icon: 'lightbulb' },
   { id: 'fog', icon: 'cloud' },
   { id: 'fogEnvironment', icon: 'waves' },
   { id: 'nightDarkness', icon: 'moon' },
@@ -118,7 +118,7 @@ export function packPanel(opts: {
     const iris = irisOk === null ? null : irisOk >= 0 && (irisMax ?? 0) <= 0;
     const of = ofMin === null ? null : ofMin >= 0 && (ofMax ?? 0) <= 0;
     compatList.replaceChildren(
-      row(iris, et.pack.irisRow, et.pack.irisDetail, 'sparkles'),
+      row(iris, et.pack.irisRow, et.pack.irisDetail, 'gpu'),
       row(of, 'OptiFine', et.pack.optifineDetail, 'gear'),
     );
     const tips: HTMLElement[] = [];

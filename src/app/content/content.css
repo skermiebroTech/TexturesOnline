@@ -35,17 +35,11 @@
 /* ---------- Guide cards ---------- */
 .guide-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-.guide-grid.cols-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 @supports (width: round(down, 1px, 1px)) {
   .guide-grid {
-    grid-template-columns: repeat(3, round(down, (100% - 24px) / 3, 1px));
-  }
-  .guide-grid.cols-2 {
     grid-template-columns: repeat(2, round(down, (100% - 12px) / 2, 1px));
   }
 }
@@ -76,10 +70,6 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-md);
-  background: var(--tool-accent-soft);
   color: var(--tool-accent);
 }
 .guide-card-text {
@@ -103,15 +93,11 @@
   font-size: var(--fs-sm);
   line-height: var(--lh-sm);
 }
+/* Only on cards that open another website */
 .guide-card-go {
   flex: none;
   margin-top: 8px;
   color: var(--text-3);
-  transition: transform var(--dur-2) var(--ease-out);
-}
-.guide-card:hover .guide-card-go {
-  transform: translateX(3px);
-  color: var(--tool-accent);
 }
 
 /* ---------- Home: guides + questions ---------- */
@@ -132,12 +118,6 @@
 .home-faq {
   padding-top: 0;
 }
-.home-faq-box {
-  max-width: 880px;
-  border: 2px solid var(--border);
-  border-radius: var(--r-lg);
-  background: var(--surface);
-}
 
 /* ---------- Guide pages ---------- */
 .guide-page,
@@ -154,10 +134,6 @@
   align-items: flex-start;
   gap: 16px;
   max-width: 860px;
-}
-.guide-page .guide-hero .eyebrow,
-.guides-index .guide-hero .eyebrow {
-  color: var(--tool-accent);
 }
 .guide-hero h1 {
   font-size: var(--fs-2xl);
@@ -480,12 +456,6 @@
   width: 1%;
   white-space: nowrap;
 }
-.guide-faq {
-  border: 2px solid var(--border);
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  box-shadow: var(--inner-hi);
-}
 .guide-cta {
   display: flex;
   flex-wrap: wrap;
@@ -531,9 +501,6 @@
   gap: 14px;
   max-width: 860px;
 }
-.tool-intro-head .eyebrow {
-  color: var(--tool-accent);
-}
 .tool-intro-head .lead strong {
   color: var(--text);
 }
@@ -547,28 +514,22 @@
 .tool-intro-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 28px 48px;
   align-items: start;
 }
 @supports (width: round(down, 1px, 1px)) {
   .tool-intro-grid {
-    grid-template-columns: repeat(2, round(down, (100% - 20px) / 2, 1px));
+    grid-template-columns: repeat(2, round(down, (100% - 48px) / 2, 1px));
   }
 }
+/* A part of the introduction: its heading and text, in the page flow */
 .tool-intro-card {
   display: flex;
   flex-direction: column;
   gap: 16px;
   min-width: 0;
-  padding: 24px;
-  border: 2px solid var(--border);
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  box-shadow: var(--inner-hi), var(--shadow-1);
+  max-width: 860px;
   color: var(--text-2);
-}
-.tool-intro-card.flush {
-  padding: 0;
 }
 .tool-intro-card h2,
 .tool-intro-card h3,
@@ -623,14 +584,6 @@
 }
 
 @media (max-width: 1024px) {
-  .guide-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  @supports (width: round(down, 1px, 1px)) {
-    .guide-grid {
-      grid-template-columns: repeat(2, round(down, (100% - 12px) / 2, 1px));
-    }
-  }
   .guide-layout.has-toc {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -642,8 +595,7 @@
   }
 }
 @media (max-width: 640px) {
-  .guide-grid,
-  .guide-grid.cols-2 {
+  .guide-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .guide-page,
@@ -658,9 +610,6 @@
   .guide-section h2 {
     font-size: var(--fs-lg);
     line-height: var(--lh-lg);
-  }
-  .tool-intro-card {
-    padding: 16px;
   }
   .guide-cta .btn {
     width: 100%;
@@ -677,20 +626,11 @@
   }
 }
 
-/* ---------- What makes the site different (home page and About) ---------- */
-.diff-grid {
+/* ---------- What makes the site different (About) ---------- */
+.diff-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-.diff-item {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-  padding: 18px;
-  border: 2px solid var(--border);
-  border-radius: var(--r-lg);
-  background: var(--surface);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 40px;
 }
 .diff-item h2,
 .diff-item h3 {
@@ -699,20 +639,6 @@
   font-size: var(--fs-md);
   line-height: var(--lh-md);
 }
-.diff-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-md);
-  background: var(--surface-2);
-  border: 2px solid var(--border);
-  color: var(--green);
-}
-.guide-body .diff-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
 .about-links {
   display: flex;
   flex-wrap: wrap;
@@ -720,14 +646,8 @@
   list-style: none;
   padding-left: 0;
 }
-@media (max-width: 900px) {
-  .diff-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 @media (max-width: 600px) {
-  .diff-grid,
-  .guide-body .diff-grid {
+  .diff-list {
     grid-template-columns: minmax(0, 1fr);
   }
 }

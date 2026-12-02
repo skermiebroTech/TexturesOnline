@@ -42,7 +42,7 @@ export interface GuiPreviewOptions {
   open(path: string, piece: GuiPiece | null): void;
 }
 
-const SCREEN_ICONS = { hud: 'heart', inventory: 'package', title: 'monitor', menu: 'menu', glint: 'sparkles' } as const;
+const SCREEN_ICONS = { hud: 'heart', inventory: 'package', title: 'monitor', menu: 'menu', glint: 'diamond-gem' } as const;
 
 /** The HUD look that shows a part. */
 const LOOK_OF: Partial<Record<GuiPart['id'], HudLook>> = {

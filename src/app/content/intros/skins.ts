@@ -7,7 +7,6 @@ import { SHOTS } from '../shots';
 import type { ToolIntroBody } from '../tools';
 
 export const INTRO: ToolIntroBody = {
-  eyebrow: 'Skins',
   heading: 'Minecraft skin editor: make your own skin',
   appName: 'Minecraft Skin Editor',
   lead: [
@@ -24,7 +23,7 @@ export const INTRO: ToolIntroBody = {
   featureList: [
     'Paint on the 64×64 skin template with part outlines and a live 3D preview',
     'Classic (4-pixel arms) and slim (3-pixel arms) models',
-    'True body mirroring: paint the left arm and the right arm follows',
+    'Body mirroring: paint the left arm and the right arm follows',
     'Per-part locking and separate base and outer layer editing',
     'Start from a blank skin, a colour-coded template, starter characters, an uploaded PNG, a Java player name or the default skins from the game files',
     'Legacy 64×32 skins are converted when you open them',
@@ -34,7 +33,7 @@ export const INTRO: ToolIntroBody = {
   features: [
     ['Paint on the 64×64 template with part outlines and a live 3D preview.'],
     ['Classic (4-pixel arms) and slim (3-pixel arms) models.'],
-    ['True mirroring: paint the left arm and the right arm follows. Lock body parts and edit the base or outer layer on its own.'],
+    ['Mirroring: paint the left arm and the right arm follows. Lock body parts and edit the base or outer layer on its own.'],
     ['Paint on the flat template or straight onto the 3D model, and hide body parts to reach every side.'],
     ['Start from a blank skin, a colour-coded template, original starter characters, an uploaded PNG, any Java player’s skin by username, or the default skins from the game files.'],
     ['Legacy 64×32 skins are converted to 64×64 when you open them.'],

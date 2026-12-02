@@ -26,7 +26,7 @@ export const packText = defineText('shared.packs', {
     badMcmeta: "The pack's pack.mcmeta file is damaged. A correct one will be created when you export.",
     formattedDescription: 'The pack description used colours or formatting codes; it was converted to plain text.',
     badPackPng: "The pack icon (pack.png) isn't a valid PNG, so a new icon will be generated.",
-    badImages: '{count, plural, one {# texture isn\'t a real PNG image and will be kept as-is but can\'t be edited.} other {# textures aren\'t real PNG images and will be kept as-is but can\'t be edited.}}',
+    badImages: '{count, plural, one {# texture isn\'t a valid PNG image and will be kept as-is but can\'t be edited.} other {# textures aren\'t valid PNG images and will be kept as-is but can\'t be edited.}}',
     overlays: 'Overlay folders (version-specific extras) are kept as they are; only the main textures are editable.',
     noVersion: "The pack doesn't say which Minecraft version it's for, so it was set to {version}. You can change this in the Pack settings.",
     newerFormat: 'This pack is for a newer Minecraft version than this app knows (pack format {format}). It was set to {version}; check the version in the Pack settings.',

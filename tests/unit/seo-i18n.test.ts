@@ -341,7 +341,7 @@ const ALLOWED = [
   'Neon Outline',
   'Retro 8-bit',
   'Smooth HD',
-  'Blocks · Items · Mobs · All',
+  'Blocks / Items / Mobs / All',
   'Only Allow Trusted Skins',
   'Use for every random variant',
   'Open with Minecraft',

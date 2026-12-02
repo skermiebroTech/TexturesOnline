@@ -192,7 +192,7 @@ async function createFrom(page, base, route, { name, title, button, res }) {
       watch(page, 'textures');
       await page.goto(base + 'textures');
       await page.waitForSelector('.tx-new .tx-start-opt');
-      check('/textures: its own heading', (await page.textContent('.tx-start-hero h1'))?.includes('Make Minecraft look'));
+      check('/textures: its own heading', (await page.textContent('.tx-start-hero h1'))?.trim() === 'Make your own Minecraft texture pack');
       check('/textures: Create pack', (await page.textContent('.tx-create-btn .btn-label'))?.trim() === 'Create pack');
       await page.click('.tx-create-btn');
       await page.waitForURL(/\/textures\/[0-9a-f-]+\/?$/, { timeout: 15000 });

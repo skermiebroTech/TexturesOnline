@@ -5,7 +5,6 @@ import type { ConvertLanguage } from './load';
 const FR: ConvertLanguage = {
   convert: {
     hero: {
-      eyebrow: 'Convertisseur de packs',
       title: 'Convertis des packs de textures entre {java} et {bedrock}',
       lead: 'Transforme un pack Java en .mcpack Bedrock, un pack Bedrock en .zip Java, ou mets à jour un vieux pack Java pour la version à laquelle tu joues. Tout reste dans ton navigateur.',
     },
@@ -13,7 +12,7 @@ const FR: ConvertLanguage = {
       title: 'Choisis un pack',
       text: 'Un .zip Java, un .mcpack Bedrock, ou des textures PNG nommées comme celles du jeu.',
       drop: 'Dépose un pack ici ou clique pour parcourir',
-      dropHint: '.zip pour Java · .mcpack ou .mcaddon pour Bedrock · ou des textures PNG',
+      dropHint: '.zip pour Java, .mcpack ou .mcaddon pour Bedrock, ou des textures PNG',
       reading: 'Lecture du pack…',
       untitled: 'Pack sans titre',
       pngTextures: 'Textures PNG',
@@ -62,7 +61,7 @@ const FR: ConvertLanguage = {
       allConverted: '{count, plural, one {# texture convertie} other {Les # textures converties}}',
       someConverted: '{done} sur {total, plural, one {# texture convertie} other {# textures converties}}',
       noTextures: 'Le pack n’a aucune texture à convertir',
-      saved: 'Enregistré sous « {name} » dans tes packs de textures · {file}',
+      saved: 'Enregistré sous « {name} » dans tes packs de textures, {file}',
       statConverted: 'converties',
       statSkipped: 'ignorées',
       statKept: 'gardées en personnalisé',

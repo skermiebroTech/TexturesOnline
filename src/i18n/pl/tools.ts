@@ -15,12 +15,11 @@ const p = (...c: Child[]) => el('p', null, ...c);
 // Tools without an entry here have no page in this language (yet).
 export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
   textures: {
-    eyebrow: 'Paczki tekstur',
     heading: 'Edytor paczek tekstur i kreator paczek zasobów do Minecrafta',
     appName: 'Minecraft Texture Pack Maker',
     screenshotCaption: `Edytor tekstur w Texture Pack Maker: style jednym kliknięciem i nowa paczka do Javy ${LATEST} albo Bedrocka`,
     lead: [
-      'Zrób paczkę tekstur do Minecrafta online: pomaluj każdy blok, przedmiot i moba na jego prawdziwym modelu 3D, z teksturami twojej wersji, i pobierz paczkę zasobów, którą Minecraft od razu wczyta. Działa w ',
+      'Zrób paczkę tekstur do Minecrafta online: pomaluj każdy blok, przedmiot i moba na jego modelu 3D, z teksturami twojej wersji, i pobierz paczkę zasobów, którą Minecraft od razu wczyta. Działa w ',
       strong('Java Edition'),
       ` (${LATEST} i każda wersja aż do 1.6.1) i w `,
       strong('Bedrock Edition'),
@@ -193,7 +192,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
         'div',
         { class: 'tool-intro-card' },
         el(sub, null, 'Co robi edytor tekstur'),
-        el('p', null, 'Paczka tekstur (w Javie: paczka zasobów) podmienia obrazki, które rysuje Minecraft: bloki, przedmioty, moby, zbroje, cząsteczki, niebo i interfejs. Edytor pobiera z serwerów Mojangu prawdziwe tekstury wybranej wersji, więc zaczynasz dokładnie od tego, co pokazuje gra, a wyeksportowana paczka zawiera tylko zmienione pliki, w ścieżkach i formacie, które czyta ta wersja.'),
+        el('p', null, 'Paczka tekstur (w Javie: paczka zasobów) podmienia obrazki, które rysuje Minecraft: bloki, przedmioty, moby, zbroje, cząsteczki, niebo i interfejs. Edytor pobiera z serwerów Mojangu tekstury gry w wybranej wersji, więc zaczynasz dokładnie od tego, co pokazuje gra, a wyeksportowana paczka zawiera tylko zmienione pliki, w ścieżkach i formacie, które czyta ta wersja.'),
         el('p', null, 'Wszystko działa w przeglądarce. Paczka zapisuje się na tym urządzeniu w trakcie pracy, nic nie jest wysyłane, a pobrany plik to zwykła paczka: możesz ją zainstalować, udostępnić, później znów otworzyć tutaj albo dokończyć w dowolnym innym programie graficznym.'),
         el('p', null, 'Pierwsza paczka? Poradnik ', link('/guides/make-a-texture-pack', 'Jak zrobić paczkę tekstur'), ' przeprowadzi cię krok po kroku, a ', link('/guides/texture-pack-not-working', 'rozwiązania dla paczek, które nie działają'), ' wyjaśniają każdy komunikat błędu.'),
       ),
@@ -229,7 +228,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Zacznij paczkę tekstur',
   },
   painting: {
-    eyebrow: 'Kreator obrazów',
     heading: 'Kreator własnych obrazów do Minecrafta',
     appName: 'Kreator obrazów do Minecrafta',
     screenshotCaption: 'Kreator obrazów Texture Pack Maker: nowa paczka, która otwiera się na obrazach z gry, do Javy albo Bedrocka',
@@ -314,7 +312,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Utwórz paczkę obrazów',
   },
   gui: {
-    eyebrow: 'Kreator GUI',
     heading: 'Kreator GUI i HUD do Minecrafta',
     appName: 'Kreator GUI do Minecrafta',
     screenshotCaption: 'Kreator GUI Texture Pack Maker: nowa paczka, która otwiera się na pasku szybkiego wyboru, sercach i menu z podglądem na żywo',
@@ -392,7 +389,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Utwórz paczkę GUI',
   },
   disc: {
-    eyebrow: 'Kreator płyt',
     heading: 'Kreator własnych płyt muzycznych do Minecrafta',
     appName: 'Kreator płyt muzycznych do Minecrafta',
     screenshotCaption: 'Kreator płyt Texture Pack Maker: nowa paczka, która otwiera się na płytach muzycznych, gotowych na twój utwór',
@@ -483,7 +479,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Utwórz paczkę płyt',
   },
   glint: {
-    eyebrow: 'Połysk zaklęć',
     heading: 'Kreator własnego połysku zaklęć',
     appName: 'Kreator połysku zaklęć do Minecrafta',
     screenshotCaption: 'Kreator połysku Texture Pack Maker: nowa paczka, która otwiera się na połysku zaklęć z ruchomym podglądem',
@@ -561,7 +556,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
   },
   converter: {
     extra: () => [el('div', { class: 'tool-intro-grid' }, figure(SHOTS.convertPack), figure(SHOTS.convertResult))],
-    eyebrow: 'Konwerter',
     heading: 'Konwerter paczek tekstur do Minecrafta',
     appName: 'Konwerter paczek tekstur Minecraft',
     screenshotCaption: 'Konwerter paczek tekstur w Texture Pack Maker: z Javy na Bedrock, z Bedrocka na Javę i aktualizacja wersji Javy',
@@ -632,7 +626,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
   },
   merge: {
     extra: () => [el('div', { class: 'tool-intro-grid' }, figure(SHOTS.mergeSettings), figure(SHOTS.mergeResult))],
-    eyebrow: 'Łączenie paczek',
     heading: 'Łączenie paczek tekstur do Minecrafta',
     appName: 'Minecraft Texture Pack Merger',
     screenshotCaption: 'Łączenie paczek w Texture Pack Maker: kilka paczek tekstur do Javy lub Bedrocka w jednej, paczka z góry najpierw',
@@ -724,7 +717,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Połącz paczki',
   },
   doctor: {
-    eyebrow: 'Pack Doctor',
     heading: 'Napraw zepsutą paczkę tekstur do Minecrafta',
     appName: 'Minecraft Pack Doctor',
     screenshotCaption: 'Pack Doctor w Texture Pack Maker: zepsuta paczka tekstur sprawdzona, każdy problem wyjaśniony i naprawiony',
@@ -751,7 +743,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
       ['Każdy problem mówi, jak jest poważny (nie wczytuje się, działa częściowo albo ostrzeżenie), których wersji lub urządzeń dotyczy i jak go naprawić.'],
       ['Java: paczka w dodatkowym folderze, brakujący albo zepsuty ', code('pack.mcmeta'), ', zły format paczki dla twojej wersji, foldery sprzed 1.13, takie jak ', code('textures/blocks'), ', późniejsze zmiany nazw, wielkie litery i spacje, błędy JSON, brakujące tekstury i modele.'],
       ['Bedrock: ', code('manifest.json'), ' (format, UUID, moduły, wersja silnika), skopiowane paczki z tym samym UUID, listy tekstur, zła wielkość liter na telefonach i ', code('.zip'), ', który powinien być plikiem ', code('.mcpack'), '.'],
-      ['Obrazki, które nie są prawdziwymi plikami PNG, uszkodzone albo 16-bitowe obrazki, rozmiary, które nie są potęgami dwójki, animacje bez swojego ', code('.mcmeta'), ' i dźwięki, które nie są w formacie Ogg Vorbis.'],
+      ['Obrazki, które nie są poprawnymi plikami PNG, uszkodzone albo 16-bitowe obrazki, rozmiary, które nie są potęgami dwójki, animacje bez swojego ', code('.mcmeta'), ' i dźwięki, które nie są w formacie Ogg Vorbis.'],
       ['Przez pomyłkę wrzucone paczki shaderów i paczki danych są rozpoznawane, a paczka do Javy dla Bedrocka (albo odwrotnie) prowadzi do konwertera.'],
       [strong('Napraw wszystko'), ' stosuje każdą bezpieczną poprawkę, sprawdza paczkę jeszcze raz i pokazuje, co się zmieniło. Potem pobierasz naprawioną paczkę.'],
     ],
@@ -797,7 +789,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Sprawdź paczkę',
   },
   totem: {
-    eyebrow: 'Kreator totemów',
     heading: 'Zrób własny Totem nieśmiertelności',
     appName: 'Kreator Totemu nieśmiertelności',
     screenshotCaption: 'Kreator totemów w Texture Pack Maker: skin gracza jako własny Totem nieśmiertelności w paczce zasobów',
@@ -937,7 +928,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Zrób totem',
   },
   fonts: {
-    eyebrow: 'Kreator czcionek',
     heading: 'Zrób własną czcionkę do Minecrafta',
     appName: 'Kreator czcionek do Minecrafta',
     screenshotCaption: 'Kreator czcionek w Texture Pack Maker: pikselowe litery narysowane w siatce i pokazane na czacie Minecrafta',
@@ -1038,7 +1028,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Zrób czcionkę',
   },
   skins: {
-    eyebrow: 'Skiny',
     heading: 'Edytor skinów Minecraft: zrób własnego skina',
     appName: 'Minecraft Skin Editor',
     screenshotCaption: 'Edytor skinów w Texture Pack Maker: skiny startowe, szerokie albo wąskie ręce',
@@ -1046,7 +1035,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     featureList: [
       'Malowanie na szablonie skina 64×64, z obrysami części ciała i podglądem 3D na żywo',
       'Model szeroki (ręce o szerokości 4 pikseli) i wąski (ręce o szerokości 3 pikseli)',
-      'Prawdziwe odbicie lustrzane ciała: maluj lewą rękę, a prawa robi to samo',
+      'Odbicie lustrzane ciała: maluj lewą rękę, a prawa robi to samo',
       'Blokowanie części ciała i osobna edycja warstwy podstawowej i zewnętrznej',
       'Start od pustego skina, kolorowego szablonu, postaci startowych, wgranego PNG, nicku gracza Javy albo domyślnych skinów z plików gry',
       'Stare skiny 64×32 są zamieniane przy otwarciu',
@@ -1056,7 +1045,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     features: [
       ['Malowanie na szablonie 64×64, z obrysami części ciała i podglądem 3D na żywo.'],
       ['Model szeroki (ręce o szerokości 4 pikseli) i model wąski (ręce o szerokości 3 pikseli).'],
-      ['Prawdziwe odbicie lustrzane: maluj lewą rękę, a prawa robi to samo. Blokuj części ciała i edytuj osobno warstwę podstawową albo zewnętrzną.'],
+      ['Odbicie lustrzane: maluj lewą rękę, a prawa robi to samo. Blokuj części ciała i edytuj osobno warstwę podstawową albo zewnętrzną.'],
       ['Maluj na płaskim szablonie albo prosto na modelu 3D i ukrywaj części ciała, żeby dostać się do każdej strony.'],
       ['Start od pustego skina, kolorowego szablonu, własnych postaci startowych, wgranego PNG, skina dowolnego gracza Javy po nicku albo domyślnych skinów z plików gry.'],
       ['Stare skiny 64×32 są przy otwarciu zamieniane na 64×64.'],
@@ -1104,7 +1093,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Zacznij skina',
   },
   skinpack: {
-    eyebrow: 'Paczki skinów',
     heading: 'Kreator własnych paczek skinów do Minecrafta',
     appName: 'Kreator paczek skinów do Minecrafta',
     screenshotCaption: 'Kreator paczek skinów w Texture Pack Maker: trzy skiny, szerokie i wąskie, w jednym .mcpack do Bedrocka',
@@ -1217,7 +1205,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Zacznij paczkę skinów',
   },
   cape: {
-    eyebrow: 'Kreator peleryn',
     heading: 'Kreator peleryn do Minecrafta',
     appName: 'Kreator peleryn do Minecrafta',
     screenshotCaption: 'Kreator peleryn w Texture Pack Maker: własna peleryna z elytrami na szablonie 64×32',
@@ -1292,7 +1279,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Zrób pelerynę',
   },
   shaders: {
-    eyebrow: 'Shadery',
     heading: 'Zrób shadery do Minecrafta online',
     appName: 'Minecraft Shader Maker',
     screenshotCaption: 'Kreator shaderów w Texture Pack Maker: Iris / OptiFine, czysta Java albo Vibrant Visuals w Bedrocku',
@@ -1305,7 +1291,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
       'Każdy wygenerowany shader jest sprawdzany pod kątem błędów kompilacji',
     ],
     features: [
-      [strong('Paczki shaderów do Irisa i OptiFine'), ` (Java, wymaga moda): prawdziwe cienie, falujące rośliny, woda, bloom, promienie światła, tone mapping i color grading, wszystko do ustawienia także w grze. Iris obsługuje Javę od 1.16.5 do ${LATEST}; OptiFine sięga do 26.2.`],
+      [strong('Paczki shaderów do Irisa i OptiFine'), ` (Java, wymaga moda): cienie od słońca, falujące rośliny, woda, bloom, promienie światła, tone mapping i color grading, wszystko do ustawienia także w grze. Iris obsługuje Javę od 1.16.5 do ${LATEST}; OptiFine sięga do 26.2.`],
       [strong('Czysta Java, bez modów:'), ` paczka zasobów, która zmienia shadery twojej wersji – color grading, winieta, mgła, a od ${LATEST} także bloom na cały ekran. Wymaga Javy 1.17 albo nowszej.`],
       [strong('Vibrant Visuals w Bedrocku:'), ' paczka ustawień światła słonecznego, nieba, mgły, wody i color gradingu na urządzeniach, które obsługują Vibrant Visuals.'],
       ['Presety, pogrupowane suwaki i podgląd 3D na żywo ze zmianą dnia i nocy. Każdy wygenerowany shader jest sprawdzany pod kątem błędów kompilacji.'],
@@ -1331,7 +1317,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
       },
       {
         id: 'bedrock',
-        q: 'Czy Bedrock może używać prawdziwych paczek shaderów?',
+        q: 'Czy Bedrock może używać własnych paczek shaderów?',
         a: [p('Nie z własnym kodem shaderów: przestał działać, odkąd Bedrock przeszedł na silnik RenderDragon. Paczki Vibrant Visuals zamiast tego dostrajają wbudowane światło, niebo, mgłę, wodę i color grading. ', link('/guides/bedrock-vibrant-visuals-settings', 'Ustawienia Vibrant Visuals wyjaśnione'), '.')],
       },
       {

@@ -139,9 +139,7 @@ export const HOME: HomeText = {
     'Funciona en el navegador: sin registro, sin subir nada y sin conexión después de la primera visita',
   ],
   hero: {
-    chip: 'Gratis · Sin registro',
-    chipOffline: ' · Funciona sin conexión',
-    title: { pre: 'Crea texture packs de ', accent: 'Minecraft' },
+    title: 'Crea texture packs de Minecraft',
     lead: 'Crea tus propios texture packs, skins y shaders directamente en el navegador: un creador de paquetes de recursos gratis para Java y Bedrock, con descargas listas para meter en el juego.',
     start: 'Empezar a crear',
     install: 'Cómo instalar',
@@ -152,7 +150,6 @@ export const HOME: HomeText = {
     dragHint: 'Arrastra para girar',
   },
   toolsSection: {
-    eyebrow: 'Tres herramientas, un sitio',
     title: '¿Qué quieres crear?',
     lead: 'Todo lo que necesitas para darle a Minecraft tu propio estilo. Sin instalar nada y sin cuentas: abre una herramienta y empieza.',
   },
@@ -167,7 +164,6 @@ export const HOME: HomeText = {
     cta: 'Crear un pack de skins',
   },
   features: {
-    eyebrow: 'Creador de packs gratis',
     title: 'Todo lo que necesita un creador de texture packs',
     lead: 'Desde una sola espada repintada hasta un paquete de recursos HD completo, creado y exportado sin salir del navegador.',
     titles: [
@@ -179,7 +175,7 @@ export const HOME: HomeText = {
       'Creador de shaders, con o sin mods',
     ],
     items: [
-      ['Pinta cada bloque, ítem y criatura de tu versión directamente sobre su modelo 3D real: hornos, cofres, escaleras y más de 80 criaturas, de los creepers a los aldeanos.'],
+      ['Pinta cada bloque, ítem y criatura de tu versión directamente sobre su modelo 3D: hornos, cofres, escaleras y más de 80 criaturas, de los creepers a los aldeanos.'],
       ['Cambia el estilo de todo el juego a la vez con efectos como Dark Mode, Pastel, Retro 8-bit, Autumn o Smooth HD, y luego retoca a mano.'],
       ['Carga cualquier ', code('.zip'), ' de Java o ', code('.mcpack'), ' de Bedrock y sigue editando, o pásalo a la otra edición con el ', link('/texture-pack-converter', 'convertidor de packs'), '.'],
       ['Un generador de paquetes de recursos que escribe el ', code('pack.mcmeta'), ` exacto para Java ${LATEST} hasta 1.6.1, o un `, code('manifest.json'), ' de Bedrock.'],
@@ -188,15 +184,14 @@ export const HOME: HomeText = {
     ],
   },
   how: {
-    eyebrow: 'Cómo funciona',
-    title: 'De la idea al juego en minutos',
+    title: 'Cómo funciona',
     steps: [
       { title: 'Elige tu juego', text: `Java ${LATEST} viene lista por defecto, o elige cualquier versión de Java hasta la 1.6.1, o Bedrock.` },
       { title: 'Crea', text: 'Pinta píxeles, combina efectos de un clic o mueve los controles de shaders, con vistas previas 3D en vivo.' },
       { title: 'Exporta y juega', text: 'Descarga un .zip o .mcpack listo para usar y sigue la guía de instalación para usarlo en el juego.' },
     ],
   },
-  guides: { eyebrow: 'Guías', title: 'Aprende lo básico', lead: 'Guías cortas y comprobadas para crear e instalar packs, skins y shaders.', all: 'Todas las guías' },
-  faqHead: { eyebrow: 'Preguntas', title: 'Bueno saberlo' },
+  guides: { title: 'Guías', lead: 'Guías cortas y comprobadas para crear e instalar packs, skins y shaders.', all: 'Todas las guías' },
+  faqHead: { title: 'Preguntas' },
   startDialog: '¿Qué quieres crear?',
 };

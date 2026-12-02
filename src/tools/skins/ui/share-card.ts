@@ -139,7 +139,7 @@ export async function makeSkinCard(input: SkinCardInput): Promise<{ blob: Blob; 
   const k = Math.min(FIG_MAX_H / tallest, FIG_MAX_W / widest);
   const slot = FIG_MAX_W + 48;
   const figsX = CARD_W - CARD_PAD - 2 * slot + 24;
-  paintBackdrop(ctx, ACCENT, { x: figsX + slot, y: floor - FIG_MAX_H * 0.55, r: 440 });
+  paintBackdrop(ctx, ACCENT);
   [front, back].forEach((pic, i) => {
     const b = boxes[i];
     const cx = figsX + slot * i + slot / 2;

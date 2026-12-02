@@ -4,7 +4,6 @@ import { LATEST } from '../../app/content/facts';
 import type { AllText } from '../../tools/all/content';
 
 export const ALL: AllText = {
-  eyebrow: 'Wszystko',
   title: 'Wszystko w Texture Pack Maker',
   lead: 'Każde narzędzie, każda funkcja, każdy poradnik i każda strona pomocy w jednym miejscu. Wybierz kartę, żeby od razu tam przejść. Wszystko jest za darmo i działa w twojej przeglądarce.',
   jumpLabel: 'Przejdź do',
@@ -34,7 +33,7 @@ export const ALL: AllText = {
     swap: { title: 'Zamiana kolorów', desc: 'Zamień kolor, podobne kolory albo cały odcień w teksturze, zaznaczeniu albo wszystkich teksturach paczki, z jednym cofnięciem.' },
     biomes: { title: 'Kolory biomów', desc: 'Edytuj mapy kolorów trawy, liści i suchych liści z zaznaczonymi biomami i zobacz trawę i liście w każdym biomie.' },
     paint3d: { title: 'Malowanie w 3D', desc: 'Maluj prosto na modelu 3D bloku i patrz, jak każda ściana zmienia się w tym samym czasie.' },
-    mobs: { title: 'Moby i stworzenia', desc: 'Przemaluj moby na ich prawdziwych modelach 3D, część po części.' },
+    mobs: { title: 'Moby i stworzenia', desc: 'Przemaluj moby na ich modelach 3D, część po części.' },
     gear: { title: 'Siodła, zbroje i zdobienia', desc: 'Zobacz siodła, zbroje dla koni, zestawy zbroi i zdobienia zbroi na mobie, który je nosi.' },
     effects: { title: 'Efekty jednym kliknięciem', desc: 'Zmień styl całej paczki naraz: kolor, kontrast, kontury, pastele, retro i więcej.' },
     animation: { title: 'Animowane tekstury', desc: 'Animuj każdy blok i przedmiot: maluj klatki z kalką, ustaw tempo w tickach, importuj albo zapisuj GIF-y.' },

@@ -5,7 +5,6 @@ import { PUBLISHER, REPO_URL, SITE_NAME } from '../../app/site';
 import type { PrivacyText } from '../../tools/privacy/content';
 
 export const PRIVACY: PrivacyText = {
-  eyebrow: 'Privacidade',
   title: 'Política de privacidade',
   intro: `O ${SITE_NAME} foi feito para que seu trabalho nunca saia do seu dispositivo. Não há contas, anúncios nem rastreamento. Esta página explica o que isso significa na prática, para o site e para o app instalado.`,
   updated: 'Última atualização',

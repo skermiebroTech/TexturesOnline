@@ -37,7 +37,6 @@ const OPEN_FOLDER = 'Abrir carpeta de paquetes';
 const VIDEO = 'Gráficos...';
 
 export const GUIDES_INDEX: GuidesIndexText = {
-  eyebrow: 'Guías',
   title: 'Guías de texture packs, skins y shaders de Minecraft',
   lead: 'Respuestas claras y comprobadas para creadores de Minecraft: cómo crear e instalar texture packs, skins y shaders en Java y Bedrock, y qué pack format necesita cada versión de Java.',
   more: ['¿Buscas instrucciones de instalación paso a paso para cada plataforma? Consulta la ', link('/help', 'guía de instalación y preguntas frecuentes'), '.'],
@@ -122,7 +121,7 @@ const makeATexturePack: GuideText = {
       body: [
         p(MAKE_PACK_STEPS[1]),
         p(
-          'Cada textura se muestra sobre su modelo 3D real: un horno enseña su frente, sus lados y su parte de arriba, las escaleras y las losas su forma, y las criaturas sus partes del cuerpo. Pinta con el lápiz, el relleno, la línea, las formas, el ruido y el selector de color, pinta en espejo y deshaz lo que quieras. La vista en mosaico muestra cómo se repite un bloque en el suelo, para que no se noten las juntas.',
+          'Cada textura se muestra sobre su modelo 3D del juego: un horno enseña su frente, sus lados y su parte de arriba, las escaleras y las losas su forma, y las criaturas sus partes del cuerpo. Pinta con el lápiz, el relleno, la línea, las formas, el ruido y el selector de color, pinta en espejo y deshaz lo que quieras. La vista en mosaico muestra cómo se repite un bloque en el suelo, para que no se noten las juntas.',
         ),
         p(
           '¿Prefieres ver el bloque mientras pintas? Cambia el editor a ',
@@ -1217,7 +1216,7 @@ const shadersWithoutMods: GuideText = {
   intro: [
     p(
       strong('Sí, con límites.'),
-      ` No necesitas OptiFine, Iris ni ningún otro mod para efectos de shader básicos. En Java 1.17 y posteriores, un paquete de recursos normal puede reemplazar algunos de los archivos de shaders del propio Minecraft, así que consigues gradación de color, viñeta, cambios en la niebla y, en ${LATEST}, bloom sin instalar nada. En Bedrock no se permite código de shaders propio, pero un pack de Visuales vibrantes ajusta la iluminación, el cielo, la niebla y el agua integrados. Las sombras y los reflejos reales en Java siguen necesitando Iris u OptiFine.`,
+      ` No necesitas OptiFine, Iris ni ningún otro mod para efectos de shader básicos. En Java 1.17 y posteriores, un paquete de recursos normal puede reemplazar algunos de los archivos de shaders del propio Minecraft, así que consigues gradación de color, viñeta, cambios en la niebla y, en ${LATEST}, bloom sin instalar nada. En Bedrock no se permite código de shaders propio, pero un pack de Visuales vibrantes ajusta la iluminación, el cielo, la niebla y el agua integrados. Las sombras del sol y los reflejos en Java siguen necesitando Iris u OptiFine.`,
     ),
   ],
   howto: { name: 'Cómo crear un shader pack de Minecraft Java sin mods', steps: VANILLA_SHADER_STEPS },
@@ -1235,7 +1234,7 @@ const shadersWithoutMods: GuideText = {
             ['Distancia y color de la niebla', 'Java 1.17 y posteriores'],
             ['Bloom (brillo a pantalla completa)', `Java ${LATEST} y posteriores`],
             ['Plantas que se mueven', 'Solo 1.17 – 1.21.4 y 1.21.6 – 1.21.10'],
-            ['Sombras reales, reflejos, rayos de luz', 'No es posible sin Iris u OptiFine'],
+            ['Sombras del sol, reflejos, rayos de luz', 'No es posible sin Iris u OptiFine'],
           ],
         ),
         p(`Java ${LATEST} añadió un efecto a pantalla completa siempre activo, por eso ahí funcionan el bloom y una gradación de color más limpia. Las versiones 1.16.5 y anteriores no tienen shaders del mundo reemplazables.`),
@@ -1264,7 +1263,7 @@ const shadersWithoutMods: GuideText = {
       title: 'Shaders sin OptiFine: usa Iris',
       body: [
         p(
-          `Si «sin mods» quiere decir «sin OptiFine», la respuesta es Iris. Carga los mismos shader packs (sombras reales del sol, hojas que se mueven, agua con reflejos, rayos de luz), funciona junto al mod de rendimiento Sodium y está disponible para Java 1.16.5 a ${LATEST}. Al escribir esto, OptiFine llega hasta la 26.2.`,
+          `Si «sin mods» quiere decir «sin OptiFine», la respuesta es Iris. Carga los mismos shader packs (sombras del sol, hojas que se mueven, agua con reflejos, rayos de luz), funciona junto al mod de rendimiento Sodium y está disponible para Java 1.16.5 a ${LATEST}. Al escribir esto, OptiFine llega hasta la 26.2.`,
         ),
         steps([
           ['Descarga el instalador de Iris de ', ext('https://www.irisshaders.dev/', 'irisshaders.dev'), ' y ejecútalo. Instala Iris y Sodium para la versión que elijas.'],
@@ -2573,7 +2572,7 @@ const pbrPack: GuideText = {
     {
       id: 'metal',
       q: '¿Por qué el metal debería ser 0 o 100?',
-      a: [p('Las cosas reales son de metal o no lo son, y tanto labPBR como los Visuales vibrantes tratan cada píxel como una cosa o la otra. Los valores intermedios se ven grises y apagados. Para una piedra brillante, sube el Brillo y deja el Metal en 0.')],
+      a: [p('Un material es de metal o no lo es, y tanto labPBR como los Visuales vibrantes tratan cada píxel como una cosa o la otra. Los valores intermedios se ven grises y apagados. Para una piedra brillante, sube el Brillo y deja el Metal en 0.')],
     },
   ],
   ctaLabel: 'Abrir Texture Pack Maker',
@@ -3115,7 +3114,7 @@ const customTotem: GuideText = {
           'El pack se hizo para otra versión de Java: antes de la 1.13 el archivo tiene otro nombre. Vuelve a hacerlo para la versión a la que juegas.',
           ['El zip contiene una carpeta en vez de los archivos: ', code('pack.mcmeta'), ' o ', code('manifest.json'), ' tienen que estar en lo más alto del zip.'],
         ]),
-        p(link('/guides/install-resource-packs', 'Cómo instalar paquetes de recursos'), ' · ', link('/guides/texture-pack-not-working', 'El texture pack no funciona: soluciones')),
+        p(link('/guides/install-resource-packs', 'Cómo instalar paquetes de recursos'), ', ', link('/guides/texture-pack-not-working', 'El texture pack no funciona: soluciones')),
       ],
     },
   ],

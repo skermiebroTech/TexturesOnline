@@ -8,7 +8,6 @@ import type { ToolIntroBody } from '../tools';
 
 export const INTRO: ToolIntroBody = {
   base: 'convert',
-  eyebrow: 'Converter',
   heading: 'Minecraft Texture Pack Converter',
   appName: 'Minecraft Texture Pack Converter',
   lead: [

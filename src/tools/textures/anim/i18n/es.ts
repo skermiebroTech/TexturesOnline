@@ -25,7 +25,7 @@ const ES: AnimLanguage = {
       timing: 'Tiempos',
       timingHint: 'Velocidad, tiempo de cada fotograma y fundido',
       more: 'Acciones del fotograma',
-      frameDrag: 'Fotograma {n} · arrástralo para moverlo',
+      frameDrag: 'Fotograma {n}, arrástralo para moverlo',
       ownTime: '{ticks, plural, one {# tick} other {# ticks}}',
     },
     actions: {
@@ -85,7 +85,7 @@ const ES: AnimLanguage = {
       dropTouch: 'Toca para elegir un GIF, una hoja de sprites o varias imágenes',
       dropHint: 'GIF, PNG, JPG o WebP. Los fotogramas se ajustan a {size} px, nítidos.',
       reading: 'Leyendo…',
-      found: '{count, plural, one {# fotograma} other {# fotogramas}} · {seconds} s',
+      found: '{count, plural, one {# fotograma} other {# fotogramas}}, {seconds} s',
       count: '{count, plural, one {# fotograma} other {# fotogramas}}',
       more: '+{count}',
       where: 'Fotogramas',

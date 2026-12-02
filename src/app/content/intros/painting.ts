@@ -7,7 +7,6 @@ import type { ToolIntroBody } from '../tools';
 
 export const INTRO: ToolIntroBody = {
   base: 'textures',
-  eyebrow: 'Painting maker',
   heading: 'Minecraft Custom Painting Maker',
   appName: 'Minecraft Painting Maker',
   lead: [

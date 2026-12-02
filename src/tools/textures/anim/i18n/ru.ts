@@ -25,7 +25,7 @@ const RU: AnimLanguage = {
       timing: 'Тайминг',
       timingHint: 'Скорость, время кадров и плавный переход',
       more: 'Действия с кадром',
-      frameDrag: 'Кадр {n} · перетащи, чтобы переместить',
+      frameDrag: 'Кадр {n}, перетащи, чтобы переместить',
       ownTime: '{ticks, plural, one {# такт} few {# такта} many {# тактов} other {# такта}}',
     },
     actions: {
@@ -85,7 +85,7 @@ const RU: AnimLanguage = {
       dropTouch: 'Нажми, чтобы выбрать GIF, спрайт-лист или несколько картинок',
       dropHint: 'GIF, PNG, JPG или WebP. Кадры чётко приводятся к {size} пикс.',
       reading: 'Чтение…',
-      found: '{count, plural, one {# кадр} few {# кадра} many {# кадров} other {# кадра}} · {seconds} с',
+      found: '{count, plural, one {# кадр} few {# кадра} many {# кадров} other {# кадра}}, {seconds} с',
       count: '{count, plural, one {# кадр} few {# кадра} many {# кадров} other {# кадра}}',
       more: '+{count}',
       where: 'Кадры',

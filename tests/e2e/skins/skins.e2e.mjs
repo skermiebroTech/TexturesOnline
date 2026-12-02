@@ -133,7 +133,7 @@ const RED = [230, 30, 40, 255];
   await page.mouse.move(hx, hy);
   await page.waitForTimeout(150);
   const tipText = await page.textContent('.sk-tip');
-  check('hover tooltip names part, face and layer', /Head · Front · Base layer/.test(tipText || ''), tipText);
+  check('hover tooltip names part, face and layer', /Head, Front, Base layer/.test(tipText || ''), tipText);
   await page.screenshot({ path: path.join(shots, 'e2e-editor.png') });
 
   // Java PNG export
@@ -310,7 +310,7 @@ const RED = [230, 30, 40, 255];
   check('manifest header uses the pack name', manifest.header?.name === 'Duo Pack', JSON.stringify(manifest.header));
   await page.waitForSelector('.sk-export-meta');
   const meta = await page.textContent('.sk-export-meta');
-  check('ready modal counts the skins', /Pack v1\.0\.0 · 2 skins/.test(meta || ''), meta);
+  check('ready modal counts the skins', /Pack v1\.0\.0, 2 skins/.test(meta || ''), meta);
   check('ready modal is titled for a pack', /skin pack is ready/.test((await page.textContent('.modal-title')) || ''));
   await closeModal(page);
 
@@ -546,7 +546,7 @@ if (jarPath && existsSync(jarPath)) {
   const [hx, hy] = await api(page, (e) => e.imageToClient(20, 20));
   await page.mouse.move(hx, hy);
   await page.waitForTimeout(150);
-  check('HD hover names the face', /Head · Front · Base layer/.test((await page.textContent('.sk-tip')) || ''), await page.textContent('.sk-tip'));
+  check('HD hover names the face', /Head, Front, Base layer/.test((await page.textContent('.sk-tip')) || ''), await page.textContent('.sk-tip'));
   check('HD brush goes up to 16 px', (await page.getAttribute('.sk-block-brush input[type=range]', 'max')) === '16');
   await hdShots('editor');
 
@@ -642,7 +642,7 @@ if (jarPath && existsSync(jarPath)) {
   const msizes = mskins.skins.map((s) => decodePng(mfiles[s.texture]).width);
   check('mixed pack has a 64x64 and a 128x128 skin', eq(msizes, [64, 128]), JSON.stringify(msizes));
   await page.waitForSelector('.sk-export-meta');
-  check('mixed pack modal counts the HD skin', /2 skins · 1 HD/.test((await page.textContent('.sk-export-meta')) || ''), await page.textContent('.sk-export-meta'));
+  check('mixed pack modal counts the HD skin', /2 skins, 1 HD/.test((await page.textContent('.sk-export-meta')) || ''), await page.textContent('.sk-export-meta'));
   await closeModal(page);
 
   // Make HD from 64x64.

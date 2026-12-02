@@ -4,7 +4,6 @@ import { LATEST } from '../../app/content/facts';
 import type { AllText } from '../../tools/all/content';
 
 export const ALL: AllText = {
-  eyebrow: 'Tout',
   title: 'Tout ce qu’il y a sur Texture Pack Maker',
   lead: 'Chaque outil, fonction, guide et page d’aide au même endroit. Choisis une carte pour y aller directement. Tout est gratuit et marche dans ton navigateur.',
   jumpLabel: 'Aller à',
@@ -34,7 +33,7 @@ export const ALL: AllText = {
     swap: { title: 'Changement de couleur', desc: 'Remplace une couleur, les couleurs proches ou toute une gamme de teintes dans une texture, la sélection ou tout le pack, avec une seule annulation.' },
     biomes: { title: 'Couleurs des biomes', desc: 'Modifie les cartes de couleurs de l’herbe, des feuilles et des feuilles sèches avec les biomes marqués, et vois l’herbe et les feuilles dans n’importe quel biome.' },
     paint3d: { title: 'Peins en 3D', desc: 'Peins directement sur le modèle 3D d’un bloc et regarde toutes ses faces changer en même temps.' },
-    mobs: { title: 'Mobs et entités', desc: 'Repeins les mobs sur leurs vrais modèles 3D, partie par partie.' },
+    mobs: { title: 'Mobs et entités', desc: 'Repeins les mobs sur leurs modèles 3D, partie par partie.' },
     gear: { title: 'Selles, armures et ornements', desc: 'Vois les selles, les armures pour cheval, les armures complètes et leurs ornements sur le mob qui les porte.' },
     effects: { title: 'Effets en un clic', desc: 'Change le style de tout le pack d’un coup : couleur, contraste, contours, pastel, rétro et plus encore.' },
     animation: { title: 'Textures animées', desc: 'Anime n’importe quel bloc ou objet : peins des images avec la pelure d’oignon, règle la vitesse en ticks, importe ou enregistre des GIF.' },

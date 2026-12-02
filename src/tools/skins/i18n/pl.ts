@@ -12,7 +12,6 @@ const part = (name: string, outer: string, short: string, outerShort: string, su
 const PL: SkinsLanguage = {
   skins: {
     hero: {
-      eyebrow: 'Edytor skinów',
       title: 'Zaprojektuj własnego skina',
       lead: 'Maluj na szablonie skina albo prosto na modelu 3D i patrz, jak twoja postać ożywa. Gdy skończysz, wyeksportuj go do Javy albo Bedrocka.',
     },
@@ -22,8 +21,8 @@ const PL: SkinsLanguage = {
     pick: {
       armStyle: 'Ręce',
       armStyleLabel: 'Ręce nowych skinów',
-      classic: 'Szerokie · 4px',
-      slim: 'Wąskie · 3px',
+      classic: 'Szerokie (4px)',
+      slim: 'Wąskie (3px)',
       size: 'Rozmiar',
       sizeLabel: 'Rozmiar nowych skinów',
       hd: 'HD 128×128',
@@ -394,8 +393,8 @@ const PL: SkinsLanguage = {
       layer: 'Warstwa',
       tool: 'Narzędzie',
       brush: 'Pędzel',
-      touchHint: 'Jeden palec maluje · dwa palce obracają',
-      mouseHint: 'Przeciągnij, żeby malować · prawym, żeby obrócić',
+      touchHint: 'Jeden palec maluje, dwa palce obracają',
+      mouseHint: 'Przeciągnij, żeby malować, prawym, żeby obrócić',
       shapesOnTemplate: 'Kształty i zaznaczanie działają na szablonie. Na modelu malujesz ołówkiem.',
     },
     preview: {
@@ -531,7 +530,6 @@ const PL: SkinsLanguage = {
   },
   'skins.cape': {
     hero: {
-      eyebrow: 'Kreator peleryn',
       title: 'Zrób własną pelerynę do Minecrafta',
       lead: 'Pomaluj pelerynę i elytry na teksturze peleryny 64×32, a gracz 3D będzie ją nosić na bieżąco. Potem pobierz PNG albo paczkę tekstur z elytrami.',
     },
@@ -561,7 +559,7 @@ const PL: SkinsLanguage = {
       grid: 'Siatka pikseli',
       fit: 'Dopasuj do ekranu',
       unused: 'Nieużywany obszar: gra nigdy nie pokazuje tych pikseli',
-      at: '{region} · {x}, {y}',
+      at: '{region}, {x}, {y}',
       hint: 'Zewnętrzna strona peleryny to duża ściana po lewej. Elytry używają ścian po prawej.',
     },
     preview: {
@@ -713,7 +711,7 @@ const PL: SkinsLanguage = {
     noCape: 'Nie ma jeszcze peleryny: {link}, żeby ją zrobić, a pojawi się tutaj.',
     capeMaker: 'otwórz Kreator peleryn',
     pictureSize: 'Rozmiar obrazka',
-    sizeOption: '{scale}× · {width} × {height}',
+    sizeOption: '{scale}×, {width} × {height}',
     save: 'Zapisz obrazek',
     saved: 'Zapisano {file}',
     failed: 'Nie udało się zrobić obrazka.',
@@ -722,7 +720,6 @@ const PL: SkinsLanguage = {
   },
   'skins.pack': {
     hero: {
-      eyebrow: 'Kreator paczek skinów',
       title: 'Zrób własną paczkę skinów',
       lead: 'Zbierz skiny w jeden .mcpack do Bedrocka: dodaj zapisane skiny, pliki PNG, skiny startowe albo skin gracza, nadaj każdemu nazwę i typ rąk, a potem pobierz paczkę. Możesz też otworzyć paczkę skinów, którą już masz, i ją zmienić.',
     },
@@ -756,7 +753,7 @@ const PL: SkinsLanguage = {
       starters: 'Skiny startowe',
       username: 'Skin gracza',
       drop: 'Upuść pliki PNG ze skinami albo .mcpack',
-      dropHint: 'Skiny 64×64 albo HD 128×128; stare 64×32 zostaną przekonwertowane. Kilka naraz.',
+      dropHint: 'Skiny 64×64 albo HD 128×128; stare 64×32 zostaną przekonwertowane. Możesz dodać kilka naraz.',
       added: '{count, plural, one {Dodano # skin} few {Dodano # skiny} many {Dodano # skinów} other {Dodano # skina}}',
       failed: '{name}: {error}',
       uploadedName: 'Skin',
@@ -802,7 +799,7 @@ const PL: SkinsLanguage = {
       title: 'Twoje paczki skinów',
       text: 'Zapisane w tej przeglądarce. Pobierz paczkę albo zapisz ją jako plik projektu, żeby mieć kopię.',
       current: 'Otwarta',
-      meta: '{count, plural, one {# skin} few {# skiny} many {# skinów} other {# skina}} · {when}',
+      meta: '{count, plural, one {# skin} few {# skiny} many {# skinów} other {# skina}}, {when}',
       newPack: 'Nowa paczka skinów',
       open: 'Otwórz paczkę skinów',
       openHint: 'Zmień paczkę skinów, którą już masz: otwórz jej plik .mcpack albo .zip.',

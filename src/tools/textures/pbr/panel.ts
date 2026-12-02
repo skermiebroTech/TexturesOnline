@@ -108,7 +108,7 @@ export function createMaterialPanel(opts: MaterialPanelOptions): MaterialPanel {
   // ---------------------------------------------------------------- DOM
   const title = h('h3', { class: 'tx-h pbr-title' });
   const intro = h('div', { class: 'tx-note pbr-intro' }, icon('info'), h('p', null, edition === 'java' ? tm.intro.java : tm.intro.bedrock));
-  const empty = h('div', { class: 'pbr-empty' }, icon('sparkles', { size: 48 }), h('h3', { class: 'tx-h' }, tm.empty.title), h('p', { class: 'muted' }, tm.empty.text));
+  const empty = h('div', { class: 'pbr-empty' }, icon('sun', { size: 48 }), h('h3', { class: 'tx-h' }, tm.empty.title), h('p', { class: 'muted' }, tm.empty.text));
   const flatNote = h('div', { class: 'tx-inline-note pbr-flat' }, icon('info'), h('span', null, tm.flat));
 
   // preview
@@ -214,7 +214,7 @@ export function createMaterialPanel(opts: MaterialPanelOptions): MaterialPanel {
   const filesLine = h('p', { class: 'pbr-files muted small' });
   const similarBtn = button({ label: tm.similar.button, icon: 'copy', variant: 'secondary', class: 'pbr-similar-btn', onClick: () => openSimilar() });
   const removeBtn = button({ label: tm.remove, icon: 'trash', variant: 'ghost', class: 'pbr-remove-btn', onClick: () => removeMaterial() });
-  const about = h('div', { class: 'tx-inline-note pbr-about' }, icon(edition === 'java' ? 'sparkles' : 'sun'), h('span', null, edition === 'java' ? tm.about.java : tm.about.bedrock));
+  const about = h('div', { class: 'tx-inline-note pbr-about' }, icon(edition === 'java' ? 'gpu' : 'sun'), h('span', null, edition === 'java' ? tm.about.java : tm.about.bedrock));
   const actions = h('section', { class: 'pbr-actions' }, about, filesLine, similarBtn, removeBtn);
 
   const body = h('div', { class: 'pbr-body' }, h('div', { class: 'pbr-preview' }, hero, mapStrip, caption, lightRow), presetsSection, tuneSection, bumpsSection, actions);

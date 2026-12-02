@@ -35,7 +35,6 @@ const table = (head: string[], rows: Child[][], cls = 'guide-table'): ElNode =>
 const FOLDER = UI_PL.folderTable;
 
 export const GUIDES_INDEX: GuidesIndexText = {
-  eyebrow: 'Poradniki',
   title: 'Poradniki o paczkach, skinach i shaderach do Minecrafta',
   lead: 'Jasne, sprawdzone odpowiedzi dla twórców Minecrafta: jak robić i instalować paczki tekstur, skiny i shadery do Javy i Bedrocka i jakiego formatu paczki potrzebuje każda wersja Javy.',
   more: ['Szukasz instrukcji instalacji krok po kroku dla każdej platformy? Zajrzyj do strony ', link('/help', 'Instalacja i pytania'), '.'],
@@ -120,7 +119,7 @@ const makeATexturePack: GuideText = {
       body: [
         p(MAKE_PACK_STEPS[1]),
         p(
-          'Każda tekstura jest pokazana na swoim prawdziwym modelu 3D: piec pokazuje przód, boki i górę, schody i płyty swój kształt, a moby swoje części ciała. Maluj ołówkiem, wypełnianiem, linią, kształtami, szumem i wyborem koloru, odbijaj swoje kreski i cofaj wszystko. Podgląd kafelków pokazuje, jak blok powtarza się na ziemi, żeby nie było widać krawędzi.',
+          'Każda tekstura jest pokazana na swoim modelu 3D z gry: piec pokazuje przód, boki i górę, schody i płyty swój kształt, a moby swoje części ciała. Maluj ołówkiem, wypełnianiem, linią, kształtami, szumem i wyborem koloru, odbijaj swoje kreski i cofaj wszystko. Podgląd kafelków pokazuje, jak blok powtarza się na ziemi, żeby nie było widać krawędzi.',
         ),
         p(
           'Wolisz widzieć blok podczas malowania? Przełącz edytor na ',
@@ -1217,7 +1216,7 @@ const shadersWithoutMods: GuideText = {
   intro: [
     p(
       strong('Tak, z ograniczeniami.'),
-      ` Do prostych efektów shaderów nie potrzebujesz OptiFine, Irisa ani żadnego innego moda. Od Javy 1.17 zwykła paczka zasobów może podmienić część własnych plików shaderów Minecrafta – tak dostajesz color grading, winietę, inną mgłę, a w ${LATEST} także bloom, bez instalowania czegokolwiek. W Bedrocku własny kod shaderów jest niedozwolony, ale paczka Vibrant Visuals dostraja wbudowane światło, niebo, mgłę i wodę. Prawdziwe cienie i odbicia w Javie dalej wymagają Irisa albo OptiFine.`,
+      ` Do prostych efektów shaderów nie potrzebujesz OptiFine, Irisa ani żadnego innego moda. Od Javy 1.17 zwykła paczka zasobów może podmienić część własnych plików shaderów Minecrafta – tak dostajesz color grading, winietę, inną mgłę, a w ${LATEST} także bloom, bez instalowania czegokolwiek. W Bedrocku własny kod shaderów jest niedozwolony, ale paczka Vibrant Visuals dostraja wbudowane światło, niebo, mgłę i wodę. Cienie od słońca i odbicia w Javie dalej wymagają Irisa albo OptiFine.`,
     ),
   ],
   howto: { name: 'Jak zrobić paczkę shaderów do Minecraft Java bez modów', steps: VANILLA_SHADER_STEPS },
@@ -1235,7 +1234,7 @@ const shadersWithoutMods: GuideText = {
             ['Zasięg i kolor mgły', 'Java 1.17 i nowsze'],
             ['Bloom (poświata na cały ekran)', `Java ${LATEST} i nowsze`],
             ['Falujące rośliny', 'tylko 1.17 – 1.21.4 i 1.21.6 – 1.21.10'],
-            ['Prawdziwe cienie, odbicia, promienie światła', 'Niemożliwe bez Irisa albo OptiFine'],
+            ['Cienie od słońca, odbicia, promienie światła', 'Niemożliwe bez Irisa albo OptiFine'],
           ],
         ),
         p(`Java ${LATEST} wprowadziła zawsze aktywny efekt pełnoekranowy, dlatego działają tam bloom i czystszy color grading. Wersje 1.16.5 i starsze nie mają shaderów świata, które dałoby się podmienić.`),
@@ -1264,7 +1263,7 @@ const shadersWithoutMods: GuideText = {
       title: 'Shadery bez OptiFine: weź Irisa',
       body: [
         p(
-          `Jeśli „bez modów” tak naprawdę znaczy „bez OptiFine”, odpowiedzią jest Iris. Wczytuje te same paczki shaderów (prawdziwe cienie od słońca, falujące liście, odbijającą wodę, promienie światła), działa razem z modem na wydajność Sodium i jest dostępny dla Javy od 1.16.5 do ${LATEST}. W chwili pisania tego poradnika OptiFine sięga do 26.2.`,
+          `Jeśli „bez modów” tak naprawdę znaczy „bez OptiFine”, odpowiedzią jest Iris. Wczytuje te same paczki shaderów (cienie od słońca, falujące liście, odbijającą wodę, promienie światła), działa razem z modem na wydajność Sodium i jest dostępny dla Javy od 1.16.5 do ${LATEST}. W chwili pisania tego poradnika OptiFine sięga do 26.2.`,
         ),
         steps([
           ['Pobierz instalator Irisa z ', ext('https://www.irisshaders.dev/', 'irisshaders.dev'), ' i go uruchom. Zainstaluje Irisa i Sodium dla wybranej wersji.'],
@@ -2575,7 +2574,7 @@ const pbrPack: GuideText = {
     {
       id: 'metal',
       q: 'Dlaczego metal powinien mieć 0 albo 100?',
-      a: [p('Prawdziwe rzeczy są z metalu albo nie, a labPBR i Vibrant Visuals traktują piksel jako jedno albo drugie. Wartości pośrednie wyglądają szaro i matowo. Żeby kamień błyszczał, podnieś połysk, a metal zostaw na 0.')],
+      a: [p('Materiał jest z metalu albo nie, a labPBR i Vibrant Visuals traktują piksel jako jedno albo drugie. Wartości pośrednie wyglądają szaro i matowo. Żeby kamień błyszczał, podnieś połysk, a metal zostaw na 0.')],
     },
   ],
   ctaLabel: 'Otwórz edytor paczek tekstur',
@@ -3121,7 +3120,7 @@ const customTotem: GuideText = {
           'Paczka jest zrobiona dla innej wersji Javy: przed 1.13 plik ma inną nazwę. Zrób ją jeszcze raz dla wersji, w którą grasz.',
           ['W zipie jest folder zamiast plików: ', code('pack.mcmeta'), ' albo ', code('manifest.json'), ' musi leżeć na samej górze archiwum.'],
         ]),
-        p(link('/guides/install-resource-packs', 'Jak zainstalować paczki zasobów'), ' · ', link('/guides/texture-pack-not-working', 'Paczka tekstur nie działa: rozwiązania')),
+        p(link('/guides/install-resource-packs', 'Jak zainstalować paczki zasobów'), ', ', link('/guides/texture-pack-not-working', 'Paczka tekstur nie działa: rozwiązania')),
       ],
     },
   ],

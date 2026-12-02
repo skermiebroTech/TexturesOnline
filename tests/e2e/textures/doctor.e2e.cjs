@@ -188,7 +188,7 @@ async function overflowAt390(page) {
     for (const c of ['nested-folder', 'junk', 'mcmeta-strict', 'old-folders', 'json-syntax']) check(`Java: ${c} reported`, found.includes(c), found.join());
     check('Java: capital letters reported (bad-names)', found.includes('bad-names') || found.includes('old-folders'), found.join());
     check('Java: the pack name and its version are shown', /My broken pack|Broken Pack/.test(await page.textContent('.dr-pack')) && /Java 1\./.test(await page.textContent('.dr-pack .cv-pack-badges')), (await page.textContent('.dr-pack')).trim().slice(0, 120));
-    check('Java: checked for Java 26.3', /Java 26\.3/.test(await page.textContent('.dr-result .cv-res-titles .eyebrow')));
+    check('Java: checked for Java 26.3', /Java 26\.3/.test(await page.textContent('.dr-result .cv-res-titles .cv-res-meta')));
     const nested = await page.textContent('.dr-issue[data-code="nested-folder"]');
     check('Java: the extra folder is named, with severity and affected versions', /Broken Pack/.test(nested) && /Won’t load/.test(nested) && /Affects: Every version of Java/.test(nested), nested.replace(/\s+/g, ' ').slice(0, 200));
     await page.click('.dr-issue[data-code="json-syntax"] .dr-files > summary');
@@ -264,7 +264,7 @@ async function overflowAt390(page) {
     const option = await page.waitForSelector('[role="option"][data-value="1.12.2"], [role="option"]:has-text("1.12.2")', { timeout: 5000 }).catch(() => null);
     if (option) {
       await option.click();
-      await page.waitForFunction(() => /1\.12\.2/.test(document.querySelector('.dr-result .cv-res-titles .eyebrow')?.textContent ?? ''), null, { timeout: 60000 });
+      await page.waitForFunction(() => /1\.12\.2/.test(document.querySelector('.dr-result .cv-res-titles .cv-res-meta')?.textContent ?? ''), null, { timeout: 60000 });
       const now = await codes(page);
       check('another version: checked again for Java 1.12.2, newer folders reported', now.includes('format-mismatch') || now.includes('new-folders'), now.join());
     } else check('another version: the version list offers 1.12.2', false);

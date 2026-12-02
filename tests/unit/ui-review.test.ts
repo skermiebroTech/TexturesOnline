@@ -139,7 +139,7 @@ test('page containers centre on whole pixels', () => {
   // equal columns snap to whole pixels where round() exists, keeping the fr fallback elsewhere
   const home = read('src/tools/home/home.css');
   assert.match(home, /\.tool-grid \{\s*display: grid;\s*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/);
-  assert.match(home, /@supports \(width: round\(down, 1px, 1px\)\) \{[^@]*\.tool-grid,[^}]*repeat\(3, round\(down, \(100% - 40px\) \/ 3, 1px\)\)/);
+  assert.match(home, /@supports \(width: round\(down, 1px, 1px\)\) \{[^@]*\.tool-grid[ ,][^}]*repeat\(3, round\(down, \(100% - 40px\) \/ 3, 1px\)\)/);
   assert.ok(home.indexOf('@supports') < home.indexOf('/* ---------- Responsive'), 'breakpoints still override the snapped columns');
 });
 

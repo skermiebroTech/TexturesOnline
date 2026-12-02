@@ -14,10 +14,7 @@ export const t = defineText('textures', {
     bedrock: 'Bedrock {version}',
   },
   hero: {
-    eyebrow: 'Texture Pack Maker',
-    /** {your} is the highlighted word below */
-    title: 'Make Minecraft look {your} way',
-    your: 'your',
+    title: 'Make your own Minecraft texture pack',
     lead: 'Repaint any block, item or mob, upload your own pictures, or restyle everything with one click. Works for Java and Bedrock.',
     /** Followed by the bold link text "Convert it" */
     otherEdition: 'Pack for the other edition? ',
@@ -59,7 +56,6 @@ export const t = defineText('textures', {
    */
   focus: {
     painting: {
-      eyebrow: 'Painting maker',
       title: 'Make your own Minecraft paintings',
       lead: 'Turn your pictures into the paintings on Minecraft’s walls: pick a painting, upload a picture or paint it pixel by pixel, then download the pack. Java and Bedrock.',
       newTitle: 'New painting pack',
@@ -68,7 +64,6 @@ export const t = defineText('textures', {
       name: 'My Paintings',
     },
     gui: {
-      eyebrow: 'GUI maker',
       title: 'Design your own Minecraft GUI',
       lead: 'Restyle the hotbar, hearts, hunger, crosshair, inventory, buttons and menus, and watch them change in a live in-game preview. Java and Bedrock.',
       newTitle: 'New GUI pack',
@@ -77,7 +72,6 @@ export const t = defineText('textures', {
       name: 'My GUI Pack',
     },
     disc: {
-      eyebrow: 'Music disc maker',
       title: 'Put your own music on a disc',
       lead: 'Replace a music disc’s song with your own audio file or a recording, trim it, give the disc a new look, then download the pack. Java and Bedrock.',
       newTitle: 'New music disc pack',
@@ -86,7 +80,6 @@ export const t = defineText('textures', {
       name: 'My Music Discs',
     },
     glint: {
-      eyebrow: 'Enchantment glint',
       title: 'Change the enchantment glint',
       lead: 'Recolour or repaint the shimmer on enchanted items and armour, and watch it move over a sword, a book and a pickaxe as you paint. Java and Bedrock.',
       newTitle: 'New glint pack',
@@ -102,7 +95,7 @@ export const t = defineText('textures', {
     drop: 'Drop a pack here or click to browse',
     /** drop on touch screens */
     dropTouch: 'Tap to choose a pack',
-    dropHint: '.zip for Java · .mcpack or .mcaddon for Bedrock',
+    dropHint: '.zip for Java, .mcpack or .mcaddon for Bedrock',
     convert: 'Convert a pack',
     convertHint: 'Java to Bedrock, Bedrock to Java, or another Java version',
     merge: 'Merge packs',

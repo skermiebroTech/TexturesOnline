@@ -225,7 +225,7 @@ export async function createModelEditor(o: ModelEditorOptions): Promise<ModelEdi
   const offs: (() => void)[] = [];
 
   // ---------------------------------------------------------------- DOM
-  const titleName = h('h2', { class: 'me-title-name truncate' }, look ? `${entry.name} · ${look.label}` : entry.name);
+  const titleName = h('h2', { class: 'me-title-name truncate' }, look ? `${entry.name}, ${look.label}` : entry.name);
   const titleSub = h('span', { class: 'me-title-sub truncate' });
   const backBtn = button({ label: tm.done, icon: 'arrow-left', variant: 'ghost', size: 'sm', class: 'me-back', onClick: () => close() });
   tooltip(backBtn, tm.doneHint);
@@ -1240,12 +1240,12 @@ export async function createModelEditor(o: ModelEditorOptions): Promise<ModelEdi
 
   // ---------------------------------------------------------------- header, status, start
   function paintHeader() {
-    titleSub.textContent = `${tm.kind[kind]} · ${shortModelName(plan.target)}.json`;
+    titleSub.textContent = `${tm.kind[kind]}, ${shortModelName(plan.target)}.json`;
     choiceBox.replaceChildren();
     if (kind === 'block' && choices.length > 1) {
       const s = select<string>({
         value: chosen,
-        options: choices.map((c) => ({ value: c.model, label: `${c.label || tm.model} · ${shortModelName(c.model).replace(/^.*\//, '')}` })),
+        options: choices.map((c) => ({ value: c.model, label: `${c.label || tm.model}, ${shortModelName(c.model).replace(/^.*\//, '')}` })),
         onChange: (v) => switchModel(() => (chosen = v)),
       });
       s.querySelector('select')?.setAttribute('aria-label', tm.blockModel);

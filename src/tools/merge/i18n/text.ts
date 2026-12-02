@@ -5,8 +5,6 @@ import { defineText } from '../../../i18n/editor-text';
 
 export const t = defineText('merge', {
   hero: {
-    eyebrow: 'Merge Texture Packs',
-    /** {one} is the highlighted last word */
     title: 'Merge Minecraft texture packs into {one}',
     one: 'one',
     lead: 'Add two to eight Java or Bedrock packs and put them in order. Where two packs change the same texture, the one at the top wins, just like in the game. Everything stays in your browser.',
@@ -20,7 +18,7 @@ export const t = defineText('merge', {
     readingOf: 'Reading pack {n} of {total}…',
     drop: 'Drop packs here or click to browse',
     dropMore: 'Add more packs',
-    dropHint: 'Two to eight packs · .zip for Java · .mcpack or .mcaddon for Bedrock',
+    dropHint: 'Two to eight packs: .zip for Java, .mcpack or .mcaddon for Bedrock',
     full: 'That’s the most one merge can take ({max} packs). Remove one to add another.',
     tooMany: '{count, plural, one {Up to {max} packs can be merged: # file wasn’t added.} other {Up to {max} packs can be merged: # files weren’t added.}}',
     listLabel: 'Packs, highest priority first',
@@ -113,9 +111,9 @@ export const t = defineText('merge', {
     mergedFiles: 'Merged files',
     mergedHint: 'Files the game reads entry by entry, combined from every pack that has them.',
     leftOut: 'Left out',
-    eyebrowPacks: '{count, plural, one {# pack} other {# packs}}',
+    packCount: '{count, plural, one {# pack} other {# packs}}',
     title: '{count, plural, one {# pack merged into “{name}”} other {# packs merged into “{name}”}}',
-    saved: 'Saved in your texture packs · {file}',
+    saved: 'Saved in your texture packs ({file})',
     statFiles: '{count, plural, one {file} other {files}}',
     statTextures: '{count, plural, one {texture} other {textures}}',
     statConflicts: '{count, plural, one {conflict} other {conflicts}}',

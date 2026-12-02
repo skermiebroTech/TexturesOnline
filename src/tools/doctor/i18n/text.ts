@@ -5,8 +5,6 @@ import { defineText } from '../../../i18n/editor-text';
 
 export const t = defineText('doctor', {
   hero: {
-    eyebrow: 'Pack Doctor',
-    /** {pack} is the highlighted words */
     title: 'Fix a broken Minecraft {pack}',
     pack: 'texture pack',
     lead: 'Drop a pack that doesn’t work. Pack Doctor finds what breaks it, explains each problem, fixes what it safely can and gives you the fixed pack. It all happens in your browser: nothing is uploaded.',
@@ -17,7 +15,7 @@ export const t = defineText('doctor', {
     title: 'Your pack',
     text: 'The .zip, .mcpack or .mcaddon that doesn’t work, or its folder.',
     drop: 'Drop your pack here or click to browse',
-    dropHint: '.zip · .mcpack · .mcaddon · or a folder',
+    dropHint: '.zip, .mcpack, .mcaddon, or a folder',
     folder: 'Choose a folder',
     reading: 'Reading the pack…',
     change: 'Check another',

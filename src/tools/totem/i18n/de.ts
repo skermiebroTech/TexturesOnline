@@ -5,7 +5,6 @@ import type { TotemLanguage } from './load';
 const DE: TotemLanguage = {
   totem: {
     hero: {
-      eyebrow: 'Totem-Ersteller',
       title: 'Eigenes Totem der Unsterblichkeit erstellen',
       lead: 'Mach aus jedem Minecraft-Skin ein Totem der Unsterblichkeit, das aussieht wie der Spieler, und lade es als Ressourcenpaket für Java oder Bedrock herunter. Alles passiert in deinem Browser.',
       yourSkin: 'Dein Skin',

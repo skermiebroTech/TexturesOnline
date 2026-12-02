@@ -819,7 +819,7 @@ export async function renderEditor(root: HTMLElement, id: string, life: AbortSig
       { value: 'textures', label: te.tabs.textures, icon: 'bulletlist' },
       { value: 'preview', label: te.tabs.preview, icon: 'cube' },
       { value: 'material', label: te.tabs.material, icon: 'diamond-gem' },
-      { value: 'effects', label: te.tabs.effects, icon: 'sparkles' },
+      { value: 'effects', label: te.tabs.effects, icon: 'filter' },
       { value: 'pvp', label: te.tabs.pvp, icon: 'sword' },
       { value: 'pack', label: te.tabs.pack, icon: 'settings' },
     ],
@@ -838,7 +838,7 @@ export async function renderEditor(root: HTMLElement, id: string, life: AbortSig
     { v: 'editor', label: te.tabs.paint, ic: 'pencil' },
     { v: 'preview', label: te.tabs.preview, ic: 'cube' },
     { v: 'material', label: te.tabs.material, ic: 'diamond-gem' },
-    { v: 'effects', label: te.tabs.effects, ic: 'sparkles' },
+    { v: 'effects', label: te.tabs.effects, ic: 'filter' },
     { v: 'pvp', label: te.tabs.pvp, ic: 'sword' },
     { v: 'pack', label: te.tabs.pack, ic: 'settings' },
   ];
@@ -1291,9 +1291,8 @@ export async function renderEditor(root: HTMLElement, id: string, life: AbortSig
         h(
           'div',
           { class: 'tx-assets-head' },
-          h('span', { class: 'eyebrow' }, icon('image'), te.texturePack),
           h('h1', { class: 'tx-assets-name truncate' }, plainText(p.name) || te.untitled),
-          h('p', { class: 'muted' }, `${versionText(p)} · ${p.resolution}×`),
+          h('p', { class: 'muted' }, `${versionText(p)}, ${p.resolution}×`),
         ),
         panel,
         h('a', { class: 'btn btn-ghost btn-sm tx-assets-back', href: routeHref('/textures') }, icon('arrow-left'), h('span', { class: 'btn-label' }, te.allPacks)),

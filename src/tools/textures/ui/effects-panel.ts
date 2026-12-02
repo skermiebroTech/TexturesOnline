@@ -42,9 +42,9 @@ const SAMPLE_IDS: { ids: string[]; category: TextureCategory; overlay?: string[]
 const KIND_ICON: Record<string, IconName> = { color: 'palette', spatial: 'sliders', alpha: 'frame', resize: 'expand' };
 
 function effectIcon(def: EffectDef | undefined): IconName {
-  if (!def) return 'sparkles';
+  if (!def) return 'filter';
   if (def.icon && (ICON_NAMES as string[]).includes(def.icon)) return def.icon as IconName;
-  return KIND_ICON[def.kind ?? 'color'] ?? 'sparkles';
+  return KIND_ICON[def.kind ?? 'color'] ?? 'filter';
 }
 
 const sameStack = (layers: EffectLayer[], preset: EffectPreset): boolean =>
@@ -217,8 +217,8 @@ export function createEffectsPanel(store: TexStore): EffectsPanel {
       else if (o.type === 'select') parts.push(o.options?.find((x) => x.value === v)?.label ?? String(v));
       else if (o.type === 'color') parts.push(String(v));
     }
-    const cats = l.categories?.length ? ` · ${l.categories.map((c) => CATEGORY_INFO[c].label).join(te.effects.listSep)}` : '';
-    return parts.join(' · ') + cats;
+    const cats = l.categories?.length ? `, ${l.categories.map((c) => CATEGORY_INFO[c].label).join(te.effects.listSep)}` : '';
+    return parts.join(', ') + cats;
   };
 
   let dragId: string | null = null;

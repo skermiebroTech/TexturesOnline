@@ -1013,7 +1013,7 @@ export default async function view(root: HTMLElement, ctx: RouteContext): Promis
       saveBlob(r.blob, r.filename);
       installBox.hidden = false;
       installBox.replaceChildren(
-        h('div', { class: 'cv-file' }, icon('check', { size: 20 }), h('strong', null, r.filename), h('span', { class: 'faint small' }, `${formatBytes(r.blob.size)} · ${fmt(t.download.files, { count: r.files.length })}${r.packVersion ? ` · v${r.packVersion.join('.')}` : ''}`)),
+        h('div', { class: 'cv-file' }, icon('check', { size: 20 }), h('strong', null, r.filename), h('span', { class: 'faint small' }, `${formatBytes(r.blob.size)}, ${fmt(t.download.files, { count: r.files.length })}${r.packVersion ? `, v${r.packVersion.join('.')}` : ''}`)),
         ...(r.notes.length ? [h('ul', { class: 'cv-note-list fm-pack-notes' }, r.notes.map((n) => h('li', null, n)))] : []),
         h('p', { class: 'small muted' }, edition === 'bedrock' ? t.download.installBedrock : t.download.installJava, h('a', { href: routeHref(`/help#${edition === 'bedrock' ? 'bedrock-packs' : 'java-packs'}`) }, t.download.installHelp)),
       );
@@ -1148,7 +1148,7 @@ export default async function view(root: HTMLElement, ctx: RouteContext): Promis
     h(
       'header',
       { class: 'container cv-hero' },
-      h('div', { class: 'cv-hero-text' }, h('span', { class: 'eyebrow' }, icon('text-start-a'), t.hero.eyebrow), h('h1', { class: 'pixel-shadow' }, t.hero.title), h('p', { class: 'lead' }, t.hero.lead)),
+      h('div', { class: 'cv-hero-text' }, h('h1', { class: 'pixel-shadow' }, t.hero.title), h('p', { class: 'lead' }, t.hero.lead)),
       art,
     ),
     grid,

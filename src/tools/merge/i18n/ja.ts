@@ -5,7 +5,6 @@ import type { MergeLanguage } from './load';
 const JA: MergeLanguage = {
   merge: {
     hero: {
-      eyebrow: 'テクスチャパックを結合',
       title: 'Minecraftのテクスチャパックを{one}に結合',
       one: 'ひとつ',
       lead: 'Java版か統合版のパックを2～8個追加して、順番に並べます。2つのパックが同じテクスチャを変えている場合は、ゲームと同じく上のパックが優先されます。すべてブラウザの中で行われます。',
@@ -107,9 +106,9 @@ const JA: MergeLanguage = {
       mergedFiles: '結合したファイル',
       mergedHint: 'ゲームが項目ごとに読み込むファイルで、それを持つすべてのパックから組み合わせました。',
       leftOut: '除外',
-      eyebrowPacks: 'パック{count}個',
+      packCount: 'パック{count}個',
       title: '{count}個のパックを「{name}」に結合しました',
-      saved: 'テクスチャパックに保存しました · {file}',
+      saved: 'テクスチャパックに保存しました、{file}',
       statFiles: 'ファイル',
       statTextures: 'テクスチャ',
       statConflicts: '競合',

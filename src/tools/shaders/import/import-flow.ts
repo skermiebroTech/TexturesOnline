@@ -27,7 +27,7 @@ import { fmt } from '../../../i18n/editor-text';
 const MAX_FILE_BYTES = 768 * 1024 * 1024;
 
 const KIND: Record<PackKind, { label: () => string; icon: IconName; tone: 'purple' | 'gold' | 'blue' }> = {
-  iris: { label: () => t.targets.iris.shortName, icon: 'sparkles', tone: 'purple' },
+  iris: { label: () => t.targets.iris.shortName, icon: 'gpu', tone: 'purple' },
   'java-vanilla': { label: () => it.kinds.javaResourcePack, icon: 'sun', tone: 'gold' },
   bedrock: { label: () => kit.edition.bedrock, icon: 'cloud-sun', tone: 'blue' },
 };
@@ -143,7 +143,7 @@ export function openPackFile(file: File): void {
         button({ label: it.editFiles, icon: 'file-text', variant: 'ghost', onClick: () => void finish(c, true) }),
         button({
           label: it.textureMaker,
-          iconEnd: 'arrow-right',
+          icon: 'image',
           variant: 'primary',
           onClick: () => {
             modal.close();
@@ -165,7 +165,7 @@ export function openPackFile(file: File): void {
           'span',
           { class: 'pe-pick-text' },
           h('span', { class: 'pe-pick-name truncate' }, c.name),
-          h('span', { class: 'pe-pick-meta truncate' }, [c.location || it.topOfArchive, fmt(it.files, { count: String(Object.keys(c.files).length) }), formatBytes(c.byteSize)].join(' · ')),
+          h('span', { class: 'pe-pick-meta truncate' }, [c.location || it.topOfArchive, fmt(it.files, { count: String(Object.keys(c.files).length) }), formatBytes(c.byteSize)].join(', ')),
           h(
             'span',
             { class: 'pe-pick-badges' },
@@ -175,7 +175,6 @@ export function openPackFile(file: File): void {
             c.kind === 'java-vanilla' && !c.hasShaders ? badge(it.noShaders, 'gray') : null,
           ),
         ),
-        icon('arrow-right', { class: 'pe-pick-go' }),
       );
       b.addEventListener('click', () => void choose(c));
       return b;

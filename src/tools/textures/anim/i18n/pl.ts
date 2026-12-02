@@ -28,7 +28,7 @@ const PL: AnimLanguage = {
       timing: 'Czasy',
       timingHint: 'Szybkość, czasy klatek i przejścia',
       more: 'Opcje klatki',
-      frameDrag: 'Klatka {n} · przeciągnij, żeby ją przenieść',
+      frameDrag: 'Klatka {n}, przeciągnij, żeby ją przenieść',
       ownTime: '{ticks, plural, one {# tick} few {# ticki} many {# ticków} other {# ticka}}',
     },
     actions: {
@@ -88,7 +88,7 @@ const PL: AnimLanguage = {
       dropTouch: 'Stuknij, żeby wybrać GIF, arkusz sprite’ów albo kilka obrazków',
       dropHint: 'GIF, PNG, JPG albo WebP. Klatki są ostro skalowane do {size} px.',
       reading: 'Odczytywanie…',
-      found: '{count, plural, one {# klatka} few {# klatki} many {# klatek} other {# klatki}} · {seconds} s',
+      found: '{count, plural, one {# klatka} few {# klatki} many {# klatek} other {# klatki}}, {seconds} s',
       count: '{count, plural, one {# klatka} few {# klatki} many {# klatek} other {# klatki}}',
       more: '+{count}',
       where: 'Klatki',

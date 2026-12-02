@@ -251,9 +251,9 @@ export function modelLabel(label: string): string {
   if (english()) return label;
   const dict = mt.labels as Record<string, string>;
   return label
-    .split(' · ')
+    .split(', ')
     .map((x) => dict[x] ?? x)
-    .join(' · ');
+    .join(', ');
 }
 
 /**

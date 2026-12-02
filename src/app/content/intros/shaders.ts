@@ -7,7 +7,6 @@ import { SHOTS } from '../shots';
 import type { ToolIntroBody } from '../tools';
 
 export const INTRO: ToolIntroBody = {
-  eyebrow: 'Shaders',
   heading: 'Make Minecraft shaders online',
   appName: 'Minecraft Shader Maker',
   lead: ['Choose where you play, pick a preset, move a few sliders and watch a live 3D preview with a day and night cycle. Then export a pack that is ready to drop into the game.'],
@@ -19,7 +18,7 @@ export const INTRO: ToolIntroBody = {
     'Every generated shader is compile-checked',
   ],
   features: [
-    [strong('Iris / OptiFine shader packs'), ' (Java, needs the mod): real shadows, waving plants, water, bloom, god rays, tone mapping and colour grading, all adjustable in game too. Iris covers Java 1.16.5 to 26.3; OptiFine goes up to 26.2.'],
+    [strong('Iris / OptiFine shader packs'), ' (Java, needs the mod): sun and moon shadows, waving plants, water, bloom, god rays, tone mapping and colour grading, all adjustable in game too. Iris covers Java 1.16.5 to 26.3; OptiFine goes up to 26.2.'],
     [strong('Vanilla Java, no mods:'), ' a resource pack that patches your version’s own shaders for colour grading, vignette, fog and, on 26.3 and newer, full-screen bloom. Needs Java 1.17 or newer.'],
     [strong('Bedrock Vibrant Visuals:'), ' a settings pack for sunlight, sky, fog, water and colour grading on devices that support Vibrant Visuals.'],
     ['Presets, grouped sliders and a live 3D preview with a day/night cycle. Every generated shader is compile-checked.'],
@@ -53,7 +52,7 @@ export const INTRO: ToolIntroBody = {
     },
     {
       id: 'bedrock',
-      q: 'Can Bedrock use real shader packs?',
+      q: 'Can Bedrock use custom shader packs?',
       a: [
         el(
           'p',

@@ -5,7 +5,6 @@ import type { MergeLanguage } from './load';
 const RU: MergeLanguage = {
   merge: {
     hero: {
-      eyebrow: 'Объединение текстурпаков',
       title: 'Объединяй текстурпаки Minecraft в {one}',
       one: 'один',
       lead: 'Добавь от двух до восьми паков Java или Bedrock и расставь их по порядку. Если два пака меняют одну и ту же текстуру, побеждает верхний — как в игре. Всё остаётся в твоём браузере.',
@@ -19,7 +18,7 @@ const RU: MergeLanguage = {
       readingOf: 'Чтение пака {n} из {total}…',
       drop: 'Перетащи паки сюда или нажми, чтобы выбрать',
       dropMore: 'Добавить ещё паки',
-      dropHint: 'От двух до восьми паков · .zip для Java · .mcpack или .mcaddon для Bedrock',
+      dropHint: 'От двух до восьми паков, .zip для Java, .mcpack или .mcaddon для Bedrock',
       full: 'Это максимум для одного объединения ({max} паков). Убери один, чтобы добавить другой.',
       tooMany: '{count, plural, one {Объединить можно не больше {max} паков: # файл не добавлен.} few {Объединить можно не больше {max} паков: # файла не добавлены.} many {Объединить можно не больше {max} паков: # файлов не добавлены.} other {Объединить можно не больше {max} паков: # файла не добавлены.}}',
       listLabel: 'Паки, сверху — самый важный',
@@ -107,9 +106,9 @@ const RU: MergeLanguage = {
       mergedFiles: 'Объединённые файлы',
       mergedHint: 'Файлы, которые игра читает запись за записью, — собраны из всех паков, где они есть.',
       leftOut: 'Не вошло',
-      eyebrowPacks: '{count, plural, one {# пак} few {# пака} many {# паков} other {# пака}}',
+      packCount: '{count, plural, one {# пак} few {# пака} many {# паков} other {# пака}}',
       title: '{count, plural, one {# пак объединён в «{name}»} few {# пака объединены в «{name}»} many {# паков объединены в «{name}»} other {# пака объединены в «{name}»}}',
-      saved: 'Сохранено в твоих текстурпаках · {file}',
+      saved: 'Сохранено в твоих текстурпаках, {file}',
       statFiles: '{count, plural, one {файл} few {файла} many {файлов} other {файла}}',
       statTextures: '{count, plural, one {текстура} few {текстуры} many {текстур} other {текстуры}}',
       statConflicts: '{count, plural, one {конфликт} few {конфликта} many {конфликтов} other {конфликта}}',

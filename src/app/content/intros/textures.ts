@@ -11,11 +11,10 @@ import type { ToolIntroBody } from '../tools';
 const f263 = formatPackFormat(KNOWN_RELEASE_FORMATS['26.3']);
 
 export const INTRO: ToolIntroBody = {
-  eyebrow: 'Texture packs',
   heading: 'Minecraft texture pack editor & resource pack creator',
   appName: 'Minecraft Texture Pack Maker',
   lead: [
-    'Make a Minecraft texture pack online: repaint any block, item or mob on its real 3D model using the textures of the version you play, then download a resource pack Minecraft loads straight away. It works for ',
+    'Make a Minecraft texture pack online: repaint any block, item or mob on its in-game 3D model using the textures of the version you play, then download a resource pack Minecraft loads straight away. It works for ',
     strong('Java Edition'),
     ' (26.3 and every version back to 1.6.1) and ',
     strong('Bedrock Edition'),
@@ -72,7 +71,7 @@ export const INTRO: ToolIntroBody = {
     'Your browser downloads that version’s textures straight from Mojang and keeps them on this device for next time.',
     'Pick a texture from the list and paint it, or upload your own image.',
     'Add effects, a pack icon and a description if you like.',
-    ['Export. On Java, put the ', code('.zip'), ' in the ', code('resourcepacks'), ' folder; on Bedrock, open the ', code('.mcpack'), ' to import it.'],
+    ['Export the pack. On Java, put the ', code('.zip'), ' in the ', code('resourcepacks'), ' folder; on Bedrock, open the ', code('.mcpack'), ' to import it.'],
   ],
   faq: [
     {
@@ -196,7 +195,7 @@ export const INTRO: ToolIntroBody = {
       'div',
       { class: 'tool-intro-card' },
       el(sub, null, 'What the texture editor does'),
-      el('p', null, 'A texture pack (Java calls it a resource pack) swaps the pictures Minecraft draws: blocks, items, mobs, armour, particles, the sky and the interface. The editor downloads the real textures of the version you pick from Mojang’s servers, so you start from exactly what the game shows, and the pack it exports holds only the files you changed, at the paths and in the format that version reads.'),
+      el('p', null, 'A texture pack (Java calls it a resource pack) swaps the pictures Minecraft draws: blocks, items, mobs, armour, particles, the sky and the interface. The editor downloads the game’s own textures for the version you pick from Mojang’s servers, so you start from exactly what the game shows, and the pack it exports holds only the files you changed, at the paths and in the format that version reads.'),
       el('p', null, 'It all runs in your browser. Your pack is saved on this device as you work, nothing is uploaded, and the download is an ordinary pack: install it, share it, open it here again later or keep working on it in any other image editor.'),
       el('p', null, 'New to texture packs? ', link('/guides/make-a-texture-pack', 'How to make a texture pack'), ' walks you through a first pack, and ', link('/guides/texture-pack-not-working', 'the fixes for packs that do not load'), ' explain every error message.'),
     ),

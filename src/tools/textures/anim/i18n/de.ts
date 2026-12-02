@@ -25,7 +25,7 @@ const DE: AnimLanguage = {
       timing: 'Zeiten',
       timingHint: 'Tempo, Bildzeiten und Überblenden',
       more: 'Bild-Aktionen',
-      frameDrag: 'Bild {n} · zum Verschieben ziehen',
+      frameDrag: 'Bild {n}, zum Verschieben ziehen',
       ownTime: '{ticks, plural, one {# Tick} other {# Ticks}}',
     },
     actions: {
@@ -85,7 +85,7 @@ const DE: AnimLanguage = {
       dropTouch: 'Tippen, um ein GIF, ein Spritesheet oder mehrere Bilder auszuwählen',
       dropHint: 'GIF, PNG, JPG oder WebP. Die Bilder werden scharf auf {size} px gebracht.',
       reading: 'Wird gelesen …',
-      found: '{count, plural, one {# Bild} other {# Bilder}} · {seconds} s',
+      found: '{count, plural, one {# Bild} other {# Bilder}}, {seconds} s',
       count: '{count, plural, one {# Bild} other {# Bilder}}',
       more: '+{count}',
       where: 'Bilder',

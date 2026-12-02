@@ -60,8 +60,6 @@ export interface UiText {
   onThisPage: string;
   questions: string;
   relatedGuides: string;
-  /** Eyebrow above a guide's title */
-  guide: string;
   updated: string;
   /** '2026-10-12' -> '12 October 2026' */
   date(iso: string): string;
@@ -75,7 +73,6 @@ export interface UiText {
   notFound: { title: string; text(path: string): string; goHome: string; help: string; pageTitle: string };
   loadError: { title: string; offline: string; newVersion: string; generic: string; reload: string; details: string; pageTitle: string };
   recent: {
-    eyebrow: string;
     title: string;
     note: string;
     showAll(n: number): string;
@@ -150,7 +147,6 @@ export const UI_EN: UiText = {
   onThisPage: 'On this page',
   questions: 'Questions',
   relatedGuides: 'Related guides',
-  guide: 'Guide',
   updated: 'Updated',
   date: (iso) => {
     const [y, m, d] = iso.split('-').map(Number);
@@ -184,7 +180,6 @@ export const UI_EN: UiText = {
     pageTitle: `Something went wrong — ${SITE_NAME}`,
   },
   recent: {
-    eyebrow: 'Your projects',
     title: 'Continue where you left off',
     note: 'Projects are saved in this browser only. Back them up to keep a copy or to move them to another device.',
     showAll: (n) => (n ? `Show all ${n}` : 'Show all'),

@@ -6,7 +6,6 @@ import type { DoctorLanguage } from './load';
 const PL: DoctorLanguage = {
   doctor: {
     hero: {
-      eyebrow: 'Pack Doctor',
       title: 'Napraw zepsutą {pack} do Minecrafta',
       pack: 'paczkę tekstur',
       lead: 'Wrzuć paczkę, która nie działa. Pack Doctor znajdzie, co ją psuje, wyjaśni każdy problem, naprawi to, co da się bezpiecznie naprawić, i da ci naprawioną paczkę. Wszystko dzieje się w twojej przeglądarce: nic nie jest wysyłane.',
@@ -17,7 +16,7 @@ const PL: DoctorLanguage = {
       title: 'Twoja paczka',
       text: 'Plik .zip, .mcpack albo .mcaddon, który nie działa, albo jego folder.',
       drop: 'Upuść tu paczkę albo kliknij, żeby wybrać',
-      dropHint: '.zip · .mcpack · .mcaddon · albo folder',
+      dropHint: '.zip, .mcpack, .mcaddon, albo folder',
       folder: 'Wybierz folder',
       reading: 'Odczytywanie paczki…',
       change: 'Sprawdź inną',
@@ -353,7 +352,7 @@ const PL: DoctorLanguage = {
       },
       'sound-format': {
         title: 'Dźwięki, które nie są w Ogg Vorbis',
-        text: '{count, plural, one {# plik dźwiękowy jest} few {# pliki dźwiękowe są} many {# plików dźwiękowych jest} other {# pliku dźwiękowego jest}} w MP3, WAV albo innym formacie, czasem tylko ze zmienioną nazwą na .ogg. Java odtwarza tylko prawdziwe pliki Ogg Vorbis.',
+        text: '{count, plural, one {# plik dźwiękowy jest} few {# pliki dźwiękowe są} many {# plików dźwiękowych jest} other {# pliku dźwiękowego jest}} w MP3, WAV albo innym formacie, czasem tylko ze zmienioną nazwą na .ogg. Java odtwarza tylko pliki Ogg Vorbis.',
         steps: 'Przekonwertuj je na .ogg, na przykład edytorem dźwięków w Edytorze paczek tekstur, który importuje dźwięk i zapisuje Ogg Vorbis.',
       },
       'overlay-missing': {
@@ -490,8 +489,8 @@ const PL: DoctorLanguage = {
       },
       'not-png': {
         title: 'Obrazki, które tak naprawdę nie są PNG',
-        text: '{count, plural, one {# plik ma} few {# pliki mają} many {# plików ma} other {# pliku ma}} nazwę .png, ale zawiera obrazek JPEG, WebP, GIF, BMP albo TGA. Gra czyta tam tylko prawdziwe pliki PNG i pokazuje brakującą teksturę.',
-        fix: 'Zamienia je na prawdziwe pliki PNG.',
+        text: '{count, plural, one {# plik ma} few {# pliki mają} many {# plików ma} other {# pliku ma}} nazwę .png, ale zawiera obrazek JPEG, WebP, GIF, BMP albo TGA. Gra czyta tam tylko pliki PNG i pokazuje brakującą teksturę.',
+        fix: 'Zamienia je na pliki PNG.',
       },
       'wrong-image-type': {
         title: 'Obrazki w formacie, którego gra nie czyta',
@@ -527,6 +526,6 @@ const PL: DoctorLanguage = {
 };
 
 /** Pack Doctor is the tool's name on the Polish pages too. */
-export const SAME_AS_ENGLISH = ['doctor:hero.eyebrow'];
+export const SAME_AS_ENGLISH: string[] = [];
 
 export default PL;

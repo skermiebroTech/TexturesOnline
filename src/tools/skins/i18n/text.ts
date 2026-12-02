@@ -7,7 +7,6 @@ import { defineText } from '../../../i18n/editor-text';
 
 export const t = defineText('skins', {
   hero: {
-    eyebrow: 'Skin Maker',
     title: 'Design your own skin',
     lead: 'Paint on the skin template or right onto the 3D model, and watch your character come to life. Export for Java or Bedrock when you are done.',
   },
@@ -19,8 +18,8 @@ export const t = defineText('skins', {
   pick: {
     armStyle: 'Arm style',
     armStyleLabel: 'Arm style for new skins',
-    classic: 'Classic · 4px',
-    slim: 'Slim · 3px',
+    classic: 'Classic (4px)',
+    slim: 'Slim (3px)',
     size: 'Size',
     sizeLabel: 'Size for new skins',
     hd: 'HD 128×128',

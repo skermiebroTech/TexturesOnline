@@ -5,7 +5,6 @@ import type { MergeLanguage } from './load';
 const DE: MergeLanguage = {
   merge: {
     hero: {
-      eyebrow: 'Texture Packs zusammenführen',
       title: 'Minecraft Texture Packs zu {one} zusammenführen',
       one: 'einem',
       lead: 'Füge zwei bis acht Java- oder Bedrock-Packs hinzu und bring sie in eine Reihenfolge. Wo zwei Packs dieselbe Textur ändern, gewinnt das obere – genau wie im Spiel. Alles bleibt in deinem Browser.',
@@ -19,7 +18,7 @@ const DE: MergeLanguage = {
       readingOf: 'Pack {n} von {total} wird gelesen …',
       drop: 'Packs hierher ziehen oder klicken, um sie auszuwählen',
       dropMore: 'Weitere Packs hinzufügen',
-      dropHint: 'Zwei bis acht Packs · .zip für Java · .mcpack oder .mcaddon für Bedrock',
+      dropHint: 'Zwei bis acht Packs, .zip für Java, .mcpack oder .mcaddon für Bedrock',
       full: 'Mehr nimmt eine Zusammenführung nicht auf ({max} Packs). Entferne eins, um ein anderes hinzuzufügen.',
       tooMany: '{count, plural, one {Bis zu {max} Packs lassen sich zusammenführen: # Datei wurde nicht hinzugefügt.} other {Bis zu {max} Packs lassen sich zusammenführen: # Dateien wurden nicht hinzugefügt.}}',
       listLabel: 'Packs, höchste Priorität zuerst',
@@ -107,9 +106,9 @@ const DE: MergeLanguage = {
       mergedFiles: 'Zusammengeführte Dateien',
       mergedHint: 'Dateien, die das Spiel Eintrag für Eintrag liest, kombiniert aus jedem Pack, das sie hat.',
       leftOut: 'Weggelassen',
-      eyebrowPacks: '{count, plural, one {# Pack} other {# Packs}}',
+      packCount: '{count, plural, one {# Pack} other {# Packs}}',
       title: '{count, plural, one {# Pack zu „{name}“ zusammengeführt} other {# Packs zu „{name}“ zusammengeführt}}',
-      saved: 'In deinen Texture Packs gespeichert · {file}',
+      saved: 'In deinen Texture Packs gespeichert, {file}',
       statFiles: '{count, plural, one {Datei} other {Dateien}}',
       statTextures: '{count, plural, one {Textur} other {Texturen}}',
       statConflicts: '{count, plural, one {Konflikt} other {Konflikte}}',

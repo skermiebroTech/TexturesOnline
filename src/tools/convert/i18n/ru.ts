@@ -5,7 +5,6 @@ import type { ConvertLanguage } from './load';
 const RU: ConvertLanguage = {
   convert: {
     hero: {
-      eyebrow: 'Конвертер текстурпаков',
       title: 'Конвертируй текстурпаки между {java} и {bedrock}',
       lead: 'Преврати пак Java в .mcpack для Bedrock, пак Bedrock — в .zip для Java или обнови старый пак Java до версии, в которую ты играешь. Всё остаётся в твоём браузере.',
     },
@@ -13,7 +12,7 @@ const RU: ConvertLanguage = {
       title: 'Выбери пак',
       text: '.zip для Java, .mcpack для Bedrock или текстуры PNG с такими же именами, как в игре.',
       drop: 'Перетащи пак сюда или нажми, чтобы выбрать',
-      dropHint: '.zip для Java · .mcpack или .mcaddon для Bedrock · или текстуры PNG',
+      dropHint: '.zip для Java, .mcpack или .mcaddon для Bedrock, или текстуры PNG',
       reading: 'Чтение пака…',
       untitled: 'Пак без названия',
       pngTextures: 'Текстуры PNG',
@@ -62,7 +61,7 @@ const RU: ConvertLanguage = {
       allConverted: 'Все текстуры конвертированы: {count}',
       someConverted: 'Конвертировано {done} из {total, plural, one {# текстуры} few {# текстур} many {# текстур} other {# текстуры}}',
       noTextures: 'В паке нет текстур для конвертации',
-      saved: 'Сохранено как «{name}» в твоих текстурпаках · {file}',
+      saved: 'Сохранено как «{name}» в твоих текстурпаках, {file}',
       statConverted: 'конвертировано',
       statSkipped: 'пропущено',
       statKept: 'оставлено как свои',

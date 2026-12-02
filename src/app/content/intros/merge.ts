@@ -8,7 +8,6 @@ import type { ToolIntroBody } from '../tools';
 
 export const INTRO: ToolIntroBody = {
   base: 'merge',
-  eyebrow: 'Merge packs',
   heading: 'Merge Minecraft Texture Packs',
   appName: 'Minecraft Texture Pack Merger',
   lead: [

@@ -296,8 +296,8 @@ export const editorText = defineText('skins.editor', {
     layer: 'Layer',
     tool: 'Tool',
     brush: 'Brush',
-    touchHint: 'One finger paints · two fingers turn',
-    mouseHint: 'Drag to paint · right-drag to turn',
+    touchHint: 'One finger paints, two fingers turn',
+    mouseHint: 'Drag to paint, right-drag to turn',
     shapesOnTemplate: 'Shapes and selections work on the template. On the model you paint with the pencil.',
   },
   /** The 3D preview itself (skin-preview.ts) */

@@ -33,7 +33,7 @@ export function openPackSection(): HTMLElement {
   });
   dz.classList.add('pe-open-drop');
   const kinds = [
-    { icon: 'sparkles' as const, text: t.openPack.irisKind, sub: t.openPack.irisSub },
+    { icon: 'gpu' as const, text: t.openPack.irisKind, sub: t.openPack.irisSub },
     { icon: 'sun' as const, text: t.openPack.vanillaKind, sub: t.openPack.vanillaSub },
     { icon: 'cloud-sun' as const, text: t.openPack.bedrockKind, sub: t.openPack.bedrockSub },
   ];
@@ -46,7 +46,6 @@ export function openPackSection(): HTMLElement {
       h(
         'div',
         { class: 'pe-open-text' },
-        h('span', { class: 'eyebrow' }, icon('folder'), t.openPack.eyebrow),
         h('h2', { id: 'pe-open-title' }, t.openPack.title),
         h('p', { class: 'muted' }, t.openPack.text),
         h(

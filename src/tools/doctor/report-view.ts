@@ -79,7 +79,7 @@ const VARIANT: Partial<Record<IssueCode, (i: Issue) => string>> = {
 const LINKS: Record<IssueLink, { to: string; label: () => string; icon: IconName }> = {
   converter: { to: '/texture-pack-converter', label: () => r.links.converter, icon: 'repeat' },
   install: { to: '/guides/install-resource-packs', label: () => r.links.install, icon: 'download' },
-  'shaders-help': { to: '/help#iris', label: () => r.links.shadersHelp, icon: 'sparkles' },
+  'shaders-help': { to: '/help#iris', label: () => r.links.shadersHelp, icon: 'gpu' },
   formats: { to: '/guides/minecraft-pack-format-versions', label: () => r.links.formats, icon: 'bulletlist' },
   textures: { to: '/textures', label: () => r.links.textures, icon: 'image' },
   sounds: { to: '/help#sounds', label: () => r.links.sounds, icon: 'music' },
@@ -301,8 +301,8 @@ export function createReport(opts: Options): ReportHandle {
       h(
         'div',
         { class: 'cv-res-titles' },
-        h('span', { class: 'eyebrow' }, fmt(r.head.checkedFor, { target: targetText(target) })),
         h('h2', { id: titleId, class: 'dr-headline' }, fixed ? r.head.fixedTitle : good ? r.head.good : fmt(r.head.problems, { count: problems })),
+        h('p', { class: 'cv-res-meta faint small' }, fmt(r.head.checkedFor, { target: targetText(target) })),
         h('p', { class: 'muted' }, fixed ? (good ? r.head.fixedGood : fmt(r.head.fixedLeft, { count: problems })) : good ? r.head.goodText : r.actions.fixAllHint),
       ),
     );
@@ -515,7 +515,7 @@ export function createReport(opts: Options): ReportHandle {
       const bedrock = session.before.edition === 'bedrock';
       box.hidden = false;
       box.replaceChildren(
-        h('div', { class: 'cv-file' }, icon('check', { size: 20 }), h('strong', null, out.name), h('span', { class: 'faint small' }, `${formatBytes(out.blob.size)} · ${fmt(r.download.saved, { count: out.count })}`)),
+        h('div', { class: 'cv-file' }, icon('check', { size: 20 }), h('strong', null, out.name), h('span', { class: 'faint small' }, `${formatBytes(out.blob.size)}, ${fmt(r.download.saved, { count: out.count })}`)),
         h('p', { class: 'small muted' }, bedrock ? r.download.bedrock : r.download.java, h('a', { href: routeHref(`/help#${bedrock ? 'bedrock-packs' : 'java-packs'}`) }, r.download.help)),
       );
     } catch (err) {

@@ -116,7 +116,7 @@ export const GAME_OPTIONS: GameOption[] = [
   bool('HAND_LIGHT', 'Handheld Light', 'Light sources held in your hands light up the area around you.', 'LIGHTING', (s) => s.handLight),
 
   // ---- Shadows
-  bool('SHADOWS', 'Shadows', 'Real sun and moon shadows. Big performance impact!', 'SHADOWS', (s) => s.shadows),
+  bool('SHADOWS', 'Shadows', 'Shadows cast by the sun and moon. Big performance impact!', 'SHADOWS', (s) => s.shadows),
   range('SHADOW_BRIGHTNESS', 'Shadow Brightness', 'How much light still reaches shadowed spots.', 'SHADOWS', steps(0, 1, 0.05), (s) => s.shadowBrightness),
   range('SHADOW_SOFTNESS', 'Shadow Softness', 'Blur of shadow edges. 0 is sharp.', 'SHADOWS', steps(0, 4, 0.25), (s) => s.shadowSoftness),
   {

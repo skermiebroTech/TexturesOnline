@@ -3,8 +3,7 @@
 // about.ts. The English text is ABOUT_EN; translations fill in the same AboutText
 // (src/i18n/<lang>/about.ts).
 
-import type { IconName } from '../../ui/icons';
-import { el, ic, type Child, type ElNode } from '../../app/markup';
+import { el, type Child, type ElNode } from '../../app/markup';
 import { breadcrumbs, code, ext, faqList, link, strong, type FaqItem } from '../../app/content/blocks';
 import { ABOUT_META, pageMeta } from '../../app/seo/meta';
 import { PUBLISHER, REPO_URL, SITE_NAME, SOCIAL_PROFILES } from '../../app/site';
@@ -25,7 +24,6 @@ type Ten<T> = [T, T, T, T, T, T, T, T, T, T];
 export interface AboutText {
   differences: Six<Difference>;
   faq: FaqItem[];
-  eyebrow: string;
   title: string;
   intro: string;
   differentTitle: string;
@@ -39,8 +37,6 @@ export interface AboutText {
   notOfficial: string;
   questions: string;
 }
-
-const DIFFERENCE_ICONS: Six<IconName> = ['clock', 'repeat', 'sparkles', 'lock', 'code', 'cloud'];
 
 export const ABOUT_EN: AboutText = {
   differences: [
@@ -99,7 +95,6 @@ export const ABOUT_EN: AboutText = {
       a: [el('p', null, 'Open an issue on ', ext(`${REPO_URL}/issues`, 'GitHub'), '. Please say which tool, edition and version you were using.')],
     },
   ],
-  eyebrow: 'About',
   title: `About ${SITE_NAME}`,
   intro: `${SITE_NAME} is a free, open-source website for making Minecraft texture packs, skins and shaders in the browser, for Java Edition (${LATEST} and every release back to 1.6.1) and Bedrock Edition. It is made by ${PUBLISHER.name}.`,
   differentTitle: `What makes ${SITE_NAME} different`,
@@ -140,21 +135,15 @@ export function aboutText(locale: Locale = 'en'): AboutText {
 }
 
 /** What sets the site apart, as short facts (English; home page and About page). */
-export const DIFFERENCES: { icon: IconName; title: string; text: Child[] }[] = ABOUT_EN.differences.map((d, i) => ({ icon: DIFFERENCE_ICONS[i], ...d }));
+export const DIFFERENCES: { title: string; text: Child[] }[] = ABOUT_EN.differences;
 
-const differenceGrid = (headingTag: 'h2' | 'h3', locale: Locale): ElNode =>
+/** The six differences as a list: each one's title and a sentence about it. */
+const differenceList = (headingTag: 'h2' | 'h3', locale: Locale): ElNode =>
   el(
     'div',
-    { class: 'diff-grid' },
-    aboutText(locale).differences.map((d, i) =>
-      el('div', { class: 'diff-item' }, el('span', { class: 'diff-icon' }, ic(DIFFERENCE_ICONS[i])), el('div', null, el(headingTag, null, d.title), el('p', { class: 'muted' }, d.text))),
-    ),
+    { class: 'diff-list' },
+    aboutText(locale).differences.map((d) => el('div', { class: 'diff-item' }, el(headingTag, null, d.title), el('p', null, d.text))),
   );
-
-/** The six differences as a grid (home page section body). */
-export function differences(headingTag: 'h2' | 'h3' = 'h3', locale: Locale = 'en'): ElNode {
-  return differenceGrid(headingTag, locale);
-}
 
 const section = (id: string, title: string, ...body: Child[]): ElNode =>
   el('section', { class: 'guide-section', id, 'aria-labelledby': `${id}-title` }, el('h2', { id: `${id}-title` }, title), ...body);
@@ -171,7 +160,6 @@ export function aboutPage(locale: Locale = 'en'): ElNode {
     el(
       'header',
       { class: 'guide-hero' },
-      el('span', { class: 'eyebrow' }, ic('circle-info'), t.eyebrow),
       el('h1', { id: 'about-title', class: 'pixel-shadow' }, t.title),
       el('div', { class: 'guide-intro-text lead' }, el('p', null, t.intro)),
     ),
@@ -181,7 +169,7 @@ export function aboutPage(locale: Locale = 'en'): ElNode {
       el(
         'div',
         { class: 'guide-body' },
-        section('different', t.differentTitle, differenceGrid('h3', locale)),
+        section('different', t.differentTitle, differenceList('h3', locale)),
         section('tools', t.toolsTitle, el('ul', { class: 'guide-list' }, t.tools.map((item) => el('li', null, item)))),
         section('how', t.howTitle, el('p', null, t.how)),
         section(

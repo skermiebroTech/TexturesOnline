@@ -4,7 +4,6 @@ import { LATEST } from '../../app/content/facts';
 import type { AllText } from '../../tools/all/content';
 
 export const ALL: AllText = {
-  eyebrow: 'Todo',
   title: 'Todo lo que hay en Texture Pack Maker',
   lead: 'Cada herramienta, función, guía y página de ayuda en un solo lugar. Elige una tarjeta para ir directo. Todo es gratis y funciona en tu navegador.',
   jumpLabel: 'Ir a',
@@ -34,7 +33,7 @@ export const ALL: AllText = {
     swap: { title: 'Cambio de color', desc: 'Sustituye un color, colores parecidos o toda una escala de tonos en una textura, la selección o todo el pack, con un solo deshacer.' },
     biomes: { title: 'Colores de bioma', desc: 'Edita los mapas de color de la hierba, las hojas y las hojas secas con los biomas marcados y mira la hierba y las hojas en cualquier bioma.' },
     paint3d: { title: 'Pinta en 3D', desc: 'Pinta directamente sobre el modelo 3D de un bloque y mira cómo cambian todas sus caras a la vez.' },
-    mobs: { title: 'Mobs y entidades', desc: 'Repinta mobs sobre sus modelos 3D reales, parte por parte.' },
+    mobs: { title: 'Mobs y entidades', desc: 'Repinta mobs sobre sus modelos 3D, parte por parte.' },
     gear: { title: 'Monturas, armaduras y adornos', desc: 'Mira monturas, armaduras de caballo, sets de armadura y adornos de armadura en el mob que los lleva.' },
     effects: { title: 'Efectos con un clic', desc: 'Cambia el estilo de todo el pack a la vez: color, contraste, contornos, pastel, retro y más.' },
     animation: { title: 'Texturas animadas', desc: 'Anima cualquier bloque u objeto: pinta fotogramas con papel cebolla, ajusta la velocidad en ticks e importa o guarda GIF.' },

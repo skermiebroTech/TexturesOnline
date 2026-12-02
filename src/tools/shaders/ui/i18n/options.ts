@@ -51,7 +51,7 @@ export const ot = defineText('shaders.options', {
       },
       shadows: {
         label: 'Shadows',
-        description: 'Real shadows from the sun and moon. The biggest effect on frame rate: turn off on slow computers.',
+        description: 'Shadows cast by the sun and moon. The biggest effect on frame rate: turn off on slow computers.',
       },
       shadowBrightness: {
         label: 'Shadow brightness',

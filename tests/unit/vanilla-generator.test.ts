@@ -729,5 +729,5 @@ test('26.4-style post effect: passes use core/screentriangle when the version ha
 
 test('pack description names the one version the pack works in', () => {
   assert.equal(vanillaPackDescription('26.3'), 'Shaders for Java 26.3 only. Made with Texture Pack Maker');
-  assert.equal(vanillaPackDescription('1.21.4', 'Dusk'), 'Dusk · Shaders for Java 1.21.4 only. Made with Texture Pack Maker');
+  assert.equal(vanillaPackDescription('1.21.4', 'Dusk'), 'Dusk: Shaders for Java 1.21.4 only. Made with Texture Pack Maker');
 });

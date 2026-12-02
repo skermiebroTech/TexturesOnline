@@ -780,7 +780,7 @@ export function itemOptions(def: unknown): ItemOption[] {
     if (!isObj(node) || typeof node.type !== 'string') return [];
     const type = node.type.replace(/^minecraft:/, '');
     const off = translationOf(node.transformation, offset);
-    const label = labels.filter(Boolean).join(' · ');
+    const label = labels.filter(Boolean).join(', ');
     switch (type) {
       case 'model': {
         if (typeof node.model !== 'string') return [];

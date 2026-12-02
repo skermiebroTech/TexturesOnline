@@ -9,7 +9,7 @@ export const SHOTS = localShots({
   },
   editor: {
     alt: 'L’éditeur de textures avec la façade du fourneau ouverte dans l’éditeur de pixels 16×16, des traits orange autour de l’ouverture du feu et la même peinture sur le modèle 3D du fourneau dans l’aperçu.',
-    caption: 'On peint la façade du fourneau : l’aperçu 3D montre le changement sur le vrai modèle du bloc.',
+    caption: 'On peint la façade du fourneau : l’aperçu 3D montre le changement sur le modèle du fourneau.',
   },
   effects: {
     alt: 'L’onglet « Effects » avec le préréglage Autumn appliqué : des bandes avant et après de textures recolorées, et les blocs de mousse de la liste devenus brun orangé.',
@@ -45,7 +45,7 @@ export const SHOTS = localShots({
   },
   shaderIris: {
     alt: 'Le Shader Maker pour Iris et OptiFine au coucher du soleil : l’aperçu montre une lumière chaude et basse et de longues ombres, avec des préréglages et un curseur d’intensité du soleil.',
-    caption: 'Un pack de shaders Iris / OptiFine avec de vraies ombres, au coucher du soleil.',
+    caption: 'Un pack de shaders Iris / OptiFine avec des ombres du soleil, au coucher du soleil.',
   },
   vibrantVisuals: {
     alt: 'Le Shader Maker pour les Graphismes éclatants de Bedrock : un aperçu lumineux avec un ciel bleu, des préréglages, un curseur de luminosité du soleil et des notes indiquant qu’aucun mod n’est nécessaire.',

@@ -241,7 +241,7 @@ export function createBiomeView(store: TexStore, models: ModelService): BiomeVie
     pickedHex.textContent = rgbHex(c.rgb);
     const cell = biomeCell(c.looks);
     const reads = (c.look.kind === 'map' || c.look.kind === 'mix') && c.look.map === map;
-    pickedCell.textContent = reads ? ` · ${fmt(tb.pixel, { x: cell.x, y: cell.y })}` : '';
+    pickedCell.textContent = reads ? `, ${fmt(tb.pixel, { x: cell.x, y: cell.y })}` : '';
     pickedNote.hidden = reads && c.look.kind !== 'mix';
     if (c.look.kind === 'fixed') pickedNote.replaceChildren(icon('info'), h('span', null, fmt(tb.ownColour, { biome: name, hex: rgbHex(c.rgb) })));
     else if (c.look.kind === 'noise') pickedNote.replaceChildren(icon('info'), h('span', null, fmt(tb.noiseColour, { biome: name, a: rgbHex(c.look.rgb[0]), b: rgbHex(c.look.rgb[1]) })));

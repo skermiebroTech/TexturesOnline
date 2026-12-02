@@ -476,7 +476,7 @@ export function createPreviewPanel(store: TexStore, models: ModelService, hooks:
   function paintHead() {
     if (!entry || !view) return;
     headName.textContent = entry.name;
-    headSub.textContent = `${entry.kind === 'block' ? te.preview.kind.block : entry.kind === 'item' ? te.preview.kind.item : te.preview.kind.mob} · ${entry.id}`;
+    headSub.textContent = `${entry.kind === 'block' ? te.preview.kind.block : entry.kind === 'item' ? te.preview.kind.item : te.preview.kind.mob}, ${entry.id}`;
     head.title = entry.id;
     const cached = models.peekIcon(entry, fxOn());
     const draw = (img: HTMLCanvasElement | ImageData) => {
@@ -1290,7 +1290,7 @@ export function createPreviewPanel(store: TexStore, models: ModelService, hooks:
       }
       const c = hint.color;
       paintHintDot.style.background = c ? `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${(c[3] / 255).toFixed(3)})` : '';
-      paintHintText.replaceChildren(h('strong', null, hint.label), h('span', null, hint.locked ? ` · ${hint.locked}` : ` · ${hint.name} · ${hint.x}, ${hint.y}`));
+      paintHintText.replaceChildren(h('strong', null, hint.label), h('span', null, hint.locked ? `, ${hint.locked}` : `, ${hint.name}, ${hint.x}, ${hint.y}`));
     },
     pinFrame(path, frame) {
       pin = path === null && frame < 0 ? null : { path, frame };

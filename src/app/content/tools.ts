@@ -21,7 +21,6 @@ export interface ToolIntro {
   base?: 'textures' | 'convert' | 'merge' | 'doctor' | 'totem' | 'fonts' | 'skins' | 'shaders';
   accent: string;
   icon: IconName;
-  eyebrow: string;
   heading: string;
   lead: Child[];
   /** Name used in structured data (WebApplication) */
@@ -44,7 +43,7 @@ export interface ToolIntro {
 export type ToolIntroBody = Omit<ToolIntro, 'tool' | 'accent' | 'icon'>;
 
 /** The translatable part of a tool introduction. */
-export type ToolIntroText = Pick<ToolIntro, 'eyebrow' | 'heading' | 'lead' | 'appName' | 'features' | 'featureList' | 'howTitle' | 'steps' | 'extra' | 'faq' | 'cta'> & {
+export type ToolIntroText = Pick<ToolIntro, 'heading' | 'lead' | 'appName' | 'features' | 'featureList' | 'howTitle' | 'steps' | 'extra' | 'faq' | 'cta'> & {
   /** Alt text of the page's link-preview screenshot */
   screenshotCaption?: string;
 };
@@ -62,7 +61,7 @@ const TOOL_LOOK: Record<IntroTool, Pick<ToolIntro, 'accent' | 'icon'>> = {
   painting: { accent: 'accent-green', icon: 'image' },
   gui: { accent: 'accent-green', icon: 'layout' },
   disc: { accent: 'accent-green', icon: 'music' },
-  glint: { accent: 'accent-green', icon: 'sparkles' },
+  glint: { accent: 'accent-green', icon: 'diamond-gem' },
   converter: { accent: 'accent-green', icon: 'repeat' },
   merge: { accent: 'accent-green', icon: 'git-merge' },
   doctor: { accent: 'accent-green', icon: 'potion' },
@@ -71,7 +70,7 @@ const TOOL_LOOK: Record<IntroTool, Pick<ToolIntro, 'accent' | 'icon'>> = {
   skins: { accent: 'accent-blue', icon: 'human' },
   skinpack: { accent: 'accent-blue', icon: 'package' },
   cape: { accent: 'accent-blue', icon: 'bookmark' },
-  shaders: { accent: 'accent-purple', icon: 'sparkles' },
+  shaders: { accent: 'accent-purple', icon: 'sun' },
 };
 
 /** Each tool's introduction is a chunk of its own: a page loads only its tool's. */
@@ -159,7 +158,6 @@ export function toolIntro(tool: IntroTool, opts: { prerender: boolean; locale?: 
     el(
       'header',
       { class: 'tool-intro-head' },
-      el('span', { class: 'eyebrow' }, ic(t.icon), t.eyebrow),
       el(H, { id: `intro-${tool}-title`, class: opts.prerender ? 'pixel-shadow' : null }, t.heading),
       el('p', { class: 'lead' }, t.lead),
       opts.prerender
@@ -170,24 +168,20 @@ export function toolIntro(tool: IntroTool, opts: { prerender: boolean; locale?: 
           )
         : null,
     ),
+    el('div', { class: 'tool-intro-card' }, el(sub, null, t.howTitle), steps(t.steps)),
     el(
       'div',
-      { class: 'tool-intro-grid' },
+      { class: 'tool-intro-card' },
+      el(sub, null, u.toolIntro.whatYouCanDo),
       el(
-        'div',
-        { class: 'tool-intro-card' },
-        el(sub, null, u.toolIntro.whatYouCanDo),
-        el(
-          'ul',
-          { class: 'tool-intro-list' },
-          t.features.map((f) => el('li', null, ic('check'), el('span', null, f))),
-        ),
+        'ul',
+        { class: 'tool-intro-list' },
+        t.features.map((f) => el('li', null, ic('check'), el('span', null, f))),
       ),
-      el('div', { class: 'tool-intro-card' }, el(sub, null, t.howTitle), steps(t.steps)),
     ),
     t.extra ? t.extra(sub) : null,
-    el('div', { class: 'tool-intro-faq' }, el(sub, null, u.toolIntro.questions), el('div', { class: 'tool-intro-card flush' }, faqList(t.faq, { idPrefix: `${tool}-faq` }))),
-    el('div', { class: 'tool-intro-guides' }, el(sub, null, u.toolIntro.guides), guideCards(t.guides, opts.prerender ? 'h3' : 'h4', 2, t.locale)),
+    el('div', { class: 'tool-intro-faq' }, el(sub, null, u.toolIntro.questions), faqList(t.faq, { idPrefix: `${tool}-faq` })),
+    el('div', { class: 'tool-intro-guides' }, el(sub, null, u.toolIntro.guides), guideCards(t.guides, opts.prerender ? 'h3' : 'h4', t.locale)),
     t.related?.length
       ? el('div', { class: 'tool-intro-guides tool-intro-related' }, el(sub, null, u.toolIntro.related), relatedTools(t.related, opts.prerender ? 'h3' : 'h4', t.locale))
       : null,
@@ -206,8 +200,7 @@ function relatedTools(paths: string[], headingTag: string, locale: Locale): ElNo
       { class: ['guide-card', intro?.accent ?? 'accent-green'], to: path },
       el('span', { class: 'guide-card-icon' }, ic(intro?.icon ?? 'tools')),
       el('span', { class: 'guide-card-text' }, el(headingTag, { class: 'guide-card-title' }, meta.label), el('span', { class: 'guide-card-desc' }, meta.description)),
-      ic('arrow-right', { class: 'guide-card-go' }),
     );
   });
-  return el('div', { class: ['guide-grid', 'cols-2'] }, cards.filter((c): c is ElNode => !!c));
+  return el('div', { class: 'guide-grid' }, cards.filter((c): c is ElNode => !!c));
 }

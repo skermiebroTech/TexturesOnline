@@ -5,7 +5,6 @@ import type { TotemLanguage } from './load';
 const PT_BR: TotemLanguage = {
   totem: {
     hero: {
-      eyebrow: 'Criador de totens',
       title: 'Criador de totem da imortalidade personalizado',
       lead: 'Transforme qualquer skin de Minecraft em um totem da imortalidade com a cara do jogador e baixe como pacote de recursos para Java ou Bedrock. Tudo acontece no seu navegador.',
       yourSkin: 'Sua skin',

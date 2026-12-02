@@ -6,8 +6,6 @@ import { defineText } from '../../../i18n/editor-text';
 
 export const t = defineText('convert', {
   hero: {
-    eyebrow: 'Texture Pack Converter',
-    /** {java} and {bedrock} are the highlighted edition names */
     title: 'Convert texture packs between {java} and {bedrock}',
     lead: 'Turn a Java pack into a Bedrock .mcpack, a Bedrock pack into a Java .zip, or update an old Java pack to the version you play. Everything stays in your browser.',
   },
@@ -15,7 +13,7 @@ export const t = defineText('convert', {
     title: 'Choose a pack',
     text: 'A Java .zip, a Bedrock .mcpack, or PNG textures named like the game’s.',
     drop: 'Drop a pack here or click to browse',
-    dropHint: '.zip for Java · .mcpack or .mcaddon for Bedrock · or PNG textures',
+    dropHint: '.zip for Java, .mcpack or .mcaddon for Bedrock, or PNG textures',
     reading: 'Reading pack…',
     untitled: 'Untitled pack',
     pngTextures: 'PNG textures',
@@ -65,7 +63,7 @@ export const t = defineText('convert', {
     allConverted: '{count, plural, one {All # texture converted} other {All # textures converted}}',
     someConverted: '{done} of {total, plural, one {# texture} other {# textures}} converted',
     noTextures: 'The pack has no textures to convert',
-    saved: 'Saved as “{name}” in your texture packs · {file}',
+    saved: 'Saved as “{name}” in your texture packs ({file})',
     statConverted: 'converted',
     statSkipped: 'skipped',
     statKept: 'kept as custom',

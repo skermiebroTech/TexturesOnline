@@ -119,7 +119,7 @@ const ES: GuiLanguage = {
       scale: 'Escala de GUI {scale}',
       hint: 'Haz clic en una parte para pintarla.',
       hintTouch: 'Toca una parte para pintarla.',
-      hitTip: '{name} · {file}',
+      hitTip: '{name}, {file}',
       paused: 'Las animaciones están en pausa porque tu dispositivo pide menos movimiento.',
       panoramaMissing: 'No se pudo descargar el panorama de esta versión, así que se ve oscuro. Se carga en cuanto tengas conexión.',
     },

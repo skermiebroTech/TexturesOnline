@@ -6,7 +6,6 @@ import type { FontsLanguage } from './load';
 const PL: FontsLanguage = {
   fonts: {
     hero: {
-      eyebrow: 'Kreator czcionek',
       title: 'Kreator czcionek do Minecrafta',
       lead: 'Narysuj własną czcionkę pikselową albo zamień na nią dowolny plik czcionki, zobacz ją na czacie, tabliczkach i w książkach, a potem pobierz paczkę zasobów, która zmienia tekst w grze. Do Javy i Bedrocka, wszystko w twojej przeglądarce.',
       yourGlyph: 'Twoje litery',
@@ -44,7 +43,7 @@ const PL: FontsLanguage = {
       deviceName: 'Czcionka urządzenia: {name}',
       notFont: 'Ten plik nie jest czcionką, którą ta przeglądarka umie odczytać.',
       loading: 'Odczytywanie czcionki…',
-      loaded: '{name} · {count, plural, one {# znak} few {# znaki} many {# znaków} other {# znaku}} znane temu narzędziu',
+      loaded: '{name}, {count, plural, one {# znak} few {# znaki} many {# znaków} other {# znaku}} znane temu narzędziu',
       loadedNoCount: '{name}',
       pixelSize: 'Rozmiar',
       pixelSizeHint: 'Rozmiar czcionki w pikselach znaku. Czcionki pikselowe są najostrzejsze w rozmiarze, w jakim je narysowano.',
@@ -176,7 +175,7 @@ const PL: FontsLanguage = {
       projectsText: 'Pliki czcionki trafiają do wybranej paczki (czcionka, którą już ma, zostaje zastąpiona). Paczkę możesz dalej edytować w Edytorze paczek tekstur.',
       projectsNone: 'W tej przeglądarce nie ma jeszcze zapisanych paczek tekstur ({edition}).',
       newProject: 'Nowa paczka tekstur z tą czcionką',
-      projectInfo: '{edition} · zmieniona {when}',
+      projectInfo: '{edition}, zmieniona {when}',
       saveFailed: 'Nie udało się zapisać paczki tekstur',
       replacedFont: 'Stara czcionka paczki została zastąpiona.',
     },

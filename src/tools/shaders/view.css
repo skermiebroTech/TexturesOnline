@@ -1401,19 +1401,12 @@ button.sh-stage-chip:active,
   counter-increment: sh-step;
 }
 .sh-steps > li::before {
-  content: counter(sh-step);
+  content: counter(sh-step) '.';
   position: absolute;
   top: 0;
   left: 0;
-  display: grid;
-  place-items: center;
   width: 24px;
-  height: 24px;
-  border-radius: var(--r-xs);
-  background: var(--tool-accent-soft);
-  color: var(--tool-accent);
-  font-weight: 700;
-  line-height: 24px;
+  color: var(--text-3);
 }
 .sh-steps.is-compact > li {
   color: var(--text-2);

@@ -193,7 +193,7 @@ export const HELP: HelpText = {
         tabbed(
           'iris',
           [
-            { value: 'iris', label: 'Iris (recomendado)', icon: 'sparkles', content: [steps(IRIS_STEPS)] },
+            { value: 'iris', label: 'Iris (recomendado)', icon: 'gpu', content: [steps(IRIS_STEPS)] },
             {
               value: 'optifine',
               label: 'OptiFine',
@@ -319,7 +319,7 @@ export const HELP: HelpText = {
         p(
           'Sí. Elige ',
           strong('Mobs'),
-          ' en la lista de texturas (Blocks · Items · Mobs · All) o abre cualquier textura de la carpeta entity. La criatura aparece en 3D y se pinta como un bloque. Usa las opciones de al lado (variante, edad, color de lana, profesión, etc.) para llegar a cada textura que usa; capas como la lana de oveja, los ojos que brillan y la ropa de los aldeanos se pintan en sus propias texturas. En la lista Parts, haz clic en una parte para ocultarla y pintar lo que tapa, doble clic para ver solo esa parte, y Show all para que vuelva todo. Las criaturas de Bedrock usan los modelos propios de Bedrock y se conservan las máscaras de tinte ocultas en sus píxeles transparentes.',
+          ' en la lista de texturas (Blocks / Items / Mobs / All) o abre cualquier textura de la carpeta entity. La criatura aparece en 3D y se pinta como un bloque. Usa las opciones de al lado (variante, edad, color de lana, profesión, etc.) para llegar a cada textura que usa; capas como la lana de oveja, los ojos que brillan y la ropa de los aldeanos se pintan en sus propias texturas. En la lista Parts, haz clic en una parte para ocultarla y pintar lo que tapa, doble clic para ver solo esa parte, y Show all para que vuelva todo. Las criaturas de Bedrock usan los modelos propios de Bedrock y se conservan las máscaras de tinte ocultas en sus píxeles transparentes.',
         ),
       ],
     },
@@ -398,7 +398,7 @@ export const HELP: HelpText = {
       id: 'sounds',
       q: '¿Puedo cambiar los sonidos de mi pack?',
       a: [
-        p('Sí. En el editor de texture packs, pulsa la nota musical al final del selector Blocks · Items · Mobs · All. Busca un sonido por nombre o categoría y pulsa reproducir para oírlo. Ábrelo y usa ', strong('Replace'), ' para cambiar un archivo por tu propio audio (MP3, WAV, OGG, M4A y más) o grábalo con el micrófono. Arrastra los controles de la forma de onda para recortarlo, ajusta el volumen o pulsa ', strong('Normalise'), ', y con Reset vuelves al sonido del juego. Los sonidos reemplazados se guardan en Ogg Vorbis y se exportan con tu pack: en Java van a ', code('assets/minecraft/sounds'), ' y en Bedrock a ', code('sounds/'), ' con sus entradas en ', code('sound_definitions.json'), '.'),
+        p('Sí. En el editor de texture packs, pulsa la nota musical al final del selector Blocks / Items / Mobs / All. Busca un sonido por nombre o categoría y pulsa reproducir para oírlo. Ábrelo y usa ', strong('Replace'), ' para cambiar un archivo por tu propio audio (MP3, WAV, OGG, M4A y más) o grábalo con el micrófono. Arrastra los controles de la forma de onda para recortarlo, ajusta el volumen o pulsa ', strong('Normalise'), ', y con Reset vuelves al sonido del juego. Los sonidos reemplazados se guardan en Ogg Vorbis y se exportan con tu pack: en Java van a ', code('assets/minecraft/sounds'), ' y en Bedrock a ', code('sounds/'), ' con sus entradas en ', code('sound_definitions.json'), '.'),
         p('La grabación solo pide acceso al micrófono al pulsar Start; si está bloqueado, permítelo para este sitio desde el icono de la barra de direcciones. Las grabaciones nunca salen de tu dispositivo. Deja la mayoría de sonidos en mono para que suenen desde donde ocurren en el mundo, y usa estéreo para la música y los menús. Los sonidos de Java se reproducen directamente desde los servidores de Mojang, que no dejan a las webs leer el audio, así que puedes escucharlos pero solo recortar los que subas o grabes. La edición de sonidos funciona en Java 1.7.10 o posterior y en Bedrock.'),
       ],
     },
@@ -490,7 +490,7 @@ export const HELP: HelpText = {
       q: '¿Puedo crear shaders sin mods?',
       a: [
         p(
-          `Sí. En Java 1.17 y posteriores, un paquete de recursos puede cambiar los shaders del propio Minecraft (color, viñeta, niebla y bloom en ${LATEST}). En Bedrock, un pack de Visuales vibrantes cambia la iluminación, el cielo, la niebla y el agua integrados. Las sombras y los reflejos reales en Java siguen necesitando Iris u OptiFine. `,
+          `Sí. En Java 1.17 y posteriores, un paquete de recursos puede cambiar los shaders del propio Minecraft (color, viñeta, niebla y bloom en ${LATEST}). En Bedrock, un pack de Visuales vibrantes cambia la iluminación, el cielo, la niebla y el agua integrados. Las sombras del sol y los reflejos en Java siguen necesitando Iris u OptiFine. `,
           link('/guides/make-shaders-without-mods', 'Cómo funciona'),
           '.',
         ),
@@ -528,7 +528,6 @@ export const HELP: HelpText = {
     allGuides: 'Todas las guías',
   },
   bothEditions: 'Java y Bedrock',
-  eyebrow: 'Guía de instalación y ayuda',
   title: 'Cómo instalar texture packs, skins y shaders',
   lead: 'Mete tus creaciones en Minecraft: guías paso a paso para Java y Bedrock en PC, Mac, móviles y consolas, y respuestas a las preguntas más comunes.',
   faqTitle: 'Preguntas frecuentes',

@@ -38,7 +38,7 @@ export const OPTIONS: OptionDef[] = [
 
   // ---- Shadows
   { key: 'shadows', label: 'Shadows', group: GROUPS.shadows, type: 'toggle', default: true,
-    description: 'Real shadows from the sun and moon. The biggest effect on frame rate: turn off on slow computers.' },
+    description: 'Shadows cast by the sun and moon. The biggest effect on frame rate: turn off on slow computers.' },
   { key: 'shadowBrightness', label: 'Shadow brightness', group: GROUPS.shadows, type: 'range', default: 0.25, min: 0, max: 1, step: 0.05, dependsOn: 'shadows',
     description: 'How much light still reaches shadowed spots. 0 gives deep, dark shadows.' },
   { key: 'shadowSoftness', label: 'Shadow softness', group: GROUPS.shadows, type: 'range', default: 1, min: 0, max: 4, step: 0.1, dependsOn: 'shadows',

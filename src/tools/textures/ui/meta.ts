@@ -25,7 +25,7 @@ const CATEGORY_ICONS: Record<TextureCategory, IconName> = {
   entity: 'human',
   armor: 'shirt',
   gui: 'layout',
-  particle: 'sparkle',
+  particle: 'wind',
   environment: 'cloud-sun',
   painting: 'image',
   effect: 'potion',

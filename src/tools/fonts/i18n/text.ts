@@ -5,7 +5,6 @@ import { defineText } from '../../../i18n/editor-text';
 
 export const t = defineText('fonts', {
   hero: {
-    eyebrow: 'Font Maker',
     title: 'Minecraft Font Maker',
     lead: 'Draw your own pixel font or turn any font file into one, see it in chat, on signs and in books, then download a resource pack that changes the game’s text. For Java and Bedrock, all in your browser.',
     yourGlyph: 'Your letters',
@@ -44,7 +43,7 @@ export const t = defineText('fonts', {
     deviceName: 'Device font: {name}',
     notFont: 'That file is not a font this browser can read.',
     loading: 'Reading the font…',
-    loaded: '{name} · {count, plural, one {# character} other {# characters}} this tool knows',
+    loaded: '{name}: {count, plural, one {# character} other {# characters}} this tool knows',
     loadedNoCount: '{name}',
     pixelSize: 'Size',
     pixelSizeHint: 'Font size in glyph pixels. Pixel fonts look sharpest at the size they were drawn for.',
@@ -178,7 +177,7 @@ export const t = defineText('fonts', {
     projectsText: 'The font’s files go into the pack you choose (a font it already has is replaced). You can keep editing the pack in the Texture Pack Maker.',
     projectsNone: 'No {edition} texture packs saved in this browser yet.',
     newProject: 'New texture pack with this font',
-    projectInfo: '{edition} · updated {when}',
+    projectInfo: '{edition}, updated {when}',
     saveFailed: 'Couldn’t save the texture pack',
     replacedFont: 'The pack’s old font was replaced.',
   },

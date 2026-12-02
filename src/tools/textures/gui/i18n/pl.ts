@@ -123,7 +123,7 @@ const PL: GuiLanguage = {
       scale: 'Wielkość interfejsu {scale}',
       hint: 'Kliknij część, żeby ją malować.',
       hintTouch: 'Stuknij część, żeby ją malować.',
-      hitTip: '{name} · {file}',
+      hitTip: '{name}, {file}',
       paused: 'Animacje są wstrzymane, bo twoje urządzenie prosi o mniej ruchu.',
       panoramaMissing: 'Nie udało się pobrać panoramy tej wersji, więc jest ciemna. Wczyta się, gdy będziesz online.',
     },

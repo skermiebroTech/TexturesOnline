@@ -5,7 +5,6 @@
    ========================================================================================= */
 .skins-view {
   --sk-stage-bg:
-    radial-gradient(circle at 50% 42%, var(--tool-accent-soft), transparent 68%),
     linear-gradient(var(--grid-line) 2px, transparent 2px) 0 0 / 16px 16px,
     linear-gradient(90deg, var(--grid-line) 2px, transparent 2px) 0 0 / 16px 16px,
     var(--bg-elev);
@@ -194,7 +193,6 @@
   border-color: color-mix(in srgb, var(--tool-accent) 55%, var(--border));
   box-shadow:
     var(--inner-hi),
-    0 18px 44px -14px var(--tool-accent-glow),
     var(--shadow-2);
 }
 .sk-starter:active {
@@ -242,7 +240,6 @@
 }
 .sk-starter-template .sk-starter-stage {
   background:
-    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 68%),
     linear-gradient(var(--grid-line) 2px, transparent 2px) 0 0 / 16px 16px,
     linear-gradient(90deg, var(--grid-line) 2px, transparent 2px) 0 0 / 16px 16px,
     var(--bg-elev);
@@ -316,15 +313,6 @@
   flex: 1;
   min-width: 0;
   gap: 2px;
-}
-.sk-totem-link > .icon {
-  flex: none;
-  color: var(--text-3);
-  transition: transform var(--dur-1) var(--ease);
-}
-.sk-totem-link:hover > .icon {
-  transform: translateX(3px);
-  color: var(--tool-accent);
 }
 /* The editor opened from a pack of the Skin Pack Maker: the way back names the pack (an arrow alone on phones) */
 .sk-pack-back {
@@ -1182,7 +1170,6 @@
 }
 .sk-backdrop[data-id='studio'] {
   background:
-    radial-gradient(circle at 50% 45%, var(--tool-accent-soft), transparent 70%),
     conic-gradient(var(--checker-a) 25%, var(--checker-b) 0 50%, var(--checker-a) 0 75%, var(--checker-b) 0) 0 0 / 8px 8px;
 }
 .sk-backdrop:hover {
@@ -1509,7 +1496,6 @@
   border-radius: var(--r-md);
   background: var(--sk-stage-bg, var(--bg-elev));
   background:
-    radial-gradient(circle at 50% 42%, var(--tool-accent-soft), transparent 68%),
     var(--bg-elev);
 }
 .sk-export-figure figcaption {
@@ -1606,19 +1592,12 @@
   counter-increment: sk-step;
 }
 .sk-steps li::before {
-  content: counter(sk-step);
+  content: counter(sk-step) '.';
   position: absolute;
   left: 0;
   top: 0;
-  display: grid;
-  place-items: center;
   width: 24px;
-  height: 24px;
-  border-radius: var(--r-sm);
-  background: var(--tool-accent-soft);
-  color: var(--tool-accent);
-  font-size: var(--fs-sm);
-  line-height: 1;
+  color: var(--text-3);
 }
 .sk-steps strong {
   color: var(--text);
@@ -1756,7 +1735,6 @@
   padding: 3px 0 2px;
   border-radius: var(--r-sm);
   background:
-    radial-gradient(circle at 50% 42%, var(--tool-accent-soft), transparent 68%),
     var(--bg-elev);
   color: var(--text-3);
 }

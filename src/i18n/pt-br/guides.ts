@@ -38,7 +38,6 @@ const VIDEO = 'Gráficos...';
 const IRIS_SHADERS = 'Pacote de sombreadores...';
 
 export const GUIDES_INDEX: GuidesIndexText = {
-  eyebrow: 'Guias',
   title: 'Guias de texture packs, skins e shaders de Minecraft',
   lead: 'Respostas claras e conferidas para criadores de Minecraft: como fazer e instalar texture packs, skins e shaders no Java e no Bedrock, e qual pack format cada versão do Java precisa.',
   more: ['Procurando instruções de instalação passo a passo para cada plataforma? Veja o ', link('/help', 'guia de instalação e perguntas frequentes'), '.'],
@@ -123,7 +122,7 @@ const makeATexturePack: GuideText = {
       body: [
         p(MAKE_PACK_STEPS[1]),
         p(
-          'Cada textura aparece no seu modelo 3D real: uma fornalha mostra a frente, as laterais e o topo, escadas e lajes mostram o formato, e os mobs mostram as partes do corpo. Pinte com lápis, balde, linha, formas, ruído e seletor de cor, espelhe os traços e desfaça o que quiser. A prévia em mosaico mostra como um bloco se repete no chão, para as emendas não aparecerem.',
+          'Cada textura aparece no seu modelo 3D do jogo: uma fornalha mostra a frente, as laterais e o topo, escadas e lajes mostram o formato, e os mobs mostram as partes do corpo. Pinte com lápis, balde, linha, formas, ruído e seletor de cor, espelhe os traços e desfaça o que quiser. A prévia em mosaico mostra como um bloco se repete no chão, para as emendas não aparecerem.',
         ),
         p(
           'Prefere ver o bloco enquanto pinta? Mude o editor para ',
@@ -1222,7 +1221,7 @@ const shadersWithoutMods: GuideText = {
   intro: [
     p(
       strong('Sim, com limites.'),
-      ` Você não precisa de OptiFine, Iris nem de nenhum outro mod para efeitos de shader básicos. No Java 1.17 e mais novos, um pacote de recursos comum pode substituir alguns dos arquivos de shader do próprio Minecraft, então você ganha correção de cor, vinheta, mudanças na neblina e, na ${LATEST}, bloom sem instalar nada. No Bedrock não é permitido código de shader próprio, mas um pacote de Visuais Vibrantes ajusta a iluminação, o céu, a neblina e a água do jogo. Sombras e reflexos de verdade no Java ainda precisam de Iris ou OptiFine.`,
+      ` Você não precisa de OptiFine, Iris nem de nenhum outro mod para efeitos de shader básicos. No Java 1.17 e mais novos, um pacote de recursos comum pode substituir alguns dos arquivos de shader do próprio Minecraft, então você ganha correção de cor, vinheta, mudanças na neblina e, na ${LATEST}, bloom sem instalar nada. No Bedrock não é permitido código de shader próprio, mas um pacote de Visuais Vibrantes ajusta a iluminação, o céu, a neblina e a água do jogo. Sombras do sol e reflexos no Java ainda precisam de Iris ou OptiFine.`,
     ),
   ],
   howto: { name: 'Como fazer um shader pack para Minecraft Java sem mods', steps: VANILLA_SHADER_STEPS },
@@ -1240,7 +1239,7 @@ const shadersWithoutMods: GuideText = {
             ['Distância e cor da neblina', 'Java 1.17 e mais novos'],
             ['Bloom (brilho em tela cheia)', `Java ${LATEST} e mais novos`],
             ['Plantas balançando', 'Só 1.17 – 1.21.4 e 1.21.6 – 1.21.10'],
-            ['Sombras reais, reflexos, raios de luz', 'Impossível sem Iris ou OptiFine'],
+            ['Sombras do sol, reflexos, raios de luz', 'Impossível sem Iris ou OptiFine'],
           ],
         ),
         p(`O Java ${LATEST} trouxe um efeito de tela cheia sempre ativo, por isso o bloom e uma correção de cor mais limpa funcionam nele. As versões 1.16.5 e anteriores não têm shaders do mundo substituíveis.`),
@@ -1269,7 +1268,7 @@ const shadersWithoutMods: GuideText = {
       title: 'Shaders sem OptiFine: use o Iris',
       body: [
         p(
-          `Se “sem mods” quer dizer “sem OptiFine”, a resposta é o Iris. Ele carrega os mesmos shader packs (sombras reais do sol, folhas balançando, água com reflexo, raios de luz), roda junto com o mod de desempenho Sodium e está disponível do Java 1.16.5 ao ${LATEST}. No momento em que este guia foi escrito, o OptiFine vai até a 26.2.`,
+          `Se “sem mods” quer dizer “sem OptiFine”, a resposta é o Iris. Ele carrega os mesmos shader packs (sombras do sol, folhas balançando, água com reflexo, raios de luz), roda junto com o mod de desempenho Sodium e está disponível do Java 1.16.5 ao ${LATEST}. No momento em que este guia foi escrito, o OptiFine vai até a 26.2.`,
         ),
         steps([
           ['Baixe o instalador do Iris em ', ext('https://www.irisshaders.dev/', 'irisshaders.dev'), ' e execute. Ele instala o Iris e o Sodium para a versão que você escolher.'],
@@ -2578,7 +2577,7 @@ const pbrPack: GuideText = {
     {
       id: 'metal',
       q: 'Por que o metal deve ser 0 ou 100?',
-      a: [p('Coisas de verdade são de metal ou não, e tanto o labPBR quanto os Visuais Vibrantes tratam cada pixel como uma coisa ou outra. Valores no meio ficam cinzentos e sem graça. Para uma pedra brilhante, aumente o Brilho e deixe o Metal em 0.')],
+      a: [p('Um material é de metal ou não, e tanto o labPBR quanto os Visuais Vibrantes tratam cada pixel como uma coisa ou outra. Valores no meio ficam cinzentos e sem graça. Para uma pedra brilhante, aumente o Brilho e deixe o Metal em 0.')],
     },
   ],
   ctaLabel: 'Abrir o Texture Pack Maker',
@@ -3120,7 +3119,7 @@ const customTotem: GuideText = {
           'O pack foi feito para outra versão do Java: antes da 1.13 o arquivo tem outro nome. Faça de novo para a versão que você joga.',
           ['O zip tem uma pasta em vez dos arquivos: o ', code('pack.mcmeta'), ' ou o ', code('manifest.json'), ' precisa ficar no topo do zip.'],
         ]),
-        p(link('/guides/install-resource-packs', 'Como instalar pacotes de recursos'), ' · ', link('/guides/texture-pack-not-working', 'Texture pack não funciona: soluções')),
+        p(link('/guides/install-resource-packs', 'Como instalar pacotes de recursos'), ', ', link('/guides/texture-pack-not-working', 'Texture pack não funciona: soluções')),
       ],
     },
   ],

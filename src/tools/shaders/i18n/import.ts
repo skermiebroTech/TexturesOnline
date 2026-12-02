@@ -17,7 +17,7 @@ export const it = defineText('shaders.import', {
   edited: '{name} (edited)',
   title: 'Open a shader pack',
   reading: 'Reading',
-  readLocally: '{size} · read on your device, nothing is uploaded',
+  readLocally: '{size}, read on your device, nothing is uploaded',
   chooseAnother: 'Choose another pack file',
   cantOpen: "This file can't be opened here",
   chooseAnotherButton: 'Choose another file',

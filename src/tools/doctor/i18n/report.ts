@@ -320,7 +320,7 @@ export const r = defineText('doctor.report', {
     },
     'sound-format': {
       title: 'Sounds that aren’t Ogg Vorbis',
-      text: '{count, plural, one {# sound file is} other {# sound files are}} MP3, WAV or another format, sometimes just renamed to .ogg. Java only plays real Ogg Vorbis files.',
+      text: '{count, plural, one {# sound file is} other {# sound files are}} MP3, WAV or another format, sometimes just renamed to .ogg. Java only plays Ogg Vorbis files.',
       steps: 'Convert them to .ogg, for example with the sound editor of the Texture Pack Maker, which imports audio and saves Ogg Vorbis.',
     },
     'overlay-missing': {
@@ -457,8 +457,8 @@ export const r = defineText('doctor.report', {
     },
     'not-png': {
       title: 'Images that aren’t really PNGs',
-      text: '{count, plural, one {# file is} other {# files are}} named .png but hold a JPEG, WebP, GIF, BMP or TGA image. The game only reads real PNG files there and shows the missing texture.',
-      fix: 'Converts them to real PNGs.',
+      text: '{count, plural, one {# file is} other {# files are}} named .png but hold a JPEG, WebP, GIF, BMP or TGA image. The game only reads PNG files there and shows the missing texture.',
+      fix: 'Converts them to PNG.',
     },
     'wrong-image-type': {
       title: 'Images in a format the game doesn’t read',

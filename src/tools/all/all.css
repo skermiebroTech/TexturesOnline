@@ -58,10 +58,7 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 40px;
   height: 40px;
-  border-radius: var(--r-md);
-  background: var(--tool-accent-soft);
   color: var(--tool-accent);
 }
 

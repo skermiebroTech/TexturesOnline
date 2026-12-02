@@ -252,7 +252,7 @@ function buildEditor(root: HTMLElement, project: ShaderProjectData, target: Shad
       h(
         'div',
         { class: 'sh-block' },
-        h('div', { class: 'sh-block-head' }, h('h3', { class: 'section-title' }, icon('sparkles'), et.presets)),
+        h('div', { class: 'sh-block-head' }, h('h3', { class: 'section-title' }, icon('sliders'), et.presets)),
         gallery.el,
         customNote,
       ),
@@ -318,7 +318,7 @@ function buildEditor(root: HTMLElement, project: ShaderProjectData, target: Shad
   });
   const editor = h('div', { class: ['sh-editor', `is-${target.id}`] }, bar, layout, live);
   root.replaceChildren(editor);
-  const setTitle = () => (document.title = `${project.name.trim() || t.myShaders} · ${ui(textLocale()).footer.shaders} — Texture Pack Maker`);
+  const setTitle = () => (document.title = `${project.name.trim() || t.myShaders} (${ui(textLocale()).footer.shaders}) — Texture Pack Maker`);
   setTitle();
 
   // ---------------------------------------------------------------- state changes

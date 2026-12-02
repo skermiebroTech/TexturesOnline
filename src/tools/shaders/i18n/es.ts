@@ -5,9 +5,7 @@ import type { ShadersLanguage } from './load';
 const ES: ShadersLanguage = {
   shaders: {
     hero: {
-      eyebrow: 'Shader Maker',
-      title: 'Dale a Minecraft un {look} totalmente nuevo',
-      look: 'aspecto',
+      title: 'Crea tus propios shaders de Minecraft',
       lead: 'Elige dónde juegas, escoge un preset, mueve unos cuantos controles y mira la vista previa en vivo. Después exporta un pack listo para meter en el juego.',
     },
     chooser: {
@@ -25,10 +23,9 @@ const ES: ShadersLanguage = {
       installGuide: 'Instalación',
     },
     recent: {
-      eyebrow: 'Tus proyectos de shaders',
       title: 'Sigue donde lo dejaste',
       edited: 'Editado {when}',
-      files: '{count} archivos · {when}',
+      files: '{count} archivos, {when}',
       imported: 'Importado',
       more: 'Más acciones para {name}',
       open: 'Abrir',
@@ -74,14 +71,13 @@ const ES: ShadersLanguage = {
     openPack: {
       loadFailed: 'No se pudo cargar el abridor de packs. Revisa tu conexión e inténtalo de nuevo.',
       drop: 'Suelta un pack aquí o haz clic para elegirlo',
-      dropHint: '.zip o .mcpack · se queda en tu dispositivo',
+      dropHint: '.zip o .mcpack, se queda en tu dispositivo',
       irisKind: 'Shader packs de Iris / OptiFine',
       irisSub: 'Cambia sus opciones con controles',
       vanillaKind: 'Paquetes de recursos con shaders vanilla',
       vanillaSub: 'Edita los archivos de shaders',
       bedrockKind: 'Packs de Bedrock (.mcpack)',
       bedrockSub: 'Edita los ajustes JSON',
-      eyebrow: '¿Ya tienes un pack?',
       title: 'Abrir un shader pack',
       text: 'Edita un pack que descargaste o que hiciste aquí antes. Los packs exportados desde el Shader Maker se abren con todos sus ajustes.',
       license: 'Los packs de otras personas tienen sus propias licencias. Las copias editadas son para tu uso, salvo que la licencia permita compartirlas.',
@@ -92,10 +88,10 @@ const ES: ShadersLanguage = {
       iris: {
         name: 'Shader pack de Iris / OptiFine',
         shortName: 'Iris / OptiFine',
-        tagline: 'El aspecto de shaders completo: sombras reales, plantas que se mueven, agua brillante, bloom y rayos de luz.',
+        tagline: 'El aspecto de shaders completo: sombras del sol, plantas que se mueven, agua brillante, bloom y rayos de luz.',
         bestFor: 'Para jugadores de Java que usan (o pueden instalar) el mod Iris u OptiFine.',
         gets: {
-          shadows: 'Sombras reales del sol y la luna',
+          shadows: 'Sombras del sol y la luna',
           waving: 'Hojas, hierba y cultivos que se mecen',
           water: 'Agua con ondas y reflejos',
           bloom: 'Bloom, rayos de luz y gradación de color',
@@ -128,7 +124,7 @@ const ES: ShadersLanguage = {
         },
         limits: {
           version: 'Hecho para una versión exacta: elige la tuya (26.3 por defecto)',
-          shadows: 'Sin sombras ni reflejos reales (para eso hace falta Iris)',
+          shadows: 'Sin sombras del sol ni reflejos (para eso hace falta Iris)',
           min: 'Necesita Java 1.17 o posterior',
         },
         install: {
@@ -188,7 +184,7 @@ const ES: ShadersLanguage = {
     edited: '{name} (editado)',
     title: 'Abrir un shader pack',
     reading: 'Leyendo',
-    readLocally: '{size} · se lee en tu dispositivo, no se sube nada',
+    readLocally: '{size}, se lee en tu dispositivo, no se sube nada',
     chooseAnother: 'Elegir otro archivo de pack',
     cantOpen: 'Este archivo no se puede abrir aquí',
     chooseAnotherButton: 'Elegir otro archivo',
@@ -227,4 +223,4 @@ const ES: ShadersLanguage = {
 
 export default ES;
 
-export const SAME_AS_ENGLISH = ['shaders:hero.eyebrow', 'shaders:targets.bedrock.name', 'shaders:targets.bedrock.shortName', 'shaders:paths.shaderFolder.packs'];
+export const SAME_AS_ENGLISH = ['shaders:targets.bedrock.name', 'shaders:targets.bedrock.shortName', 'shaders:paths.shaderFolder.packs'];

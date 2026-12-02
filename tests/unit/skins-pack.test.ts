@@ -49,7 +49,7 @@ test('multi-skin .mcpack: every skin keeps its name and arm model, current skin 
   const first = await exportBedrockPack(main, red, [blue, old]);
   assert.equal(first.filename, 'My Squad.mcpack');
   assert.equal(first.skinCount, 3);
-  assert.equal(first.meta, 'Pack v1.0.0 · 3 skins');
+  assert.equal(first.meta, 'Pack v1.0.0, 3 skins');
   const files = unzipSync(new Uint8Array(await first.blob.arrayBuffer()));
   const skins = JSON.parse(strFromU8(files['skins.json']));
   assert.deepEqual(
@@ -70,7 +70,7 @@ test('multi-skin .mcpack: every skin keeps its name and arm model, current skin 
   const manifest2 = JSON.parse(strFromU8(unzipSync(new Uint8Array(await second.blob.arrayBuffer()))['manifest.json']));
   assert.equal(manifest2.header.uuid, uuids.header);
   assert.deepEqual(manifest2.header.version, [1, 0, 1]);
-  assert.equal(second.meta, 'Pack v1.0.1 · 2 skins');
+  assert.equal(second.meta, 'Pack v1.0.1, 2 skins');
 });
 
 test('a broken saved skin names itself in the error and leaves the pack version alone', async () => {
@@ -80,6 +80,6 @@ test('a broken saved skin names itself in the error and leaves the pack version 
   await assert.rejects(() => exportBedrockPack(main, red, [broken]), /"Broken One" could not be added/);
   assert.equal(main.packVersion, undefined);
   const single = await exportBedrockPack(main, red);
-  assert.equal(single.meta, 'Pack v1.0.0 · 1 skin');
+  assert.equal(single.meta, 'Pack v1.0.0, 1 skin');
   assert.equal(single.filename, 'Red Arms.mcpack');
 });

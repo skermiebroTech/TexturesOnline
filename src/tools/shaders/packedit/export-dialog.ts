@@ -188,7 +188,7 @@ export function openPackExportDialog(opts: {
         { class: 'sh-export-file' },
         icon(filename.endsWith('.mcpack') ? 'package' : 'archive'),
         h('span', { class: 'sh-export-file-name truncate' }, filename),
-        h('span', { class: 'faint small' }, `${version ? `v${version.join('.')} · ` : ''}${formatBytes(blob.size)}`),
+        h('span', { class: 'faint small' }, `${version ? `v${version.join('.')}, ` : ''}${formatBytes(blob.size)}`),
       ),
       ...(warnings.length
         ? [h('div', { class: 'sh-export-warnings' }, h('div', { class: 'sh-export-warnings-title' }, icon('warning'), h('span', null, pt.exportDialog.goodToKnow)), h('ul', null, warnings.map((w) => h('li', null, w))))]

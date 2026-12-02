@@ -5,7 +5,6 @@ import type { DoctorLanguage } from './load';
 const JA: DoctorLanguage = {
   doctor: {
     hero: {
-      eyebrow: 'パックドクター',
       title: '動かないマイクラの{pack}を修復',
       pack: 'テクスチャパック',
       lead: '動かないパックをドロップしてください。パックドクターが原因を見つけ、問題をひとつずつ説明し、安全に直せるものは直して、修復したパックを渡します。すべてブラウザの中で行われ、何もアップロードされません。',
@@ -208,8 +207,8 @@ const JA: DoctorLanguage = {
       'nested-archive': {
         title: 'zipの中にzipが入っています',
         text: {
-          java: 'ダウンロードしたファイルの中の「{inner}」が本当のパックです。Java版はzipの中のzipを見ません。',
-          bedrock: 'ダウンロードしたファイルの中の「{inner}」が本当のパックです。統合版に必要なのはそのファイルで、外側のzipではありません。',
+          java: 'ダウンロードしたファイルの中の「{inner}」がパック本体です。Java版はzipの中のzipを見ません。',
+          bedrock: 'ダウンロードしたファイルの中の「{inner}」がパック本体です。統合版に必要なのはそのファイルで、外側のzipではありません。',
         },
         fix: '修復したパックは、中のパックを取り出したものです。',
       },
@@ -352,7 +351,7 @@ const JA: DoctorLanguage = {
       },
       'sound-format': {
         title: 'Ogg Vorbisではないサウンド',
-        text: '{count}個のサウンドファイルがMP3やWAVなどの形式で、名前だけ.oggに変えたものもあります。Java版が再生できるのは本物のOgg Vorbisファイルだけです。',
+        text: '{count}個のサウンドファイルがMP3やWAVなどの形式で、名前だけ.oggに変えたものもあります。Java版が再生できるのはOgg Vorbisファイルだけです。',
         steps: '.oggに変換してください。たとえばTexture Pack Makerのサウンドエディターなら、音声を読み込んでOgg Vorbisで保存できます。',
       },
       'overlay-missing': {
@@ -489,8 +488,8 @@ const JA: DoctorLanguage = {
       },
       'not-png': {
         title: '本当はPNGではない画像',
-        text: '{count}個のファイルが.pngという名前なのに、中身はJPEG、WebP、GIF、BMP、TGAの画像です。ゲームはそこでは本物のPNGしか読まず、「テクスチャなし」を表示します。',
-        fix: '本物のPNGに変換します。',
+        text: '{count}個のファイルが.pngという名前なのに、中身はJPEG、WebP、GIF、BMP、TGAの画像です。ゲームはそこではPNGしか読まず、「テクスチャなし」を表示します。',
+        fix: 'PNGに変換します。',
       },
       'wrong-image-type': {
         title: 'ゲームが読めない形式の画像',

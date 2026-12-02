@@ -37,7 +37,7 @@ type Pane = 'options' | 'files' | 'pack';
 
 const KIND_INFO: Record<PackKind, { icon: IconName; readonly short: string; readonly inSentence: string }> = {
   iris: {
-    icon: 'sparkles',
+    icon: 'gpu',
     get short() {
       return t.targets.iris.shortName;
     },
@@ -309,7 +309,7 @@ function buildPackEditor(root: HTMLElement, project: ImportedPackProject, ws: Pa
       'div',
       { class: 'sh-bar-title' },
       h('span', { class: 'sh-bar-icon' }, icon(kind.icon)),
-      h('div', { class: 'sh-bar-names' }, title, h('span', { class: 'sh-bar-sub truncate' }, `${kind.short} · ${project.sourceName}`)),
+      h('div', { class: 'sh-bar-names' }, title, h('span', { class: 'sh-bar-sub truncate' }, `${kind.short}, ${project.sourceName}`)),
       renameBtn,
     ),
     saveEl,
@@ -342,7 +342,7 @@ function buildPackEditor(root: HTMLElement, project: ImportedPackProject, ws: Pa
           h('span', { class: 'pe-pack-name' }, project.name),
           h('span', { class: 'pe-pack-file truncate', title: project.sourceName }, project.sourceName),
           h('span', { class: 'pe-pack-badges' }, badge(kind.short, project.packFormat === 'bedrock' ? 'blue' : project.packFormat === 'iris' ? 'purple' : 'gold'), badge(pt.imported, 'gray')),
-          h('span', { class: 'faint small' }, stats.join(' · ')),
+          h('span', { class: 'faint small' }, stats.join(', ')),
         ),
       ),
       project.description ? h('p', { class: 'pe-pack-desc small muted' }, formatted(project.description)) : null,
@@ -546,7 +546,7 @@ function buildPackEditor(root: HTMLElement, project: ImportedPackProject, ws: Pa
   const live = h('div', { class: 'sr-only', 'aria-live': 'polite' });
   const editor = h('div', { class: ['pe-editor', `is-${project.packFormat}`] }, bar, body, live);
   root.replaceChildren(editor);
-  const setTitle = () => (document.title = `${project.name.trim() || pt.shaderPack} · ${ui(textLocale()).footer.shaders} — Texture Pack Maker`);
+  const setTitle = () => (document.title = `${project.name.trim() || pt.shaderPack} (${ui(textLocale()).footer.shaders}) — Texture Pack Maker`);
   setTitle();
 
   // ------------------------------------------------------------------ panes

@@ -82,7 +82,7 @@ export function versionPicker(opts: {
     if (edition === 'java' && known?.packFormat) sub.push(fmt(pickers.version.packFormat, { format: formatPackFormat(known.packFormat) }));
     if (known?.type === 'snapshot') sub.push(pickers.version.snapshot);
     if (known?.type === 'preview') sub.push(pickers.version.preview);
-    subEl.textContent = sub.join(' · ');
+    subEl.textContent = sub.join(', ');
     trigger.setAttribute('aria-label', `${opts.label ? `${opts.label}: ` : ''}${fmt(pickers.version.buttonLabel, { edition: editionName(edition), version: name, details: sub.length ? `, ${sub.join(', ')}` : '' })}`);
   };
 

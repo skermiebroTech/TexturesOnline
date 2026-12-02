@@ -445,7 +445,7 @@ export function createSoundPanel(opts: SoundPanelOptions): SoundPanelApi {
     headTitle.textContent = e.name;
     headTitle.title = e.name;
     const n = e.variants.length;
-    headSub.textContent = `${e.id} · ${fmt(ts.panel.count, { count: n })}`;
+    headSub.textContent = `${e.id}, ${fmt(ts.panel.count, { count: n })}`;
     paintBadges();
     replaceBtn.querySelector('.btn-label')!.textContent = n > 1 ? ts.panel.replaceAll : ts.panel.replace;
     const java = sounds.store.assets.edition === 'java';

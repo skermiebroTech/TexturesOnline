@@ -226,7 +226,7 @@ async function renderRecent(list: HTMLElement, section: HTMLElement, urls: strin
       const thumb = h('span', { class: 'sk-recent-thumb' });
       const armsText = p.model === 'slim' ? t.recent.slim : t.recent.classic;
       const when = timeAgo(p.updatedAt || p.createdAt);
-      const meta = h('span', { class: 'sk-recent-meta truncate' }, `${armsText} · ${when}`);
+      const meta = h('span', { class: 'sk-recent-meta truncate' }, `${armsText}, ${when}`);
       const hdTag = h('span', { class: 'sk-hd-tag', hidden: true, 'aria-hidden': 'true' }, 'HD');
       thumb.appendChild(hdTag);
       void decodeImage(p.image, 'png')
@@ -234,7 +234,7 @@ async function renderRecent(list: HTMLElement, section: HTMLElement, urls: strin
           if ((img.width === 64 && img.height === 64) || isHdSkin(img)) thumb.appendChild(figureCanvas(img, p.model, 'sk-figure sk-figure-sm'));
           if (isHdSkin(img)) {
             hdTag.hidden = false;
-            meta.textContent = `${armsText} · HD · ${when}`;
+            meta.textContent = `${armsText}, HD, ${when}`;
           }
         })
         .catch(() => thumb.appendChild(icon('human')));
@@ -518,7 +518,6 @@ export function mountStart(root: HTMLElement): () => void {
     { class: 'sk-totem-link sk-pack-link', href: routeHref(PACK_PAGE) },
     h('span', { class: 'sk-import-icon' }, icon('package')),
     h('span', { class: 'sk-totem-text' }, h('strong', null, t.packLink.title), h('span', { class: 'faint small' }, t.packLink.text)),
-    icon('arrow-right'),
   );
 
   const totemLink = h(
@@ -526,7 +525,6 @@ export function mountStart(root: HTMLElement): () => void {
     { class: 'sk-totem-link accent-gold', href: routeHref('/totem-maker') },
     h('span', { class: 'sk-import-icon' }, icon('totem')),
     h('span', { class: 'sk-totem-text' }, h('strong', null, t.bring.totemTitle), h('span', { class: 'faint small' }, t.bring.totemText)),
-    icon('arrow-right'),
   );
 
   // ---- Recent ----
@@ -548,7 +546,6 @@ export function mountStart(root: HTMLElement): () => void {
       h(
         'div',
         { class: 'sk-hero-text' },
-        h('span', { class: 'eyebrow' }, icon('human'), t.hero.eyebrow),
         h('h1', { class: 'pixel-shadow' }, t.hero.title),
         h('p', { class: 'lead' }, t.hero.lead),
       ),

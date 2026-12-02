@@ -5,7 +5,6 @@ import { PUBLISHER, REPO_URL, SITE_NAME } from '../../app/site';
 import type { PrivacyText } from '../../tools/privacy/content';
 
 export const PRIVACY: PrivacyText = {
-  eyebrow: 'Конфиденциальность',
   // A soft hyphen: the long word breaks with a hyphen on narrow phones.
   title: 'Политика конфиденци\u00ADальности',
   intro: `${SITE_NAME} устроен так, что твоя работа никогда не покидает твоё устройство. Здесь нет аккаунтов, рекламы и слежки. На этой странице объясняется, что это значит на практике — для сайта и для установленного приложения.`,

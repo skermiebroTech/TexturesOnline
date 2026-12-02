@@ -5,7 +5,6 @@ import type { MergeLanguage } from './load';
 const PL: MergeLanguage = {
   merge: {
     hero: {
-      eyebrow: 'Łączenie paczek tekstur',
       title: 'Połącz paczki tekstur do Minecrafta w {one}',
       one: 'jedną',
       lead: 'Dodaj od dwóch do ośmiu paczek z Javy albo Bedrocka i ustaw je w kolejności. Gdy dwie paczki zmieniają tę samą teksturę, wygrywa ta na górze, tak jak w grze. Wszystko zostaje w twojej przeglądarce.',
@@ -19,7 +18,7 @@ const PL: MergeLanguage = {
       readingOf: 'Odczytywanie paczki {n} z {total}…',
       drop: 'Upuść tu paczki albo kliknij, żeby wybrać',
       dropMore: 'Dodaj więcej paczek',
-      dropHint: 'Od dwóch do ośmiu paczek · .zip do Javy · .mcpack lub .mcaddon do Bedrocka',
+      dropHint: 'Od dwóch do ośmiu paczek, .zip do Javy, .mcpack lub .mcaddon do Bedrocka',
       full: 'To najwięcej, ile da się połączyć naraz (paczek: {max}). Usuń jedną, żeby dodać inną.',
       tooMany: '{count, plural, one {Połączyć można najwyżej {max} paczek: nie dodano # pliku.} few {Połączyć można najwyżej {max} paczek: nie dodano # plików.} many {Połączyć można najwyżej {max} paczek: nie dodano # plików.} other {Połączyć można najwyżej {max} paczek: nie dodano # pliku.}}',
       listLabel: 'Paczki, od najważniejszej',
@@ -107,9 +106,9 @@ const PL: MergeLanguage = {
       mergedFiles: 'Połączone pliki',
       mergedHint: 'Pliki, które gra czyta wpis po wpisie, złożone ze wszystkich paczek, które je mają.',
       leftOut: 'Pominięte',
-      eyebrowPacks: '{count, plural, one {# paczka} few {# paczki} many {# paczek} other {# paczki}}',
+      packCount: '{count, plural, one {# paczka} few {# paczki} many {# paczek} other {# paczki}}',
       title: '{count, plural, one {Połączono # paczkę w „{name}”} few {Połączono # paczki w „{name}”} many {Połączono # paczek w „{name}”} other {Połączono # paczki w „{name}”}}',
-      saved: 'Zapisano w twoich paczkach tekstur · {file}',
+      saved: 'Zapisano w twoich paczkach tekstur, {file}',
       statFiles: '{count, plural, one {plik} few {pliki} many {plików} other {pliku}}',
       statTextures: '{count, plural, one {tekstura} few {tekstury} many {tekstur} other {tekstury}}',
       statConflicts: '{count, plural, one {konflikt} few {konflikty} many {konfliktów} other {konfliktu}}',

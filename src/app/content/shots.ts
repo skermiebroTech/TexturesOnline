@@ -24,7 +24,7 @@ export const SHOTS = {
     1280,
     800,
     'The texture editor with the furnace front open in the 16×16 pixel editor, orange strokes around the fire opening, and the same paint shown on the furnace’s 3D in-game model in the preview panel.',
-    'Painting the furnace front: the 3D preview shows the change on the real block model.',
+    'Painting the furnace front: the 3D preview shows the change on the furnace’s block model.',
   ),
   effects: shot(
     'texture-effects',
@@ -87,7 +87,7 @@ export const SHOTS = {
     1280,
     800,
     'The Shader Maker for Iris and OptiFine at sunset: the preview shows warm low light and long shadows, with presets and a sunlight strength slider.',
-    'An Iris / OptiFine shader pack with real shadows, previewed at sunset.',
+    'An Iris / OptiFine shader pack with sun shadows, previewed at sunset.',
   ),
   vibrantVisuals: shot(
     'bedrock-vibrant-visuals',

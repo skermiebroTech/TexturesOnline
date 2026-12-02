@@ -524,6 +524,6 @@ export function generateVanillaShaderFiles(
 
 /** Suggested pack.mcmeta description: the pack only works in the version it was made for. */
 export function vanillaPackDescription(versionId: string, name?: string): string {
-  const title = name?.trim() ? `${name.trim()} · ` : '';
+  const title = name?.trim() ? `${name.trim()}: ` : '';
   return `${title}Shaders for Java ${versionId} only. Made with Texture Pack Maker`;
 }

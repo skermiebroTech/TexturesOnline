@@ -6,7 +6,6 @@ import type { TotemLanguage } from './load';
 const RU: TotemLanguage = {
   totem: {
     hero: {
-      eyebrow: 'Создание тотемов',
       title: 'Свой тотем бессмертия',
       lead: 'Преврати любой скин Minecraft в тотем бессмертия, похожий на игрока, и скачай его как набор ресурсов для Java или Bedrock. Всё происходит в твоём браузере.',
       yourSkin: 'Твой скин',

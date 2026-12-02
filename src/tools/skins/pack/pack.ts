@@ -150,7 +150,7 @@ export async function exportSkinPack(pack: SkinPackProject): Promise<SkinPackExp
     files,
     filename: `${baseName(name)}.mcpack`,
     notes: [],
-    meta: [fmt(exportText.pack.version, { version: version.join('.') }), skinCountLabel(skins.length), hdCount ? fmt(exportText.pack.hdCount, { count: hdCount }) : null].filter(Boolean).join(' · '),
+    meta: [fmt(exportText.pack.version, { version: version.join('.') }), skinCountLabel(skins.length), hdCount ? fmt(exportText.pack.hdCount, { count: hdCount }) : null].filter(Boolean).join(', '),
     skinCount: skins.length,
     hdCount,
   };

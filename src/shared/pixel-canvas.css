@@ -78,7 +78,7 @@
 .pc-hud[hidden] { display: none; }
 .pc-hud-pos:empty { display: none; }
 .pc-hud-pos:empty + .pc-hud-sep { display: none; }
-.pc-hud-sep { opacity: 0.4; }
+.pc-hud-sep { align-self: stretch; width: 2px; background: currentColor; opacity: 0.3; }
 
 .pc-sr {
   position: absolute;

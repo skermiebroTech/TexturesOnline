@@ -85,7 +85,7 @@ export function createBrowser(opts: BrowserOptions): BrowserApi {
     h('span', { class: 'tx-chip-count' }, '0'),
   );
   tooltip(editedBtn, te.browser.editedHint);
-  const fxBtn = h('button', { type: 'button', class: 'icon-btn sm tx-fx-toggle', 'aria-pressed': 'true', 'aria-label': te.browser.fxThumbs }, icon('sparkles'));
+  const fxBtn = h('button', { type: 'button', class: 'icon-btn sm tx-fx-toggle', 'aria-pressed': 'true', 'aria-label': te.browser.fxThumbs }, icon('filter'));
   tooltip(fxBtn, te.browser.fxThumbs);
 
   const gridBtn = h('button', { type: 'button', class: 'icon-btn sm', 'aria-pressed': String(mode === 'grid'), 'aria-label': te.browser.showGrid }, icon('grid-2x2-2'));

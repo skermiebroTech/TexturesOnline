@@ -51,7 +51,6 @@ export const UI_JA: UiText = {
   onThisPage: 'このページの内容',
   questions: 'よくある質問',
   relatedGuides: '関連ガイド',
-  guide: 'ガイド',
   updated: '更新日：',
   date: (iso) => {
     const [y, m, d] = iso.split('-').map(Number);
@@ -85,7 +84,6 @@ export const UI_JA: UiText = {
     pageTitle: '問題が発生しました — Texture Pack Maker',
   },
   recent: {
-    eyebrow: 'あなたのプロジェクト',
     title: '前回の続きから',
     note: 'プロジェクトはこのブラウザーにだけ保存されます。コピーを残したり別のデバイスに移したりするには、バックアップしてください。',
     showAll: (n) => (n ? `すべて表示（${n}件）` : 'すべて表示'),

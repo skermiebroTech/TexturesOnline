@@ -5,7 +5,6 @@ import type { SkinsLanguage } from './load';
 const JA: SkinsLanguage = {
   skins: {
     hero: {
-      eyebrow: 'スキンエディター',
       title: '自分だけのスキンをデザイン',
       lead: 'スキンのテンプレートや3Dモデルに直接色を塗って、キャラクターが動き出すのを見てみましょう。完成したらJava版や統合版向けに書き出せます。',
     },
@@ -15,8 +14,8 @@ const JA: SkinsLanguage = {
     pick: {
       armStyle: '腕の形',
       armStyleLabel: '新しいスキンの腕の形',
-      classic: 'クラシック · 4px',
-      slim: 'スリム · 3px',
+      classic: 'クラシック (4px)',
+      slim: 'スリム (3px)',
       size: 'サイズ',
       sizeLabel: '新しいスキンのサイズ',
       hd: 'HD 128×128',
@@ -387,8 +386,8 @@ const JA: SkinsLanguage = {
       layer: 'レイヤー',
       tool: 'ツール',
       brush: 'ブラシ',
-      touchHint: '1本指で塗る · 2本指で回す',
-      mouseHint: 'ドラッグで塗る · 右ドラッグで回す',
+      touchHint: '1本指で塗る、2本指で回す',
+      mouseHint: 'ドラッグで塗る、右ドラッグで回す',
       shapesOnTemplate: '図形や選択はテンプレートで使えます。モデルにはペンで塗ります。',
     },
     preview: {
@@ -588,7 +587,7 @@ const JA: SkinsLanguage = {
     noCape: 'マントはまだありません。{link}で作ると、ここに表示されます。',
     capeMaker: 'マント作成ツール',
     pictureSize: '画像のサイズ',
-    sizeOption: '{scale}× · {width} × {height}',
+    sizeOption: '{scale}×、{width} × {height}',
     save: '画像を保存',
     saved: '{file}を保存しました',
     failed: '画像を作れませんでした。',
@@ -597,7 +596,6 @@ const JA: SkinsLanguage = {
   },
   'skins.cape': {
     hero: {
-      eyebrow: 'マント作成',
       title: 'Minecraftのマントを自分で作ろう',
       lead: '3Dのプレイヤーに着せたまま、64×32のマントテクスチャにマントとエリトラを描けます。できたらPNGか、エリトラのテクスチャパックをダウンロードします。',
     },
@@ -627,7 +625,7 @@ const JA: SkinsLanguage = {
       grid: 'ピクセルグリッド',
       fit: '画面に合わせる',
       unused: '使われない部分：ゲームではこのピクセルは表示されません',
-      at: '{region} · {x}, {y}',
+      at: '{region}、{x}, {y}',
       hint: '左の大きな面がマントの外側です。右側の面はエリトラに使われます。',
     },
     preview: {
@@ -715,7 +713,6 @@ const JA: SkinsLanguage = {
   },
   'skins.pack': {
     hero: {
-      eyebrow: 'スキンパック作成',
       title: 'オリジナルのスキンパックを作ろう',
       lead: 'スキンを統合版の.mcpack 1つにまとめましょう。保存したスキン、PNG、スタータースキン、プレイヤーのスキンを追加して、それぞれに名前と腕のタイプを付けたらパックをダウンロード。持っているスキンパックを開いて変更することもできます。',
     },
@@ -795,7 +792,7 @@ const JA: SkinsLanguage = {
       title: 'あなたのスキンパック',
       text: 'このブラウザーに保存されています。コピーを残すには、パックをダウンロードするかプロジェクトファイルとして保存してください。',
       current: '表示中',
-      meta: 'スキン {count}個 · {when}',
+      meta: 'スキン {count}個、{when}',
       newPack: '新しいスキンパック',
       open: 'スキンパックを開く',
       openHint: '持っているスキンパックを変更：.mcpackか.zipを開いてください。',
