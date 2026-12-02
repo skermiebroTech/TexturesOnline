@@ -32,7 +32,7 @@ export const callout = (tone: 'info' | 'warn' | 'tip', title: string, ...text: C
   el(
     'aside',
     { class: ['callout', `callout-${tone}`] },
-    ic(tone === 'warn' ? 'warning-diamond' : tone === 'tip' ? 'sparkle' : 'circle-info'),
+    ic(tone === 'warn' ? 'warning-diamond' : tone === 'tip' ? 'lightbulb' : 'circle-info'),
     el('div', null, el('div', { class: 'callout-title' }, title), el('p', null, ...text)),
   );
 

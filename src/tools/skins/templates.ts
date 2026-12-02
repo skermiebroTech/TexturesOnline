@@ -231,7 +231,7 @@ export function partAt(x: number, y: number, model: SkinLayout, scale: SkinScale
 
 /** "Right Arm · Front · Outer layer" */
 export function describeRect(r: FaceRect): string {
-  return `${PART_INFO[r.part].label} · ${FACE_LABELS[r.face]} · ${LAYER_LABELS[r.layer]}`;
+  return `${PART_INFO[r.part].label}, ${FACE_LABELS[r.face]}, ${LAYER_LABELS[r.layer]}`;
 }
 
 /**

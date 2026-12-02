@@ -5,7 +5,6 @@ import type { ConvertLanguage } from './load';
 const JA: ConvertLanguage = {
   convert: {
     hero: {
-      eyebrow: 'テクスチャパック変換',
       title: '{java}と{bedrock}の間でテクスチャパックを変換',
       lead: 'Java版のパックを統合版の.mcpackに、統合版のパックをJava版の.zipに変換したり、古いJava版のパックを今プレイしているバージョン用に更新したりできます。すべてブラウザの中で行われます。',
     },
@@ -62,7 +61,7 @@ const JA: ConvertLanguage = {
       allConverted: '{count}個のテクスチャをすべて変換しました',
       someConverted: '{total}個中{done}個のテクスチャを変換しました',
       noTextures: 'このパックには変換するテクスチャがありません',
-      saved: 'テクスチャパックに「{name}」として保存しました · {file}',
+      saved: 'テクスチャパックに「{name}」として保存しました、{file}',
       statConverted: '変換済み',
       statSkipped: 'スキップ',
       statKept: '独自のものとして保持',

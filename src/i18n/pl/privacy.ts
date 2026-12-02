@@ -5,7 +5,6 @@ import { PUBLISHER, REPO_URL, SITE_NAME } from '../../app/site';
 import type { PrivacyText } from '../../tools/privacy/content';
 
 export const PRIVACY: PrivacyText = {
-  eyebrow: 'Prywatność',
   title: 'Polityka prywatności',
   intro: `${SITE_NAME} jest zbudowany tak, żeby twoja praca nigdy nie opuszczała twojego urządzenia. Nie ma tu kont, reklam ani śledzenia. Ta strona wyjaśnia, co to znaczy w praktyce, dla strony internetowej i dla zainstalowanej aplikacji.`,
   updated: 'Ostatnia zmiana',

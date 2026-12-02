@@ -5,9 +5,7 @@ import type { ShadersLanguage } from './load';
 const DE: ShadersLanguage = {
   shaders: {
     hero: {
-      eyebrow: 'Shader-Ersteller',
-      title: 'Gib Minecraft einen ganz neuen {look}',
-      look: 'Look',
+      title: 'Erstelle eigene Minecraft-Shader',
       lead: 'Wähle, wo du spielst, nimm ein Preset, verschiebe ein paar Regler und sieh dir die Live-Vorschau an. Dann exportierst du ein Pack, das direkt ins Spiel kann.',
     },
     chooser: {
@@ -25,10 +23,9 @@ const DE: ShadersLanguage = {
       installGuide: 'Anleitung',
     },
     recent: {
-      eyebrow: 'Deine Shader-Projekte',
       title: 'Mach da weiter, wo du aufgehört hast',
       edited: 'Bearbeitet {when}',
-      files: '{count} Dateien · {when}',
+      files: '{count} Dateien, {when}',
       imported: 'Importiert',
       more: 'Weitere Aktionen für {name}',
       open: 'Öffnen',
@@ -74,14 +71,13 @@ const DE: ShadersLanguage = {
     openPack: {
       loadFailed: 'Das Öffnen von Packs konnte nicht geladen werden. Prüf deine Verbindung und versuch es noch einmal.',
       drop: 'Pack hierher ziehen oder klicken, um es auszuwählen',
-      dropHint: '.zip oder .mcpack · bleibt auf deinem Gerät',
+      dropHint: '.zip oder .mcpack, bleibt auf deinem Gerät',
       irisKind: 'Iris-/OptiFine-Shaderpakete',
       irisSub: 'Ihre Optionen mit Reglern ändern',
       vanillaKind: 'Vanilla-Shader-Ressourcenpakete',
       vanillaSub: 'Die Shader-Dateien bearbeiten',
       bedrockKind: 'Bedrock-Pakete (.mcpack)',
       bedrockSub: 'Die JSON-Einstellungen bearbeiten',
-      eyebrow: 'Hast du schon ein Pack?',
       title: 'Shaderpaket öffnen',
       text: 'Bearbeite ein Pack, das du heruntergeladen oder hier schon gemacht hast. Packs aus dem Shader-Ersteller öffnen sich mit allen Einstellungen.',
       license: 'Packs von anderen Leuten haben ihre eigenen Lizenzen. Bearbeitete Kopien sind für dich selbst, außer die Lizenz erlaubt das Teilen.',
@@ -92,10 +88,10 @@ const DE: ShadersLanguage = {
       iris: {
         name: 'Iris-/OptiFine-Shaderpaket',
         shortName: 'Iris / OptiFine',
-        tagline: 'Der volle Shader-Look: echte Schatten, wehende Pflanzen, glänzendes Wasser, Bloom und Lichtstrahlen.',
+        tagline: 'Der volle Shader-Look: Sonnenschatten, wehende Pflanzen, glänzendes Wasser, Bloom und Lichtstrahlen.',
         bestFor: 'Für Java-Spieler, die die Mod Iris oder OptiFine nutzen (oder installieren können).',
         gets: {
-          shadows: 'Echte Schatten von Sonne und Mond',
+          shadows: 'Schatten von Sonne und Mond',
           waving: 'Wehende Blätter, Gras und Feldfrüchte',
           water: 'Gekräuseltes, spiegelndes Wasser',
           bloom: 'Bloom, Lichtstrahlen und Color Grading',
@@ -128,7 +124,7 @@ const DE: ShadersLanguage = {
         },
         limits: {
           version: 'Für genau eine Version gemacht: wähle deine (26.3 ist voreingestellt)',
-          shadows: 'Keine echten Schatten oder Spiegelungen (dafür braucht es Iris)',
+          shadows: 'Keine Sonnenschatten oder Spiegelungen (dafür braucht es Iris)',
           min: 'Braucht Java 1.17 oder neuer',
         },
         install: {
@@ -188,7 +184,7 @@ const DE: ShadersLanguage = {
     edited: '{name} (bearbeitet)',
     title: 'Shaderpaket öffnen',
     reading: 'Wird gelesen',
-    readLocally: '{size} · wird auf deinem Gerät gelesen, nichts wird hochgeladen',
+    readLocally: '{size}, wird auf deinem Gerät gelesen, nichts wird hochgeladen',
     chooseAnother: 'Andere Pack-Datei wählen',
     cantOpen: 'Diese Datei lässt sich hier nicht öffnen',
     chooseAnotherButton: 'Andere Datei wählen',

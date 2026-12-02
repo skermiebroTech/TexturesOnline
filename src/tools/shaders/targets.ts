@@ -87,7 +87,7 @@ export const TARGETS: readonly ShaderTargetInfo[] = [
       id: 'iris',
       edition: 'java',
       needsMods: true,
-      icon: 'sparkles',
+      icon: 'gpu',
       fileExt: '.zip',
       helpSection: 'iris',
       showcase: { preset: 'golden', timeOfDay: 11600 },

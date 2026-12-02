@@ -39,7 +39,6 @@ const en = (text: string): ElNode => el('span', { lang: 'en' }, text);
 const FOLDER = UI_FR.folderTable;
 
 export const GUIDES_INDEX: GuidesIndexText = {
-  eyebrow: 'Guides',
   title: 'Guides Minecraft : packs de textures, skins et shaders',
   lead: 'Des réponses claires et vérifiées pour les créateurs Minecraft : comment créer et installer des packs de textures, des skins et des shaders sur Java et Bedrock, et quel pack format il faut pour chaque version de Java.',
   more: ['Tu cherches des instructions d’installation pas à pas pour chaque plateforme ? Consulte le ', link('/help', 'guide d’installation et la FAQ'), '.'],
@@ -204,7 +203,7 @@ const makeATexturePack: GuideText = {
       body: [
         p(MAKE_PACK_STEPS[1]),
         p(
-          'Chaque texture s’affiche sur son vrai modèle 3D : un fourneau montre sa façade, ses côtés et son dessus, les escaliers et les dalles montrent leur forme, et les créatures montrent les parties de leur corps. Peins avec le crayon, le remplissage, la ligne, les formes, le bruit et la pipette, fais tes traits en miroir et annule ce que tu veux. L’aperçu en mosaïque montre comment un bloc se répète au sol, pour que les raccords ne se voient pas.',
+          'Chaque texture s’affiche sur son modèle 3D du jeu : un fourneau montre sa façade, ses côtés et son dessus, les escaliers et les dalles montrent leur forme, et les créatures montrent les parties de leur corps. Peins avec le crayon, le remplissage, la ligne, les formes, le bruit et la pipette, fais tes traits en miroir et annule ce que tu veux. L’aperçu en mosaïque montre comment un bloc se répète au sol, pour que les raccords ne se voient pas.',
         ),
         p(
           'Tu préfères voir le bloc pendant que tu peins ? Passe l’éditeur en ',
@@ -485,7 +484,7 @@ const notWorking: GuideText = {
           strong(F(LATEST)),
           '). Un pack qui ne change que des textures marche en général quand même si tu cliques sur ',
           strong(JAVA.yes),
-          ', mais des textures manquantes ou renommées peuvent mal s’afficher. La vraie solution, c’est d’exporter à nouveau le pack pour ta version, ou de lui donner une plage de compatibilité qui l’inclut. Pour un vieux pack que tu n’as pas fait, le ',
+          ', mais des textures manquantes ou renommées peuvent mal s’afficher. La bonne solution, c’est d’exporter à nouveau le pack pour ta version, ou de lui donner une plage de compatibilité qui l’inclut. Pour un vieux pack que tu n’as pas fait, le ',
           link('/texture-pack-converter', 'convertisseur de packs de textures'),
           ' renomme ses textures pour ta version et écrit un nouveau pack.mcmeta.',
         ),
@@ -1555,7 +1554,7 @@ const shadersWithoutMods: GuideText = {
   intro: [
     p(
       strong('Oui, dans certaines limites.'),
-      ` Tu n’as pas besoin d’OptiFine, d’Iris ni d’aucun autre mod pour des effets de shaders simples. Sur Java 1.17 et plus récent, un simple pack de ressources peut remplacer certains fichiers de shaders de Minecraft, donc tu obtiens un étalonnage des couleurs, une vignette, un brouillard modifié et, en ${LATEST}, du bloom sans rien installer. Sur Bedrock, le code de shader perso n’est pas autorisé, mais un pack Graphismes éclatants règle la lumière, le ciel, le brouillard et l’eau intégrés. Les vraies ombres et les reflets sur Java ont toujours besoin d’Iris ou d’OptiFine.`,
+      ` Tu n’as pas besoin d’OptiFine, d’Iris ni d’aucun autre mod pour des effets de shaders simples. Sur Java 1.17 et plus récent, un simple pack de ressources peut remplacer certains fichiers de shaders de Minecraft, donc tu obtiens un étalonnage des couleurs, une vignette, un brouillard modifié et, en ${LATEST}, du bloom sans rien installer. Sur Bedrock, le code de shader perso n’est pas autorisé, mais un pack Graphismes éclatants règle la lumière, le ciel, le brouillard et l’eau intégrés. Les ombres du soleil et les reflets sur Java ont toujours besoin d’Iris ou d’OptiFine.`,
     ),
   ],
   howto: { name: 'Comment faire un pack de shaders Minecraft Java sans mods', steps: VANILLA_SHADER_STEPS },
@@ -1573,7 +1572,7 @@ const shadersWithoutMods: GuideText = {
             ['Distance et couleur du brouillard', 'Java 1.17 et plus récent'],
             ['Bloom (halo lumineux sur tout l’écran)', `Java ${LATEST} et plus récent`],
             ['Plantes qui ondulent', 'Seulement 1.17 – 1.21.4 et 1.21.6 – 1.21.10'],
-            ['Vraies ombres, reflets, rayons de lumière', 'Impossible sans Iris ou OptiFine'],
+            ['Ombres du soleil, reflets, rayons de lumière', 'Impossible sans Iris ou OptiFine'],
           ],
         ),
         p(`Java ${LATEST} a ajouté un point d’accroche pour un effet plein écran toujours actif, c’est pour ça que le bloom et un étalonnage des couleurs plus propre y marchent. Les versions 1.16.5 et plus anciennes n’ont pas de shaders du monde remplaçables.`),
@@ -1604,7 +1603,7 @@ const shadersWithoutMods: GuideText = {
       title: 'Des shaders sans OptiFine : utilise Iris',
       body: [
         p(
-          `Si « sans mods » veut dire « sans OptiFine », la réponse, c’est Iris. Il charge les mêmes packs de shaders (vraies ombres du soleil, feuilles qui ondulent, eau qui reflète, rayons de lumière), tourne avec le mod d’optimisation Sodium et existe pour Java de 1.16.5 à ${LATEST}. Au moment où ce guide est écrit, OptiFine va jusqu’à la 26.2.`,
+          `Si « sans mods » veut dire « sans OptiFine », la réponse, c’est Iris. Il charge les mêmes packs de shaders (ombres du soleil, feuilles qui ondulent, eau qui reflète, rayons de lumière), tourne avec le mod d’optimisation Sodium et existe pour Java de 1.16.5 à ${LATEST}. Au moment où ce guide est écrit, OptiFine va jusqu’à la 26.2.`,
         ),
         steps([
           ['Télécharge l’installateur d’Iris sur ', ext('https://www.irisshaders.dev/', 'irisshaders.dev'), ' et lance-le. Il installe Iris et Sodium pour la version que tu choisis.'],
@@ -2673,7 +2672,7 @@ const pbrPack: GuideText = {
     {
       id: 'metal',
       q: 'Pourquoi le métal doit être à 0 ou à 100 ?',
-      a: [p('Les vraies choses sont en métal ou pas, et le labPBR comme les Graphismes éclatants traitent un pixel comme l’un ou l’autre. Les valeurs entre les deux ont l’air grises et ternes. Pour une pierre brillante, monte Shine et garde Metal à 0.')],
+      a: [p('Un matériau est en métal ou pas, et le labPBR comme les Graphismes éclatants traitent un pixel comme l’un ou l’autre. Les valeurs entre les deux ont l’air grises et ternes. Pour une pierre brillante, monte Shine et garde Metal à 0.')],
     },
   ],
   ctaLabel: 'Ouvrir le Texture Pack Maker',
@@ -3201,7 +3200,7 @@ const customTotem: GuideText = {
           'Le pack a été fait pour une autre version de Java : avant la 1.13, le fichier a un autre nom. Refais-le pour la version à laquelle tu joues.',
           ['Le zip contient un dossier au lieu des fichiers : ', code('pack.mcmeta'), ' ou ', code('manifest.json'), ' doit être tout en haut du zip.'],
         ]),
-        p(link('/guides/install-resource-packs', 'Comment installer des packs de ressources'), ' · ', link('/guides/texture-pack-not-working', 'Pack de textures qui ne marche pas : les solutions')),
+        p(link('/guides/install-resource-packs', 'Comment installer des packs de ressources'), ', ', link('/guides/texture-pack-not-working', 'Pack de textures qui ne marche pas : les solutions')),
       ],
     },
   ],

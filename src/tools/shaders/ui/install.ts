@@ -28,5 +28,5 @@ export function installSteps(target: ShaderTargetInfo, opts: { compact?: boolean
 }
 
 export function helpLink(target: ShaderTargetInfo, label = t.installGuide): HTMLAnchorElement {
-  return h('a', { class: 'sh-help-link', href: routeHref(`/help#${target.helpSection}`) }, icon('book-open'), h('span', null, label), icon('arrow-right'));
+  return h('a', { class: 'sh-help-link', href: routeHref(`/help#${target.helpSection}`) }, icon('book-open'), h('span', null, label));
 }

@@ -8,9 +8,7 @@ import type { ShadersLanguage } from './load';
 const PL: ShadersLanguage = {
   shaders: {
     hero: {
-      eyebrow: 'Kreator shaderów',
-      title: 'Nadaj Minecraftowi zupełnie nowy {look}',
-      look: 'wygląd',
+      title: 'Stwórz własne shadery do Minecrafta',
       lead: 'Wybierz, gdzie grasz, wybierz preset, przesuń kilka suwaków i patrz na podgląd na żywo. Potem wyeksportuj paczkę gotową do wrzucenia do gry.',
     },
     chooser: {
@@ -28,10 +26,9 @@ const PL: ShadersLanguage = {
       installGuide: 'Poradnik instalacji',
     },
     recent: {
-      eyebrow: 'Twoje projekty shaderów',
       title: 'Pracuj dalej nad swoimi paczkami',
       edited: 'Edytowano {when}',
-      files: 'Pliki: {count} · {when}',
+      files: 'Pliki: {count}, {when}',
       imported: 'Zaimportowano',
       more: 'Więcej opcji: {name}',
       open: 'Otwórz',
@@ -77,14 +74,13 @@ const PL: ShadersLanguage = {
     openPack: {
       loadFailed: 'Nie udało się wczytać otwierania paczek. Sprawdź połączenie i spróbuj ponownie.',
       drop: 'Upuść tu paczkę albo kliknij, żeby wybrać',
-      dropHint: '.zip albo .mcpack · zostaje na twoim urządzeniu',
+      dropHint: '.zip albo .mcpack, zostaje na twoim urządzeniu',
       irisKind: 'Paczki shaderów do Irisa i OptiFine',
       irisSub: 'Zmieniaj ich opcje suwakami',
       vanillaKind: 'Paczki zasobów z shaderami bez modów',
       vanillaSub: 'Edytuj pliki shaderów',
       bedrockKind: 'Paczki do Bedrocka (.mcpack)',
       bedrockSub: 'Edytuj ustawienia JSON',
-      eyebrow: 'Masz już paczkę?',
       title: 'Otwórz paczkę shaderów',
       text: 'Edytuj paczkę pobraną z sieci albo zrobioną tu wcześniej. Paczki wyeksportowane z Kreatora shaderów otwierają się ze wszystkimi ustawieniami.',
       license: 'Paczki innych osób mają własne licencje. Edytowane kopie są tylko do twojego użytku, chyba że licencja pozwala je udostępniać.',
@@ -95,10 +91,10 @@ const PL: ShadersLanguage = {
       iris: {
         name: 'Paczka shaderów do Irisa / OptiFine',
         shortName: 'Iris / OptiFine',
-        tagline: 'Pełne shadery: prawdziwe cienie, falujące rośliny, lśniąca woda, bloom i promienie słońca.',
+        tagline: 'Pełne shadery: cienie od słońca, falujące rośliny, lśniąca woda, bloom i promienie słońca.',
         bestFor: 'Dla graczy Javy, którzy używają moda Iris albo OptiFine (albo mogą go zainstalować).',
         gets: {
-          shadows: 'Prawdziwe cienie od słońca i księżyca',
+          shadows: 'Cienie od słońca i księżyca',
           waving: 'Falujące liście, trawa i uprawy',
           water: 'Falująca woda z odbiciami',
           bloom: 'Bloom, promienie słońca i korekcja kolorów',
@@ -131,7 +127,7 @@ const PL: ShadersLanguage = {
         },
         limits: {
           version: 'Do jednej konkretnej wersji: wybierz swoją (domyślnie 26.3)',
-          shadows: 'Bez prawdziwych cieni i odbić (do tego potrzebny jest Iris)',
+          shadows: 'Bez cieni od słońca i odbić (do tego potrzebny jest Iris)',
           min: 'Wymaga Javy 1.17 albo nowszej',
         },
         install: {
@@ -191,7 +187,7 @@ const PL: ShadersLanguage = {
     edited: '{name} (edytowana)',
     title: 'Otwórz paczkę shaderów',
     reading: 'Odczytywanie',
-    readLocally: '{size} · odczytane na twoim urządzeniu, nic nie jest wysyłane',
+    readLocally: '{size}, odczytane na twoim urządzeniu, nic nie jest wysyłane',
     chooseAnother: 'Wybierz inny plik paczki',
     cantOpen: 'Tego pliku nie da się tu otworzyć',
     chooseAnotherButton: 'Wybierz inny plik',

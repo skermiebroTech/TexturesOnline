@@ -2,7 +2,7 @@
 // which other services the browser talks to. Prerendered at build time, rendered to DOM by
 // privacy.ts. A translation fills in the same PrivacyText (src/i18n/<lang>/privacy.ts).
 
-import { el, ic, type Child, type ElNode } from '../../app/markup';
+import { el, type Child, type ElNode } from '../../app/markup';
 import { breadcrumbs, code, ext, link, strong } from '../../app/content/blocks';
 import { PRIVACY_META, pageMeta } from '../../app/seo/meta';
 import { PUBLISHER, REPO_URL, SITE_NAME } from '../../app/site';
@@ -20,7 +20,6 @@ interface Section {
 }
 
 export interface PrivacyText {
-  eyebrow: string;
   title: string;
   intro: string;
   updated: string;
@@ -28,7 +27,6 @@ export interface PrivacyText {
 }
 
 export const PRIVACY_EN: PrivacyText = {
-  eyebrow: 'Privacy',
   title: 'Privacy policy',
   intro: `${SITE_NAME} is built so that your work never leaves your device. There are no accounts, no ads and no tracking. This page explains what that means in practice, for the website and for the installed app.`,
   updated: 'Last updated',
@@ -147,7 +145,6 @@ export function privacyPage(locale: Locale = 'en'): ElNode {
     el(
       'header',
       { class: 'guide-hero' },
-      el('span', { class: 'eyebrow' }, ic('lock'), t.eyebrow),
       el('h1', { id: 'privacy-title', class: 'pixel-shadow' }, t.title),
       el('div', { class: 'guide-intro-text lead' }, el('p', null, t.intro)),
       el('p', { class: 'faint small' }, `${t.updated}: `, el('time', { datetime: PRIVACY_UPDATED }, PRIVACY_UPDATED)),

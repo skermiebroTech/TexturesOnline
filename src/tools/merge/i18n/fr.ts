@@ -5,7 +5,6 @@ import type { MergeLanguage } from './load';
 const FR: MergeLanguage = {
   merge: {
     hero: {
-      eyebrow: 'Fusionner des packs de textures',
       title: 'Fusionne des packs de textures Minecraft en {one}',
       one: 'un seul',
       lead: 'Ajoute de deux à huit packs Java ou Bedrock et mets-les dans l’ordre. Quand deux packs changent la même texture, celui du haut l’emporte, comme dans le jeu. Tout reste dans ton navigateur.',
@@ -19,7 +18,7 @@ const FR: MergeLanguage = {
       readingOf: 'Lecture du pack {n} sur {total}…',
       drop: 'Dépose des packs ici ou clique pour parcourir',
       dropMore: 'Ajouter d’autres packs',
-      dropHint: 'De deux à huit packs · .zip pour Java · .mcpack ou .mcaddon pour Bedrock',
+      dropHint: 'De deux à huit packs, .zip pour Java, .mcpack ou .mcaddon pour Bedrock',
       full: 'C’est le maximum pour une fusion ({max} packs). Retires-en un pour en ajouter un autre.',
       tooMany: '{count, plural, one {Tu peux fusionner jusqu’à {max} packs : # fichier n’a pas été ajouté.} other {Tu peux fusionner jusqu’à {max} packs : # fichiers n’ont pas été ajoutés.}}',
       listLabel: 'Packs, du plus prioritaire au moins prioritaire',
@@ -107,9 +106,9 @@ const FR: MergeLanguage = {
       mergedFiles: 'Fichiers fusionnés',
       mergedHint: 'Les fichiers que le jeu lit entrée par entrée, combinés à partir de chaque pack qui les a.',
       leftOut: 'Laissés de côté',
-      eyebrowPacks: '{count, plural, one {# pack} other {# packs}}',
+      packCount: '{count, plural, one {# pack} other {# packs}}',
       title: '{count, plural, one {# pack fusionné en « {name} »} other {# packs fusionnés en « {name} »}}',
-      saved: 'Enregistré dans tes packs de textures · {file}',
+      saved: 'Enregistré dans tes packs de textures, {file}',
       statFiles: '{count, plural, one {fichier} other {fichiers}}',
       statTextures: '{count, plural, one {texture} other {textures}}',
       statConflicts: '{count, plural, one {conflit} other {conflits}}',
@@ -154,6 +153,6 @@ const FR: MergeLanguage = {
 };
 
 /** Rightly the same as in English ("pack" and "texture" are French words too). */
-export const SAME_AS_ENGLISH = ['merge:result.eyebrowPacks', 'merge:step1.textures', 'merge:result.statTextures'];
+export const SAME_AS_ENGLISH = ['merge:result.packCount', 'merge:step1.textures', 'merge:result.statTextures'];
 
 export default FR;

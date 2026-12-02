@@ -54,7 +54,6 @@ export const UI_PL: UiText = {
   onThisPage: 'Na tej stronie',
   questions: 'Częste pytania',
   relatedGuides: 'Podobne poradniki',
-  guide: 'Poradnik',
   updated: 'Zaktualizowano',
   date: (iso) => {
     const [y, m, d] = iso.split('-').map(Number);
@@ -88,7 +87,6 @@ export const UI_PL: UiText = {
     pageTitle: 'Coś poszło nie tak – Texture Pack Maker',
   },
   recent: {
-    eyebrow: 'Twoje projekty',
     title: 'Wróć do swoich projektów',
     note: 'Projekty są zapisane tylko w tej przeglądarce. Zrób kopię zapasową, żeby je zachować albo przenieść na inne urządzenie.',
     showAll: (n) => (n ? `Pokaż wszystkie (${n})` : 'Pokaż wszystkie'),

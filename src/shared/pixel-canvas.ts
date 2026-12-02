@@ -409,7 +409,7 @@ export class PixelCanvas {
     this.hudPos.className = 'pc-hud-pos';
     const sep = document.createElement('span');
     sep.className = 'pc-hud-sep';
-    sep.textContent = '·';
+    sep.setAttribute('aria-hidden', 'true');
     this.hudZoom = document.createElement('span');
     this.hudZoom.className = 'pc-hud-zoom';
     this.hud.append(this.hudPos, sep, this.hudZoom);

@@ -11,9 +11,7 @@ const FR: TexturesLanguage = {
       bedrock: 'Bedrock {version}',
     },
     hero: {
-      eyebrow: 'Éditeur de packs de textures',
-      title: 'Donne à Minecraft {your} style',
-      your: 'ton',
+      title: 'Crée ton propre pack de textures Minecraft',
       lead: 'Repeins n’importe quel bloc, objet ou créature, importe tes propres images, ou change tout le style en un clic. Pour Java et Bedrock.',
       otherEdition: 'Un pack pour l’autre édition ? ',
       convertIt: 'Convertis-le',
@@ -46,7 +44,6 @@ const FR: TexturesLanguage = {
     },
     focus: {
       painting: {
-        eyebrow: 'Créateur de tableaux',
         title: 'Crée tes propres tableaux Minecraft',
         lead: 'Transforme tes images en tableaux accrochés aux murs de Minecraft : choisis un tableau, importe une image ou peins-le pixel par pixel, puis télécharge le pack. Java et Bedrock.',
         newTitle: 'Nouveau pack de tableaux',
@@ -55,7 +52,6 @@ const FR: TexturesLanguage = {
         name: 'Mes tableaux',
       },
       gui: {
-        eyebrow: 'Créateur d’interface',
         title: 'Crée ta propre interface Minecraft',
         lead: 'Change le style de la barre d’action, des cœurs, de la faim, du viseur, de l’inventaire, des boutons et des menus, et vois-les changer dans un aperçu comme en jeu. Java et Bedrock.',
         newTitle: 'Nouveau pack d’interface',
@@ -64,7 +60,6 @@ const FR: TexturesLanguage = {
         name: 'Mon pack d’interface',
       },
       disc: {
-        eyebrow: 'Créateur de disques',
         title: 'Mets ta propre musique sur un disque',
         lead: 'Remplace la musique d’un disque par ton propre fichier audio ou un enregistrement, coupe-la, donne un nouveau look au disque, puis télécharge le pack. Java et Bedrock.',
         newTitle: 'Nouveau pack de disques',
@@ -73,7 +68,6 @@ const FR: TexturesLanguage = {
         name: 'Mes disques',
       },
       glint: {
-        eyebrow: 'Éclat d’enchantement',
         title: 'Change l’éclat d’enchantement',
         lead: 'Change la couleur de l’éclat des objets et armures enchantés ou repeins-le, et regarde-le passer sur une épée, un livre et une pioche pendant que tu peins. Java et Bedrock.',
         newTitle: 'Nouveau pack d’éclat',
@@ -88,7 +82,7 @@ const FR: TexturesLanguage = {
       opening: 'Ouverture du pack…',
       drop: 'Dépose un pack ici ou clique pour parcourir',
       dropTouch: 'Touche pour choisir un pack',
-      dropHint: '.zip pour Java · .mcpack ou .mcaddon pour Bedrock',
+      dropHint: '.zip pour Java, .mcpack ou .mcaddon pour Bedrock',
       convert: 'Convertir un pack',
       convertHint: 'De Java à Bedrock, de Bedrock à Java, ou vers une autre version de Java',
       merge: 'Fusionner des packs',

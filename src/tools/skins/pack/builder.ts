@@ -186,7 +186,6 @@ export async function mountPackBuilder(root: HTMLElement, opts: { packId?: strin
     h(
       'div',
       { class: 'sk-hero-text' },
-      h('span', { class: 'eyebrow' }, icon('package'), t.hero.eyebrow),
       h('h1', { class: 'pixel-shadow' }, t.hero.title),
       h('p', { class: 'lead' }, t.hero.lead),
     ),
@@ -652,7 +651,7 @@ export async function mountPackBuilder(root: HTMLElement, opts: { packId?: strin
         { class: 'sk-pack-skin' },
         box,
         thumb,
-        h('span', { class: 'sk-pack-info' }, h('span', { class: 'sk-pack-name truncate' }, p.name || startText.untitled), h('span', { class: 'sk-pack-meta' }, `${p.model === 'slim' ? startText.recent.slim : startText.recent.classic} · ${timeAgo(p.updatedAt || p.createdAt)}`)),
+        h('span', { class: 'sk-pack-info' }, h('span', { class: 'sk-pack-name truncate' }, p.name || startText.untitled), h('span', { class: 'sk-pack-meta' }, `${p.model === 'slim' ? startText.recent.slim : startText.recent.classic}, ${timeAgo(p.updatedAt || p.createdAt)}`)),
         already ? h('span', { class: 'badge tone-blue' }, t.saved.inPack) : null,
       );
     });

@@ -216,7 +216,6 @@
   border-radius: var(--r-md);
   overflow: hidden;
   background:
-    radial-gradient(420px 300px at 50% 55%, var(--tool-accent-soft), transparent 70%),
     linear-gradient(var(--grid-line) 2px, transparent 2px) 0 0 / 16px 16px,
     linear-gradient(90deg, var(--grid-line) 2px, transparent 2px) 0 0 / 16px 16px,
     var(--bg-elev);

@@ -5,7 +5,6 @@ import type { MergeLanguage } from './load';
 const PT_BR: MergeLanguage = {
   merge: {
     hero: {
-      eyebrow: 'Juntar texture packs',
       title: 'Junte texture packs de Minecraft em {one}',
       one: 'um só',
       lead: 'Adicione de dois a oito packs do Java ou do Bedrock e coloque em ordem. Quando dois packs mudam a mesma textura, o de cima vence, igual no jogo. Tudo fica no seu navegador.',
@@ -19,7 +18,7 @@ const PT_BR: MergeLanguage = {
       readingOf: 'Lendo o pack {n} de {total}…',
       drop: 'Solte os packs aqui ou clique para procurar',
       dropMore: 'Adicionar mais packs',
-      dropHint: 'De dois a oito packs · .zip para Java · .mcpack ou .mcaddon para Bedrock',
+      dropHint: 'De dois a oito packs, .zip para Java, .mcpack ou .mcaddon para Bedrock',
       full: 'Esse é o máximo que uma junção aceita ({max} packs). Remova um para adicionar outro.',
       tooMany: '{count, plural, one {Dá para juntar até {max} packs: # arquivo não foi adicionado.} other {Dá para juntar até {max} packs: # arquivos não foram adicionados.}}',
       listLabel: 'Packs, da maior para a menor prioridade',
@@ -107,9 +106,9 @@ const PT_BR: MergeLanguage = {
       mergedFiles: 'Arquivos juntados',
       mergedHint: 'Arquivos que o jogo lê entrada por entrada, combinados de todos os packs que os têm.',
       leftOut: 'De fora',
-      eyebrowPacks: '{count, plural, one {# pack} other {# packs}}',
+      packCount: '{count, plural, one {# pack} other {# packs}}',
       title: '{count, plural, one {# pack juntado em “{name}”} other {# packs juntados em “{name}”}}',
-      saved: 'Salvo nos seus texture packs · {file}',
+      saved: 'Salvo nos seus texture packs, {file}',
       statFiles: '{count, plural, one {arquivo} other {arquivos}}',
       statTextures: '{count, plural, one {textura} other {texturas}}',
       statConflicts: '{count, plural, one {conflito} other {conflitos}}',
@@ -154,6 +153,6 @@ const PT_BR: MergeLanguage = {
 };
 
 /** Rightly the same as in English ('pack' is the Portuguese word too). */
-export const SAME_AS_ENGLISH = ['merge:result.eyebrowPacks'];
+export const SAME_AS_ENGLISH = ['merge:result.packCount'];
 
 export default PT_BR;

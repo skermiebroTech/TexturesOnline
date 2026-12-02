@@ -75,13 +75,6 @@
 :root[data-theme='light'] .btn-primary {
   --btn-bg-hover: color-mix(in srgb, var(--tool-accent) 88%, black);
 }
-.btn-primary:hover:not(:disabled) {
-  box-shadow:
-    inset 0 2px 0 var(--bevel-hi),
-    inset 0 -4px 0 var(--bevel-lo),
-    0 0 0 4px var(--tool-accent-soft),
-    0 6px 20px var(--tool-accent-glow);
-}
 .btn-secondary {
   --btn-bg: var(--surface-3);
 }
@@ -1096,7 +1089,6 @@ input[type='number']::-webkit-outer-spin-button {
   width: 100%;
   padding: 12px 8px 12px 14px;
   border: 2px solid var(--border-strong);
-  border-left: 6px solid var(--tone);
   border-radius: var(--r-md);
   background: var(--surface-2);
   box-shadow: var(--shadow-pop);

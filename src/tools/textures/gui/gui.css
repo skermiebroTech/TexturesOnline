@@ -189,10 +189,6 @@
   font-size: var(--fs-sm);
   line-height: var(--lh-sm);
 }
-.gui-splash-go {
-  flex: none;
-  color: var(--text-3);
-}
 
 /* ========================================================================== Preview */
 .gui-pv {

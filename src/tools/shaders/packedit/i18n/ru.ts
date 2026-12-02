@@ -127,7 +127,7 @@ const RU: PackEditLanguage = {
       jsonAt: '{message} (строка {line}, столбец {column})',
       matchOf: '{index} из {count}',
       noMatches: 'Нет совпадений',
-      binary: '{size} · двоичный файл',
+      binary: '{size}, двоичный файл',
       noImage: 'Это изображение не показать.',
       binaryText: 'Двоичный файл ({size}). Сохраняется в паке точно как есть.',
       reverted: '{file} откачен',

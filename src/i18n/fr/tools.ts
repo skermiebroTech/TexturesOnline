@@ -14,12 +14,11 @@ const p = (...c: Child[]) => el('p', null, ...c);
 // Tools without an entry here have no page in this language (yet).
 export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
   textures: {
-    eyebrow: 'Packs de textures',
     heading: 'Éditeur de packs de textures et créateur de packs de ressources Minecraft',
     appName: 'Minecraft Texture Pack Maker',
     screenshotCaption: `L’outil de textures de Texture Pack Maker : des styles en un clic et un nouveau pack pour Java ${LATEST} ou Bedrock`,
     lead: [
-      'Crée un pack de textures Minecraft en ligne : repeins n’importe quel bloc, objet ou créature sur son vrai modèle 3D avec les textures de la version à laquelle tu joues, puis télécharge un pack de ressources que Minecraft charge tout de suite. Ça marche pour ',
+      'Crée un pack de textures Minecraft en ligne : repeins n’importe quel bloc, objet ou créature sur son modèle 3D du jeu avec les textures de la version à laquelle tu joues, puis télécharge un pack de ressources que Minecraft charge tout de suite. Ça marche pour ',
       strong('Java Edition'),
       ` (${LATEST} et toutes les versions jusqu’à la 1.6.1) et `,
       strong('Bedrock Edition'),
@@ -76,7 +75,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
       'Ton navigateur télécharge les textures de cette version directement chez Mojang et les garde sur cet appareil pour la prochaine fois.',
       'Choisis une texture dans la liste et peins-la, ou importe ta propre image.',
       'Ajoute des effets, une icône et une description si tu veux.',
-      ['Exporte. Sur Java, mets le ', code('.zip'), ' dans le dossier ', code('resourcepacks'), ' ; sur Bedrock, ouvre le ', code('.mcpack'), ' pour l’importer.'],
+      ['Exporte le pack. Sur Java, mets le ', code('.zip'), ' dans le dossier ', code('resourcepacks'), ' ; sur Bedrock, ouvre le ', code('.mcpack'), ' pour l’importer.'],
     ],
     faq: [
       {
@@ -190,7 +189,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
         'div',
         { class: 'tool-intro-card' },
         el(sub, null, 'Ce que fait l’éditeur de textures'),
-        el('p', null, 'Un pack de textures (Java parle de pack de ressources) remplace les images que dessine Minecraft : blocs, objets, créatures, armures, particules, le ciel et l’interface. L’éditeur télécharge depuis les serveurs de Mojang les vraies textures de la version que tu choisis : tu pars donc exactement de ce que montre le jeu, et le pack exporté ne contient que les fichiers que tu as changés, aux chemins et au format que lit cette version.'),
+        el('p', null, 'Un pack de textures (Java parle de pack de ressources) remplace les images que dessine Minecraft : blocs, objets, créatures, armures, particules, le ciel et l’interface. L’éditeur télécharge depuis les serveurs de Mojang les textures du jeu pour la version que tu choisis : tu pars donc exactement de ce que montre le jeu, et le pack exporté ne contient que les fichiers que tu as changés, aux chemins et au format que lit cette version.'),
         el('p', null, 'Tout se passe dans ton navigateur. Ton pack est enregistré sur cet appareil pendant que tu travailles, rien n’est envoyé en ligne, et le téléchargement est un pack tout à fait normal : installe-le, partage-le, rouvre-le ici plus tard ou continue-le dans n’importe quel autre logiciel d’image.'),
         el('p', null, 'Premier pack ? ', link('/guides/make-a-texture-pack', 'Comment faire un pack de textures'), ' te guide pas à pas, et ', link('/guides/texture-pack-not-working', 'les solutions pour les packs qui ne marchent pas'), ' expliquent chaque message d’erreur.'),
       ),
@@ -226,7 +225,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Commencer un pack de textures',
   },
   painting: {
-    eyebrow: 'Créateur de tableaux',
     heading: 'Créateur de tableaux Minecraft personnalisés',
     appName: 'Créateur de tableaux Minecraft',
     screenshotCaption: 'Le créateur de tableaux de Texture Pack Maker : un nouveau pack qui s’ouvre sur les tableaux du jeu, pour Java ou Bedrock',
@@ -311,7 +309,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Créer un pack de tableaux',
   },
   gui: {
-    eyebrow: 'Créateur d’interface',
     heading: 'Créateur d’interface et de HUD Minecraft',
     appName: 'Créateur d’interface Minecraft',
     screenshotCaption: 'Le créateur d’interface de Texture Pack Maker : un nouveau pack qui s’ouvre sur la barre d’action, les cœurs et les menus avec un aperçu en direct',
@@ -389,7 +386,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Créer un pack d’interface',
   },
   disc: {
-    eyebrow: 'Créateur de disques',
     heading: 'Créateur de disques de musique Minecraft personnalisés',
     appName: 'Créateur de disques de musique Minecraft',
     screenshotCaption: 'Le créateur de disques de Texture Pack Maker : un nouveau pack qui s’ouvre sur les disques de musique, prêt pour ta chanson',
@@ -480,7 +476,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Créer un pack de disques',
   },
   glint: {
-    eyebrow: 'Éclat d’enchantement',
     heading: 'Créateur d’éclat d’enchantement personnalisé',
     appName: 'Créateur d’éclat d’enchantement Minecraft',
     screenshotCaption: 'Le créateur d’éclat de Texture Pack Maker : un nouveau pack qui s’ouvre sur l’éclat d’enchantement avec son aperçu animé',
@@ -558,7 +553,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
   },
   converter: {
     extra: () => [el('div', { class: 'tool-intro-grid' }, figure(SHOTS.convertPack), figure(SHOTS.convertResult))],
-    eyebrow: 'Convertisseur',
     heading: 'Convertisseur de packs de textures Minecraft',
     appName: 'Convertisseur de packs de textures Minecraft',
     screenshotCaption: 'Le convertisseur de packs de textures de Texture Pack Maker : de Java vers Bedrock, de Bedrock vers Java et entre versions de Java',
@@ -629,7 +623,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
   },
   merge: {
     extra: () => [el('div', { class: 'tool-intro-grid' }, figure(SHOTS.mergeSettings), figure(SHOTS.mergeResult))],
-    eyebrow: 'Fusionner des packs',
     heading: 'Fusionner des packs de textures Minecraft',
     appName: 'Fusion de packs de textures Minecraft',
     screenshotCaption: 'Le fusionneur de packs de Texture Pack Maker : plusieurs packs de textures Java ou Bedrock en un seul, celui du haut d’abord',
@@ -737,7 +730,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Fusionner des packs',
   },
   doctor: {
-    eyebrow: 'Pack Doctor',
     heading: 'Réparer un pack de textures Minecraft cassé',
     appName: 'Minecraft Pack Doctor',
     screenshotCaption: 'Pack Doctor de Texture Pack Maker : un pack de textures cassé vérifié, avec chaque problème expliqué et corrigé',
@@ -764,7 +756,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
       ['Chaque problème dit à quel point il est grave (ne se charge pas, en partie cassé ou simple avertissement), quelles versions ou quels appareils il touche et comment le corriger.'],
       ['Java : un pack dans un dossier en trop, un ', code('pack.mcmeta'), ' absent ou cassé, le mauvais pack format pour ta version, des dossiers d’avant la 1.13 comme ', code('textures/blocks'), ', des renommages plus récents, des majuscules et des espaces, des erreurs JSON, des textures et des modèles manquants.'],
       ['Bedrock : ', code('manifest.json'), ' (format, UUID, modules, version du moteur), des packs copiés avec le même UUID, les listes de textures, des lettres dans la mauvaise casse pour les téléphones, et un ', code('.zip'), ' qui devrait être un ', code('.mcpack'), '.'],
-      ['Des images qui ne sont pas de vrais PNG, des images abîmées ou en 16 bits, des tailles qui ne sont pas des puissances de deux, des animations sans leur ', code('.mcmeta'), ' et des sons qui ne sont pas en Ogg Vorbis.'],
+      ['Des images qui ne sont pas des PNG valides, des images abîmées ou en 16 bits, des tailles qui ne sont pas des puissances de deux, des animations sans leur ', code('.mcmeta'), ' et des sons qui ne sont pas en Ogg Vorbis.'],
       ['Les packs de shaders et les packs de données déposés par erreur sont reconnus, et un pack Java utilisé sur Bedrock (ou l’inverse) mène au convertisseur.'],
       [strong('Corriger les … problèmes'), ' applique toutes les corrections sûres, vérifie à nouveau le pack et montre ce qui a changé. Ensuite, télécharge le pack réparé.'],
     ],
@@ -844,7 +836,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Vérifier un pack',
   },
   totem: {
-    eyebrow: 'Créateur de totems',
     heading: 'Créateur de totem d’immortalité personnalisé',
     appName: 'Créateur de totem d’immortalité personnalisé',
     screenshotCaption: 'Le créateur de totems de Texture Pack Maker : le skin d’un joueur transformé en totem d’immortalité personnalisé',
@@ -984,7 +975,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Faire un totem',
   },
   fonts: {
-    eyebrow: 'Créateur de polices',
     heading: 'Créateur de polices Minecraft',
     appName: 'Créateur de polices Minecraft',
     screenshotCaption: 'Le créateur de polices de Texture Pack Maker : des lettres en pixels dessinées sur la grille et vues dans le tchat de Minecraft',
@@ -1117,7 +1107,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Faire une police',
   },
   skins: {
-    eyebrow: 'Skins',
     heading: 'Éditeur de skin Minecraft : crée ton propre skin',
     appName: 'Éditeur de skins Minecraft',
     screenshotCaption: 'L’éditeur de skins de Texture Pack Maker : skins de départ, bras classiques ou fins',
@@ -1135,7 +1124,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     featureList: [
       'Peins sur le modèle de skin 64×64 avec le contour des parties et un aperçu 3D en direct',
       'Modèles classique (bras de 4 pixels) et fin (bras de 3 pixels)',
-      'Vrai miroir du corps : peins le bras gauche et le bras droit suit',
+      'Miroir du corps : peins le bras gauche et le bras droit suit',
       'Verrouillage par partie et modification séparée de la couche de base et de la couche extérieure',
       'Pars d’un skin vide, d’un modèle en couleurs, de personnages de départ, d’un PNG importé, d’un pseudo Java ou des skins par défaut des fichiers du jeu',
       'Les anciens skins 64×32 sont convertis à l’ouverture',
@@ -1145,7 +1134,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     features: [
       ['Peins sur le modèle 64×64 avec le contour des parties et un aperçu 3D en direct.'],
       ['Modèles classique (bras de 4 pixels) et fin (bras de 3 pixels).'],
-      ['Vrai miroir : peins le bras gauche et le bras droit suit. Verrouille des parties du corps et modifie la couche de base ou la couche extérieure à part.'],
+      ['Miroir : peins le bras gauche et le bras droit suit. Verrouille des parties du corps et modifie la couche de base ou la couche extérieure à part.'],
       ['Peins sur le modèle à plat ou directement sur le modèle 3D, et masque des parties du corps pour atteindre chaque côté.'],
       ['Pars d’un skin vide, d’un modèle en couleurs, de personnages de départ originaux, d’un PNG importé, du skin de n’importe quel joueur Java grâce à son pseudo, ou des skins par défaut des fichiers du jeu.'],
       ['Les anciens skins 64×32 sont convertis en 64×64 quand tu les ouvres.'],
@@ -1201,7 +1190,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Commencer un skin',
   },
   skinpack: {
-    eyebrow: 'Packs de skins',
     heading: 'Créateur de packs de skins Minecraft personnalisés',
     appName: 'Créateur de packs de skins Minecraft',
     screenshotCaption: 'Le créateur de packs de skins de Texture Pack Maker : trois skins, classiques et fins, dans un seul .mcpack Bedrock',
@@ -1312,7 +1300,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Commencer un pack de skins',
   },
   cape: {
-    eyebrow: 'Créateur de capes',
     heading: 'Créateur de capes Minecraft',
     appName: 'Créateur de capes Minecraft',
     screenshotCaption: 'Le créateur de capes de Texture Pack Maker : une cape et des élytres perso peintes sur le modèle 64×32',
@@ -1387,7 +1374,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'Faire une cape',
   },
   shaders: {
-    eyebrow: 'Shaders',
     heading: 'Crée des shaders Minecraft en ligne',
     appName: 'Minecraft Shader Maker',
     screenshotCaption: 'Le créateur de shaders de Texture Pack Maker : Iris / OptiFine, Java vanilla ou Graphismes éclatants de Bedrock',
@@ -1400,7 +1386,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
       'Chaque shader généré est vérifié à la compilation',
     ],
     features: [
-      [strong('Packs de shaders Iris / OptiFine'), ` (Java, avec le mod) : de vraies ombres, des plantes qui ondulent, de l’eau, du bloom, des rayons de lumière, du tone mapping et de l’étalonnage des couleurs, tout réglable aussi dans le jeu. Iris couvre Java de 1.16.5 à ${LATEST} ; OptiFine va jusqu’à la 26.2.`],
+      [strong('Packs de shaders Iris / OptiFine'), ` (Java, avec le mod) : des ombres du soleil, des plantes qui ondulent, de l’eau, du bloom, des rayons de lumière, du tone mapping et de l’étalonnage des couleurs, tout réglable aussi dans le jeu. Iris couvre Java de 1.16.5 à ${LATEST} ; OptiFine va jusqu’à la 26.2.`],
       [strong('Java vanilla, sans mods :'), ` un pack de ressources qui modifie les shaders de ta version pour l’étalonnage des couleurs, la vignette, le brouillard et, en ${LATEST} et plus récent, le bloom plein écran. Il faut Java 1.17 ou plus récent.`],
       [strong('Graphismes éclatants de Bedrock :'), ' un pack de réglages pour la lumière du soleil, le ciel, le brouillard, l’eau et l’étalonnage des couleurs sur les appareils compatibles avec les Graphismes éclatants.'],
       ['Préréglages, curseurs regroupés et aperçu 3D en direct avec un cycle jour-nuit. Chaque shader généré est vérifié à la compilation.'],
@@ -1432,7 +1418,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
       },
       {
         id: 'bedrock',
-        q: 'Bedrock peut utiliser de vrais packs de shaders ?',
+        q: 'Bedrock peut utiliser des packs de shaders personnalisés ?',
         a: [
           p(
             'Pas avec du code de shader perso : ça ne marche plus depuis que Bedrock est passé au moteur RenderDragon. Les packs Graphismes éclatants règlent plutôt la lumière, le ciel, le brouillard, l’eau et l’étalonnage des couleurs intégrés. ',

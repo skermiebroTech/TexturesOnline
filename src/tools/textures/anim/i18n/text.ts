@@ -33,7 +33,7 @@ export const ta = defineText('textures.anim', {
     timingHint: 'Speed, frame times and blending',
     more: 'Frame actions',
     /** Tooltip of a frame (mouse) */
-    frameDrag: 'Frame {n} · drag to move it',
+    frameDrag: 'Frame {n}, drag to move it',
     /** Badge on a frame with a time of its own */
     ownTime: '{ticks, plural, one {# tick} other {# ticks}}',
   },
@@ -104,7 +104,7 @@ export const ta = defineText('textures.anim', {
     dropHint: 'GIF, PNG, JPG or WebP. Frames are resized to {size} px, sharp.',
     reading: 'Reading…',
     /** {seconds}: e.g. "1.2" */
-    found: '{count, plural, one {# frame} other {# frames}} · {seconds} s',
+    found: '{count, plural, one {# frame} other {# frames}}, {seconds} s',
     count: '{count, plural, one {# frame} other {# frames}}',
     more: '+{count}',
     where: 'Frames',

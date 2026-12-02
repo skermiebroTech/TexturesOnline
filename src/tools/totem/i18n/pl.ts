@@ -6,7 +6,6 @@ import type { TotemLanguage } from './load';
 const PL: TotemLanguage = {
   totem: {
     hero: {
-      eyebrow: 'Kreator totemów',
       title: 'Kreator własnego Totemu nieśmiertelności',
       lead: 'Zamień dowolnego skina z Minecrafta w Totem nieśmiertelności, który wygląda jak ten gracz, i pobierz go jako paczkę zasobów do Javy albo Bedrocka. Wszystko dzieje się w twojej przeglądarce.',
       yourSkin: 'Twój skin',

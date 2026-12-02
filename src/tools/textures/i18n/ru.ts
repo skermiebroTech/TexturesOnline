@@ -10,9 +10,7 @@ const RU: TexturesLanguage = {
       bedrock: 'Bedrock {version}',
     },
     hero: {
-      eyebrow: 'Texture Pack Maker',
-      title: 'Сделай Minecraft {your}',
-      your: 'по-своему',
+      title: 'Создай свой текстурпак для Minecraft',
       lead: 'Перерисуй любой блок, предмет или моба, загрузи свои картинки или поменяй стиль всего одним щелчком. Для Java и Bedrock.',
       otherEdition: 'Пак для другого издания? ',
       convertIt: 'Конвертируй',
@@ -45,7 +43,6 @@ const RU: TexturesLanguage = {
     },
     focus: {
       painting: {
-        eyebrow: 'Редактор картин',
         title: 'Сделай свои картины для Minecraft',
         lead: 'Преврати свои изображения в картины на стенах Minecraft: выбери картину, загрузи изображение или нарисуй её по пикселям и скачай пак. Для Java и Bedrock.',
         newTitle: 'Новый пак с картинами',
@@ -54,7 +51,6 @@ const RU: TexturesLanguage = {
         name: 'Мои картины',
       },
       gui: {
-        eyebrow: 'Редактор интерфейса',
         title: 'Сделай свой интерфейс Minecraft',
         lead: 'Измени панель быстрого доступа, сердца, голод, прицел, инвентарь, кнопки и меню и смотри, как они меняются, в живом предпросмотре как в игре. Для Java и Bedrock.',
         newTitle: 'Новый пак интерфейса',
@@ -63,7 +59,6 @@ const RU: TexturesLanguage = {
         name: 'Мой пак интерфейса',
       },
       disc: {
-        eyebrow: 'Редактор пластинок',
         title: 'Запиши свою музыку на пластинку',
         lead: 'Замени песню пластинки своим аудиофайлом или записью, обрежь её, дай пластинке новый вид и скачай пак. Для Java и Bedrock.',
         newTitle: 'Новый пак с пластинками',
@@ -72,7 +67,6 @@ const RU: TexturesLanguage = {
         name: 'Мои пластинки',
       },
       glint: {
-        eyebrow: 'Блеск зачарования',
         title: 'Измени блеск зачарования',
         lead: 'Перекрась или перерисуй переливы на зачарованных предметах и броне и смотри, как они бегут по мечу, книге и кирке, пока ты рисуешь. Для Java и Bedrock.',
         newTitle: 'Новый пак с блеском',
@@ -87,7 +81,7 @@ const RU: TexturesLanguage = {
       opening: 'Открытие пака…',
       drop: 'Перетащи пак сюда или нажми, чтобы выбрать',
       dropTouch: 'Коснись, чтобы выбрать пак',
-      dropHint: '.zip для Java · .mcpack или .mcaddon для Bedrock',
+      dropHint: '.zip для Java, .mcpack или .mcaddon для Bedrock',
       convert: 'Конвертировать пак',
       convertHint: 'Java в Bedrock, Bedrock в Java или в другую версию Java',
       merge: 'Объединить паки',
@@ -318,7 +312,6 @@ const RU: TexturesLanguage = {
 };
 
 export const SAME_AS_ENGLISH = [
-  'textures:hero.eyebrow',
   'textures.effects:presets.gameBoy.label',
 ];
 

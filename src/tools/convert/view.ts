@@ -26,7 +26,7 @@ import { isSameTarget, targetText } from './target';
 import { t } from './i18n/text';
 import { loadConvertText } from './i18n/load';
 import { kit } from '../../ui/i18n/kit';
-import { fmt, fmtNodes, num } from '../../i18n/editor-text';
+import { fmt, num } from '../../i18n/editor-text';
 import { buildPairIndex } from './paths';
 import { loadConvertMaps } from './data';
 
@@ -218,7 +218,7 @@ export default async function view(root: HTMLElement, ctx: RouteContext): Promis
             badge(source.loose ? t.step1.pngTextures : sourceLabel(p), p.edition === 'java' ? 'green' : 'blue'),
             p.resolution > 16 ? badge(`${p.resolution}×`, 'gray') : null,
           ),
-          h('span', { class: 'faint small' }, `${fmt(t.result.textures, { count: textures })}${others ? ` · ${fmt(t.result.otherFiles, { count: others })}` : ''}`),
+          h('span', { class: 'faint small' }, `${fmt(t.result.textures, { count: textures })}${others ? `, ${fmt(t.result.otherFiles, { count: others })}` : ''}`),
         ),
         button({ label: t.step1.change, icon: 'folder', variant: 'ghost', size: 'sm', class: 'cv-change', title: t.step1.changeTitle, onClick: () => (dz.querySelector('input[type=file]') as HTMLInputElement | null)?.click() }),
       ),
@@ -441,7 +441,7 @@ export default async function view(root: HTMLElement, ctx: RouteContext): Promis
         dlBox.hidden = true;
         installBox.hidden = false;
         installBox.replaceChildren(
-          h('div', { class: 'cv-file' }, icon('check', { size: 20 }), h('strong', null, r.filename), h('span', { class: 'faint small' }, `${formatBytes(r.blob.size)} · ${fmt(t.result.files, { count: r.fileCount })}`)),
+          h('div', { class: 'cv-file' }, icon('check', { size: 20 }), h('strong', null, r.filename), h('span', { class: 'faint small' }, `${formatBytes(r.blob.size)}, ${fmt(t.result.files, { count: r.fileCount })}`)),
           h(
             'p',
             { class: 'small muted' },
@@ -491,7 +491,7 @@ export default async function view(root: HTMLElement, ctx: RouteContext): Promis
     }
     if (done) {
       sections.push(
-        group(t.groups.converted, done, 'ok', null, report.converted.map((c) => listRow(relOf(c.source), c.targets.map(relOf).join(', '), c.notes.join(' · ') || null))),
+        group(t.groups.converted, done, 'ok', null, report.converted.map((c) => listRow(relOf(c.source), c.targets.map(relOf).join(', '), c.notes.join(', ') || null))),
       );
     }
 
@@ -508,8 +508,8 @@ export default async function view(root: HTMLElement, ctx: RouteContext): Promis
         h(
           'div',
           { class: 'cv-res-titles' },
-          h('span', { class: 'eyebrow' }, `${targetText(report.from)} → ${targetText(target)}`),
           h('h2', { id: resultTitleId }, headline),
+          h('p', { class: 'cv-res-meta faint small' }, `${targetText(report.from)} → ${targetText(target)}`),
           h('p', { class: 'muted cv-saved' }, fmt(t.result.saved, { name: plainText(project.name), file: packFileName(project) })),
         ),
       ),
@@ -583,8 +583,7 @@ export default async function view(root: HTMLElement, ctx: RouteContext): Promis
       h(
         'div',
         { class: 'cv-hero-text' },
-        h('span', { class: 'eyebrow' }, icon('repeat'), t.hero.eyebrow),
-        h('h1', { class: 'pixel-shadow' }, fmtNodes(t.hero.title, { java: h('span', { class: 'accent' }, kit.edition.java), bedrock: h('span', { class: 'accent' }, kit.edition.bedrock) })),
+        h('h1', { class: 'pixel-shadow' }, fmt(t.hero.title, { java: kit.edition.java, bedrock: kit.edition.bedrock })),
         h('p', { class: 'lead' }, t.hero.lead),
       ),
       art,

@@ -74,7 +74,7 @@ test('the exported .mcpack is a valid Bedrock skin pack', async () => {
   assert.equal(res.filename, 'Adventure Crew.mcpack');
   assert.equal(res.skinCount, 3);
   assert.equal(res.hdCount, 1);
-  assert.equal(res.meta, 'Pack v1.0.0 · 3 skins · 1 HD');
+  assert.equal(res.meta, 'Pack v1.0.0, 3 skins, 1 HD');
   const files = unzipSync(new Uint8Array(await res.blob.arrayBuffer()));
   assert.deepEqual(Object.keys(files).sort(), ['manifest.json', 'old_timer.png', 'pack_icon.png', 'robot.png', 'skins.json', 'texts/en_US.lang', 'texts/languages.json', 'wizard.png']);
   const { manifest, skins, lang } = checkSkinPack(files);

@@ -10,9 +10,7 @@ const ES: TexturesLanguage = {
       bedrock: 'Bedrock {version}',
     },
     hero: {
-      eyebrow: 'Texture Pack Maker',
-      title: 'Haz que Minecraft se vea {your}',
-      your: 'a tu manera',
+      title: 'Crea tu propio texture pack de Minecraft',
       lead: 'Repinta cualquier bloque, ítem o mob, sube tus propias imágenes o cambia el estilo de todo con un clic. Funciona en Java y Bedrock.',
       otherEdition: '¿Pack para la otra edición? ',
       convertIt: 'Conviértelo',
@@ -45,7 +43,6 @@ const ES: TexturesLanguage = {
     },
     focus: {
       painting: {
-        eyebrow: 'Creador de cuadros',
         title: 'Crea tus propios cuadros de Minecraft',
         lead: 'Convierte tus imágenes en los cuadros de las paredes de Minecraft: elige un cuadro, sube una imagen o píntalo píxel a píxel y descarga el pack. Java y Bedrock.',
         newTitle: 'Nuevo pack de cuadros',
@@ -54,7 +51,6 @@ const ES: TexturesLanguage = {
         name: 'Mis cuadros',
       },
       gui: {
-        eyebrow: 'Creador de GUI',
         title: 'Diseña tu propia GUI de Minecraft',
         lead: 'Cambia el estilo de la barra rápida, los corazones, el hambre, el punto de mira, el inventario, los botones y los menús, y míralos cambiar en una vista previa como en el juego. Java y Bedrock.',
         newTitle: 'Nuevo pack de GUI',
@@ -63,7 +59,6 @@ const ES: TexturesLanguage = {
         name: 'Mi pack de GUI',
       },
       disc: {
-        eyebrow: 'Creador de discos de música',
         title: 'Pon tu propia música en un disco',
         lead: 'Cambia la canción de un disco de música por tu propio archivo de audio o una grabación, recórtala, dale un nuevo aspecto al disco y descarga el pack. Java y Bedrock.',
         newTitle: 'Nuevo pack de discos',
@@ -72,7 +67,6 @@ const ES: TexturesLanguage = {
         name: 'Mis discos de música',
       },
       glint: {
-        eyebrow: 'Brillo de encantamiento',
         title: 'Cambia el brillo de encantamiento',
         lead: 'Cambia el color o repinta el brillo de los ítems y armaduras encantados, y míralo pasar sobre una espada, un libro y un pico mientras pintas. Java y Bedrock.',
         newTitle: 'Nuevo pack de brillo',
@@ -87,7 +81,7 @@ const ES: TexturesLanguage = {
       opening: 'Abriendo el pack…',
       drop: 'Suelta un pack aquí o haz clic para buscarlo',
       dropTouch: 'Toca para elegir un pack',
-      dropHint: '.zip para Java · .mcpack o .mcaddon para Bedrock',
+      dropHint: '.zip para Java, .mcpack o .mcaddon para Bedrock',
       convert: 'Convertir un pack',
       convertHint: 'Java a Bedrock, Bedrock a Java u otra versión de Java',
       merge: 'Combinar packs',
@@ -441,6 +435,5 @@ export default ES;
 
 /** Text that is rightly the same as in English (names) */
 export const SAME_AS_ENGLISH = [
-  'textures:hero.eyebrow',
   'textures.effects:presets.gameBoy.label',
 ];

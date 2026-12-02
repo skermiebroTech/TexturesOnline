@@ -6,7 +6,6 @@ import type { FontsLanguage } from './load';
 const ES: FontsLanguage = {
   fonts: {
     hero: {
-      eyebrow: 'Creador de fuentes',
       title: 'Creador de fuentes de Minecraft',
       lead: 'Dibuja tu propia fuente de píxeles o convierte cualquier archivo de fuente, mírala en el chat, en carteles y en libros, y descarga un paquete de recursos que cambia el texto del juego. Para Java y Bedrock, todo en tu navegador.',
       yourGlyph: 'Tus letras',
@@ -44,7 +43,7 @@ const ES: FontsLanguage = {
       deviceName: 'Fuente del dispositivo: {name}',
       notFont: 'Ese archivo no es una fuente que este navegador pueda leer.',
       loading: 'Leyendo la fuente…',
-      loaded: '{name} · {count, plural, one {# carácter} other {# caracteres}} que conoce esta herramienta',
+      loaded: '{name}, {count, plural, one {# carácter} other {# caracteres}} que conoce esta herramienta',
       loadedNoCount: '{name}',
       pixelSize: 'Tamaño',
       pixelSizeHint: 'Tamaño de la fuente en píxeles del glifo. Las fuentes de píxeles se ven más nítidas en el tamaño para el que se dibujaron.',
@@ -176,7 +175,7 @@ const ES: FontsLanguage = {
       projectsText: 'Los archivos de la fuente van al pack que elijas (si ya tenía una fuente, se reemplaza). Puedes seguir editando el pack en Texture Pack Maker.',
       projectsNone: 'Todavía no hay texture packs de {edition} guardados en este navegador.',
       newProject: 'Nuevo texture pack con esta fuente',
-      projectInfo: '{edition} · actualizado {when}',
+      projectInfo: '{edition}, actualizado {when}',
       saveFailed: 'No se pudo guardar el texture pack',
       replacedFont: 'Se reemplazó la fuente anterior del pack.',
     },

@@ -45,7 +45,7 @@ export const SHOTS = localShots({
   },
   shaderIris: {
     alt: '夕暮れ時のIris・OptiFine用シェーダー作成ツール。プレビューに低く暖かい光と長い影、プリセットと太陽光の強さのスライダー。',
-    caption: '本物の影が出るIris / OptiFineのシェーダーパックを、夕暮れのプレビューで確認。',
+    caption: '太陽の影が出るIris / OptiFineのシェーダーパックを、夕暮れのプレビューで確認。',
   },
   vibrantVisuals: {
     alt: '統合版バイブラントビジュアルズ用のシェーダー作成ツール。青空の明るいプレビュー、プリセット、太陽の明るさのスライダー、MOD不要の表示。',

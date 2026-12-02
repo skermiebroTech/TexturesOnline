@@ -215,7 +215,7 @@ export async function exportBedrockPack(project: SkinProjectData, img: ImageData
     blob,
     filename: `${baseName(packName)}.mcpack`,
     notes: [],
-    meta: [fmt(t.pack.version, { version: project.packVersion.join('.') }), skinCountLabel(skins.length), hdLabel].filter(Boolean).join(' · '),
+    meta: [fmt(t.pack.version, { version: project.packVersion.join('.') }), skinCountLabel(skins.length), hdLabel].filter(Boolean).join(', '),
     skinCount: skins.length,
     hdCount,
   };

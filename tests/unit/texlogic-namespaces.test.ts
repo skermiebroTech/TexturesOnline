@@ -187,7 +187,7 @@ test('item definitions in a pack\'s namespace: paths, ids and a label for every 
   const ruby = itemOptions(json(`${NS}items/item/gems/ruby.json`));
   assert.deepEqual(ruby.map((o) => o.label), ['', 'Active'], 'a custom data flag names its look');
   const bow = itemOptions(json(`${NS}items/item/tools/sky_bow.json`));
-  assert.deepEqual(bow.map((o) => o.label), ['', 'In use · 1', 'In use · 2'], 'the drawing steps are numbered');
+  assert.deepEqual(bow.map((o) => o.label), ['', 'In use, 1', 'In use, 2'], 'the drawing steps are numbered');
   const drill = itemOptions(json(`${NS}items/item/tools/drill.json`));
   assert.equal(drill.length, 1);
   assert.equal(drill[0].leaves.length, 2, 'head and handle drawn together');

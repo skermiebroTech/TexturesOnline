@@ -128,7 +128,7 @@ export const tg = defineText('textures.gui', {
     hint: 'Click a part to paint it.',
     hintTouch: 'Tap a part to paint it.',
     /** Tooltip of a part under the pointer: {name} is the part, {file} its texture */
-    hitTip: '{name} · {file}',
+    hitTip: '{name}, {file}',
     paused: 'Animations are paused because your device asks for less motion.',
     panoramaMissing: 'The panorama of this version couldn’t be downloaded, so it shows dark. It loads once you’re online.',
   },

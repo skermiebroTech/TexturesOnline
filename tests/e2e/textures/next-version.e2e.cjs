@@ -223,7 +223,7 @@ async function oldPack() {
     await page.setInputFiles('.dr-dz input[type=file]', packs.old);
     await page.waitForSelector('.dr-result .dr-headline', { timeout: 120000 });
     await pickVersion(page, '.dr-version .vp-trigger', V);
-    await page.waitForFunction((v) => document.querySelector('.dr-result .cv-res-titles .eyebrow')?.textContent.includes(v), V, { timeout: 60000 });
+    await page.waitForFunction((v) => document.querySelector('.dr-result .cv-res-titles .cv-res-meta')?.textContent.includes(v), V, { timeout: 60000 });
     await page.waitForFunction(() => !document.querySelector('.dr-result .cv-res-icon.is-busy'), null, { timeout: 120000 });
     const codes = await page.$$eval('.dr-issue', (els) => els.map((e) => e.dataset.code));
     check(`Pack Doctor for ${V}: old pack format and the renamed texture found`, codes.includes('format-mismatch') && codes.includes('renamed-textures'), codes.join());

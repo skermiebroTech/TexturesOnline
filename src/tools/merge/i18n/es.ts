@@ -5,7 +5,6 @@ import type { MergeLanguage } from './load';
 const ES: MergeLanguage = {
   merge: {
     hero: {
-      eyebrow: 'Combinar texture packs',
       title: 'Combina texture packs de Minecraft en {one}',
       one: 'uno',
       lead: 'Añade de dos a ocho packs de Java o de Bedrock y ponlos en orden. Cuando dos packs cambian la misma textura, gana el de arriba, igual que en el juego. Todo se queda en tu navegador.',
@@ -19,7 +18,7 @@ const ES: MergeLanguage = {
       readingOf: 'Leyendo el pack {n} de {total}…',
       drop: 'Suelta los packs aquí o haz clic para buscarlos',
       dropMore: 'Añadir más packs',
-      dropHint: 'De dos a ocho packs · .zip para Java · .mcpack o .mcaddon para Bedrock',
+      dropHint: 'De dos a ocho packs, .zip para Java, .mcpack o .mcaddon para Bedrock',
       full: 'Es el máximo que admite una combinación ({max} packs). Quita uno para añadir otro.',
       tooMany: '{count, plural, one {Se pueden combinar hasta {max} packs: # archivo no se añadió.} other {Se pueden combinar hasta {max} packs: # archivos no se añadieron.}}',
       listLabel: 'Packs, de mayor a menor prioridad',
@@ -107,9 +106,9 @@ const ES: MergeLanguage = {
       mergedFiles: 'Archivos combinados',
       mergedHint: 'Archivos que el juego lee entrada por entrada, combinados de todos los packs que los tienen.',
       leftOut: 'Fuera',
-      eyebrowPacks: '{count, plural, one {# pack} other {# packs}}',
+      packCount: '{count, plural, one {# pack} other {# packs}}',
       title: '{count, plural, one {# pack combinado en «{name}»} other {# packs combinados en «{name}»}}',
-      saved: 'Guardado en tus texture packs · {file}',
+      saved: 'Guardado en tus texture packs, {file}',
       statFiles: '{count, plural, one {archivo} other {archivos}}',
       statTextures: '{count, plural, one {textura} other {texturas}}',
       statConflicts: '{count, plural, one {conflicto} other {conflictos}}',
@@ -154,6 +153,6 @@ const ES: MergeLanguage = {
 };
 
 /** Rightly the same as in English ('pack' is the Spanish word too). */
-export const SAME_AS_ENGLISH = ['merge:result.eyebrowPacks'];
+export const SAME_AS_ENGLISH = ['merge:result.packCount'];
 
 export default ES;

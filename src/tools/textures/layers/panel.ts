@@ -291,7 +291,7 @@ export function createLayersPanel(opts: LayersPanelOptions): LayersPanel {
     const parts: string[] = [];
     if (l.blend !== 'normal') parts.push(tl.blends[l.blend]);
     if (l.opacity < 1) parts.push(`${Math.round(l.opacity * 100)}%`);
-    return parts.join(' · ');
+    return parts.join(', ');
   }
 
   function render() {
@@ -351,7 +351,7 @@ export function createLayersPanel(opts: LayersPanelOptions): LayersPanel {
         },
         eye,
         h('span', { class: 'tx-plr-thumb checker' }, c),
-        h('span', { class: 'tx-plr-text' }, h('span', { class: 'tx-plr-name truncate' }, l.name), tags || l.hidden ? h('span', { class: 'tx-plr-tags' }, [l.hidden ? tl.hiddenTag : '', tags].filter(Boolean).join(' · ')) : null),
+        h('span', { class: 'tx-plr-text' }, h('span', { class: 'tx-plr-name truncate' }, l.name), tags || l.hidden ? h('span', { class: 'tx-plr-tags' }, [l.hidden ? tl.hiddenTag : '', tags].filter(Boolean).join(', ')) : null),
         lock,
       );
       item.addEventListener('click', () => select(i));

@@ -231,7 +231,7 @@ export async function makePackCard(store: TexStore, thumbs: ThumbService): Promi
   const heroBox = Math.min(heroSize, bandBottom - CARD_PAD + 24);
   const heroX = CARD_W - CARD_PAD - heroBox + 8;
   const heroY = Math.max(CARD_PAD - 16, Math.round((CARD_PAD + bandBottom) / 2 - heroBox / 2));
-  paintBackdrop(ctx, ACCENT, { x: heroX + heroBox / 2, y: heroY + heroBox / 2, r: heroBox * 0.95 });
+  paintBackdrop(ctx, ACCENT);
 
   // ---- hero: the cube (with a shadow on the ground), or the first texture big and flat
   if (hero) {

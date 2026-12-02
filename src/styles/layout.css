@@ -88,7 +88,6 @@ body[data-route='shaders'] .topbar {
 .logo-mark {
   flex: none;
   transition: transform var(--dur-2) var(--ease-out);
-  filter: drop-shadow(0 4px 8px rgba(91, 211, 91, 0.25));
 }
 .wordmark {
   font-size: var(--fs-lg);
@@ -286,7 +285,6 @@ body[data-route='shaders'] .topbar {
 }
 .drawer-link[aria-current='page'] {
   background: var(--tool-accent-soft);
-  box-shadow: inset 4px 0 0 var(--tool-accent);
 }
 .drawer-foot {
   display: flex;
@@ -318,17 +316,6 @@ body[data-route='shaders'] .topbar {
   margin-left: max(0px, round(down, (100% - 720px) / 2, 1px));
   margin-right: auto;
   text-align: center;
-}
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--text-3);
-  font-size: var(--fs-sm);
-  line-height: var(--lh-sm);
-}
-.eyebrow .icon {
-  display: none;
 }
 .lead {
   color: var(--text-2);

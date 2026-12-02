@@ -63,7 +63,6 @@ export const ABOUT: AboutText = {
       a: [el('p', null, 'Создай issue на ', ext(`${REPO_URL}/issues`, 'GitHub'), '. Укажи, пожалуйста, инструмент, издание и версию игры.')],
     },
   ],
-  eyebrow: 'О проекте',
   title: 'О Texture Pack Maker',
   intro: `Texture Pack Maker — бесплатный сайт с открытым кодом, где можно делать текстурпаки, скины и шейдеры для Minecraft прямо в браузере: для Java Edition (${LATEST} и все версии вплоть до 1.6.1) и Bedrock Edition. Его делает ${PUBLISHER.name}.`,
   differentTitle: 'Чем отличается Texture Pack Maker',

@@ -6,7 +6,6 @@ import type { FontsLanguage } from './load';
 const DE: FontsLanguage = {
   fonts: {
     hero: {
-      eyebrow: 'Schriftart-Ersteller',
       title: 'Minecraft-Schriftart erstellen',
       lead: 'Zeichne deine eigene Pixelschrift oder mach aus einer Schriftdatei eine, sieh sie im Chat, auf Schildern und in Büchern und lade ein Ressourcenpaket, das die Schrift im Spiel ändert. Für Java und Bedrock, alles im Browser.',
       yourGlyph: 'Deine Buchstaben',
@@ -44,7 +43,7 @@ const DE: FontsLanguage = {
       deviceName: 'Geräteschrift: {name}',
       notFont: 'Diese Datei ist keine Schrift, die dieser Browser lesen kann.',
       loading: 'Schrift wird gelesen …',
-      loaded: '{name} · {count, plural, one {# Zeichen} other {# Zeichen}}, die dieses Tool kennt',
+      loaded: '{name}, {count, plural, one {# Zeichen} other {# Zeichen}}, die dieses Tool kennt',
       loadedNoCount: '{name}',
       pixelSize: 'Größe',
       pixelSizeHint: 'Schriftgröße in Glyphenpixeln. Pixelschriften sind in ihrer Entwurfsgröße am schärfsten.',
@@ -176,7 +175,7 @@ const DE: FontsLanguage = {
       projectsText: 'Die Dateien der Schrift kommen in das gewählte Pack (eine vorhandene Schrift wird ersetzt). Im Texture Pack Maker kannst du das Pack weiter bearbeiten.',
       projectsNone: 'In diesem Browser gibt es noch keine Texture Packs für {edition}.',
       newProject: 'Neues Texture Pack mit dieser Schrift',
-      projectInfo: '{edition} · geändert {when}',
+      projectInfo: '{edition}, geändert {when}',
       saveFailed: 'Das Texture Pack konnte nicht gespeichert werden',
       replacedFont: 'Die alte Schrift des Packs wurde ersetzt.',
     },

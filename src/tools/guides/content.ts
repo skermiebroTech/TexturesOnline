@@ -66,7 +66,6 @@ export interface GuideText {
 
 /** Texts of the /guides/ index. */
 export interface GuidesIndexText {
-  eyebrow: string;
   title: string;
   lead: string;
   /** Closing line with a link to the help page */
@@ -263,7 +262,7 @@ export const GUIDE_CONTENT: Guide[] = [
         body: [
           p(MAKE_PACK_STEPS[1]),
           p(
-            'Every texture is shown on its real 3D model: a furnace shows its front, sides and top, stairs and slabs show their shape, and mobs show their body parts. Paint with the pencil, fill, line, shapes, noise and colour picker, mirror your strokes, and undo anything. The tiled preview shows how a block repeats across the ground, so seams do not show.',
+            'Every texture is shown on its 3D model from the game: a furnace shows its front, sides and top, stairs and slabs show their shape, and mobs show their body parts. Paint with the pencil, fill, line, shapes, noise and colour picker, mirror your strokes, and undo anything. The tiled preview shows how a block repeats across the ground, so seams do not show.',
           ),
           p(
             'Prefer to see the block as you paint? Switch the editor to ',
@@ -1610,7 +1609,7 @@ export const GUIDE_CONTENT: Guide[] = [
     intro: [
       p(
         strong('Yes, within limits.'),
-        ' You do not need OptiFine, Iris or any other mod for basic shader effects. On Java 1.17 and newer an ordinary resource pack can replace some of Minecraft’s own shader files, so you get colour grading, a vignette, fog changes and, on 26.3, bloom without installing anything. On Bedrock, custom shader code is not allowed, but a Vibrant Visuals pack tunes the built-in lighting, sky, fog and water. Real shadows and reflections on Java still need Iris or OptiFine.',
+        ' You do not need OptiFine, Iris or any other mod for basic shader effects. On Java 1.17 and newer an ordinary resource pack can replace some of Minecraft’s own shader files, so you get colour grading, a vignette, fog changes and, on 26.3, bloom without installing anything. On Bedrock, custom shader code is not allowed, but a Vibrant Visuals pack tunes the built-in lighting, sky, fog and water. Sun shadows and reflections on Java still need Iris or OptiFine.',
       ),
     ],
     howto: { name: 'How to make a Minecraft Java shader pack without mods', steps: VANILLA_SHADER_STEPS },
@@ -1628,7 +1627,7 @@ export const GUIDE_CONTENT: Guide[] = [
               ['Fog distance and colour', 'Java 1.17 and newer'],
               ['Bloom (full-screen glow)', 'Java 26.3 and newer'],
               ['Waving plants', '1.17 – 1.21.4 and 1.21.6 – 1.21.10 only'],
-              ['Real shadows, reflections, god rays', 'Not possible without Iris or OptiFine'],
+              ['Sun shadows, reflections, god rays', 'Not possible without Iris or OptiFine'],
             ],
           ),
           p('Java 26.3 added an always-on full-screen effect hook, which is why bloom and cleaner colour grading work there. Versions 1.16.5 and older have no replaceable world shaders.'),
@@ -1659,7 +1658,7 @@ export const GUIDE_CONTENT: Guide[] = [
         title: 'Shaders without OptiFine: use Iris',
         body: [
           p(
-            'If “without mods” means “without OptiFine”, the answer is Iris. It loads the same shader packs (real sun shadows, waving leaves, reflective water, god rays), runs alongside the Sodium performance mod, and is available for Java 1.16.5 to 26.3. At the time of writing OptiFine goes up to 26.2.',
+            'If “without mods” means “without OptiFine”, the answer is Iris. It loads the same shader packs (sun shadows, waving leaves, reflective water, god rays), runs alongside the Sodium performance mod, and is available for Java 1.16.5 to 26.3. At the time of writing OptiFine goes up to 26.2.',
           ),
           steps([
             ['Download the Iris installer from ', ext('https://www.irisshaders.dev/', 'irisshaders.dev'), ' and run it. It installs Iris and Sodium for the version you choose.'],
@@ -1682,7 +1681,7 @@ export const GUIDE_CONTENT: Guide[] = [
       { id: 'bedrock', q: 'Can I use Java shaders on Bedrock?', a: [p('No. Bedrock cannot load shader code from packs. Use a Vibrant Visuals pack instead.')] },
     ],
     related: ['bedrock-vibrant-visuals-settings', 'install-resource-packs', 'java-vs-bedrock-packs'],
-    cta: { label: 'Open the Shader Maker', to: '/shaders', icon: 'sparkles' },
+    cta: { label: 'Open the Shader Maker', to: '/shaders', icon: 'sun' },
   },
 
   // ------------------------------------------------------------ vibrant visuals
@@ -2746,7 +2745,7 @@ export const GUIDE_CONTENT: Guide[] = [
       {
         id: 'metal',
         q: 'Why should metal be 0 or 100?',
-        a: [p('Real things are metal or not, and both labPBR and Vibrant Visuals treat a pixel as one or the other. Values in between look grey and dull. For a shiny stone, raise Shine and keep Metal at 0.')],
+        a: [p('A material is either metal or not, and both labPBR and Vibrant Visuals treat a pixel as one or the other. Values in between look grey and dull. For a shiny stone, raise Shine and keep Metal at 0.')],
       },
     ],
     related: ['bedrock-vibrant-visuals-settings', 'make-a-texture-pack', 'install-resource-packs'],
@@ -3270,7 +3269,7 @@ export const GUIDE_CONTENT: Guide[] = [
             'The pack was made for another Java version: before 1.13 the file has another name. Make it again for the version you play.',
             ['The zip holds a folder instead of the files: ', code('pack.mcmeta'), ' or ', code('manifest.json'), ' must be at the top of the zip.'],
           ]),
-          p(link('/guides/install-resource-packs', 'How to install resource packs'), ' · ', link('/guides/texture-pack-not-working', 'Texture pack not working: fixes')),
+          p(link('/guides/install-resource-packs', 'How to install resource packs'), ', ', link('/guides/texture-pack-not-working', 'Texture pack not working: fixes')),
         ],
       },
     ],
@@ -3348,7 +3347,6 @@ export function guidePage(g: Guide): ElNode {
     el(
       'header',
       { class: 'guide-hero' },
-      el('span', { class: 'eyebrow' }, ic(m.icon as IconName), u.guide),
       el('h1', { id: 'guide-title', class: 'pixel-shadow' }, m.h1),
       el('div', { class: 'guide-intro-text lead' }, g.intro),
       el('p', { class: 'guide-meta faint small' }, ic('clock', { size: 24 }), el('span', null, `${u.updated} `, el('time', { datetime: CONTENT_UPDATED }, u.date(CONTENT_UPDATED)))),
@@ -3395,12 +3393,11 @@ export function guidePage(g: Guide): ElNode {
           : null,
       ),
     ),
-    el('section', { class: 'guide-related', 'aria-labelledby': 'related-title' }, el('h2', { id: 'related-title' }, u.relatedGuides), guideCards(g.related, 'h3', 3, locale)),
+    el('section', { class: 'guide-related', 'aria-labelledby': 'related-title' }, el('h2', { id: 'related-title' }, u.relatedGuides), guideCards(g.related, 'h3', locale)),
   );
 }
 
 export const GUIDES_INDEX_EN: GuidesIndexText = {
-  eyebrow: 'Guides',
   title: 'Minecraft pack, skin and shader guides',
   lead: 'Clear, fact-checked answers for Minecraft creators: how to make and install texture packs, skins and shaders on Java and Bedrock, and which pack format each Java version needs.',
   more: ['Looking for step-by-step install instructions for every platform? See the ', link('/help', 'install guide & FAQ'), '.'],
@@ -3416,8 +3413,8 @@ export function guidesIndexPage(locale: Locale = 'en'): ElNode {
     'div',
     { class: 'guides-index container' },
     breadcrumbs([{ label: u.home, to: '/' }, { label: meta.label }], u.breadcrumb),
-    el('header', { class: 'guide-hero' }, el('span', { class: 'eyebrow' }, ic('book-open'), t.eyebrow), el('h1', { class: 'pixel-shadow' }, t.title), el('p', { class: 'lead' }, t.lead)),
-    guideCards(undefined, 'h2', 2, locale),
+    el('header', { class: 'guide-hero' }, el('h1', { class: 'pixel-shadow' }, t.title), el('p', { class: 'lead' }, t.lead)),
+    guideCards(undefined, 'h2', locale),
     el('p', { class: 'guides-more muted' }, t.more),
     // Guides not translated yet are listed on the English index.
     partial ? el('p', { class: 'guides-more muted' }, el('a', { to: GUIDES_META.path, hreflang: 'en' }, u.englishOnly)) : null,

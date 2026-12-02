@@ -5,7 +5,6 @@ import type { SkinsLanguage } from './load';
 const DE: SkinsLanguage = {
   skins: {
     hero: {
-      eyebrow: 'Skin-Editor',
       title: 'Gestalte deinen eigenen Skin',
       lead: 'Male auf der Skinvorlage oder direkt auf dem 3D-Modell und sieh zu, wie dein Charakter lebendig wird. Exportiere ihn danach für Java oder Bedrock.',
     },
@@ -15,8 +14,8 @@ const DE: SkinsLanguage = {
     pick: {
       armStyle: 'Armform',
       armStyleLabel: 'Armform für neue Skins',
-      classic: 'Breit · 4 px',
-      slim: 'Schmal · 3 px',
+      classic: 'Breit, 4 px',
+      slim: 'Schmal, 3 px',
       size: 'Größe',
       sizeLabel: 'Größe für neue Skins',
       hd: 'HD 128×128',
@@ -387,8 +386,8 @@ const DE: SkinsLanguage = {
       layer: 'Ebene',
       tool: 'Werkzeug',
       brush: 'Pinsel',
-      touchHint: 'Ein Finger malt · zwei Finger drehen',
-      mouseHint: 'Ziehen malt · rechts ziehen dreht',
+      touchHint: 'Ein Finger malt, zwei Finger drehen',
+      mouseHint: 'Ziehen malt, rechts ziehen dreht',
       shapesOnTemplate: 'Formen und Auswahlen funktionieren auf der Vorlage. Auf dem Modell malst du mit dem Stift.',
     },
     preview: {
@@ -588,7 +587,7 @@ const DE: SkinsLanguage = {
     noCape: 'Noch kein Umhang: {link}, um einen zu erstellen. Dann erscheint er hier.',
     capeMaker: 'Öffne den Umhang-Ersteller',
     pictureSize: 'Bildgröße',
-    sizeOption: '{scale}× · {width} × {height}',
+    sizeOption: '{scale}×, {width} × {height}',
     save: 'Bild speichern',
     saved: '{file} gespeichert',
     failed: 'Das Bild konnte nicht erstellt werden.',
@@ -597,7 +596,6 @@ const DE: SkinsLanguage = {
   },
   'skins.cape': {
     hero: {
-      eyebrow: 'Umhang-Ersteller',
       title: 'Mach deinen eigenen Minecraft-Umhang',
       lead: 'Bemale einen Umhang und seine Elytren auf der 64×32-Umhangtextur, während der 3D-Spieler ihn trägt. Dann lädst du das PNG oder ein Elytren-Texture-Pack herunter.',
     },
@@ -627,7 +625,7 @@ const DE: SkinsLanguage = {
       grid: 'Pixelraster',
       fit: 'An Bildschirm anpassen',
       unused: 'Ungenutzter Bereich: Das Spiel zeigt diese Pixel nie',
-      at: '{region} · {x}, {y}',
+      at: '{region}, {x}, {y}',
       hint: 'Die Außenseite des Umhangs ist die große Fläche links. Die Elytren nutzen die Flächen rechts.',
     },
     preview: {
@@ -715,7 +713,6 @@ const DE: SkinsLanguage = {
   },
   'skins.pack': {
     hero: {
-      eyebrow: 'Skinpaket-Ersteller',
       title: 'Erstelle dein eigenes Skinpaket',
       lead: 'Pack deine Skins in ein Bedrock-.mcpack: Füge gespeicherte Skins, PNGs, Start-Skins oder den Skin eines Spielers hinzu, gib jedem einen Namen und eine Armform und lade das Paket herunter. Du kannst auch ein Skinpaket öffnen, das du schon hast, und es ändern.',
     },
@@ -749,7 +746,7 @@ const DE: SkinsLanguage = {
       starters: 'Start-Skins',
       username: 'Skin eines Spielers',
       drop: 'Skin-PNGs oder ein .mcpack hier ablegen',
-      dropHint: '64×64- oder HD-128×128-Skins, alte 64×32-Skins werden umgewandelt. Mehrere auf einmal.',
+      dropHint: '64×64- oder HD-128×128-Skins, alte 64×32-Skins werden umgewandelt. Du kannst mehrere auf einmal hinzufügen.',
       added: '{count, plural, one {# Skin hinzugefügt} other {# Skins hinzugefügt}}',
       failed: '{name}: {error}',
       uploadedName: 'Skin',
@@ -795,7 +792,7 @@ const DE: SkinsLanguage = {
       title: 'Deine Skinpakete',
       text: 'In diesem Browser gespeichert. Lade ein Paket herunter oder speichere es als Projektdatei, um eine Kopie zu behalten.',
       current: 'Geöffnet',
-      meta: '{count, plural, one {# Skin} other {# Skins}} · {when}',
+      meta: '{count, plural, one {# Skin} other {# Skins}}, {when}',
       newPack: 'Neues Skinpaket',
       open: 'Skinpaket öffnen',
       openHint: 'Ändere ein Skinpaket, das du schon hast: Öffne seine .mcpack- oder .zip-Datei.',

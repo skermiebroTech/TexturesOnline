@@ -25,7 +25,7 @@ const JA: AnimLanguage = {
       timing: 'タイミング',
       timingHint: '速さ、フレームごとの時間、なめらかな切り替え',
       more: 'フレームの操作',
-      frameDrag: 'フレーム {n} · ドラッグで移動',
+      frameDrag: 'フレーム {n}、ドラッグで移動',
       ownTime: '{ticks}tick',
     },
     actions: {
@@ -85,7 +85,7 @@ const JA: AnimLanguage = {
       dropTouch: 'タップしてGIF、スプライトシート、複数の画像を選択',
       dropHint: 'GIF、PNG、JPG、WebP。フレームはくっきりしたまま{size}pxに変わります。',
       reading: '読み込み中…',
-      found: '{count}フレーム · {seconds}秒',
+      found: '{count}フレーム、{seconds}秒',
       count: '{count}フレーム',
       more: '+{count}',
       where: 'フレーム',

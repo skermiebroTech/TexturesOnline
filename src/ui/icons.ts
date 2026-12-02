@@ -58,8 +58,7 @@ import usersSvg from 'pixelarticons/svg/users.svg?raw';
 import colorsSwatchSvg from 'pixelarticons/svg/colors-swatch.svg?raw';
 import magicEditSvg from 'pixelarticons/svg/magic-edit.svg?raw';
 import wandSvg from 'pixelarticons/svg/wand.svg?raw';
-import sparklesSvg from 'pixelarticons/svg/sparkles.svg?raw';
-import sparkleSvg from 'pixelarticons/svg/sparkle.svg?raw';
+import lightbulbSvg from 'pixelarticons/svg/lightbulb.svg?raw';
 import boxSvg from 'pixelarticons/svg/box.svg?raw';
 import blocksSvg from 'pixelarticons/svg/blocks.svg?raw';
 import brushSvg from 'pixelarticons/svg/brush.svg?raw';
@@ -224,8 +223,7 @@ const PIXELARTICONS = {
   'colors-swatch': colorsSwatchSvg,
   'magic-edit': magicEditSvg,
   'wand': wandSvg,
-  'sparkles': sparklesSvg,
-  'sparkle': sparkleSvg,
+  'lightbulb': lightbulbSvg,
   'box': boxSvg,
   'blocks': blocksSvg,
   'brush': brushSvg,

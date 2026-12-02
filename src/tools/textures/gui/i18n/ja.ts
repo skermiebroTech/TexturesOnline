@@ -119,7 +119,7 @@ const JA: GuiLanguage = {
       scale: 'GUI の大きさ {scale}',
       hint: '部分をクリックすると、そこを塗れます。',
       hintTouch: '部分をタップすると、そこを塗れます。',
-      hitTip: '{name} · {file}',
+      hitTip: '{name}、{file}',
       paused: 'お使いの端末が動きを減らす設定なので、アニメーションを止めています。',
       panoramaMissing: 'このバージョンのパノラマをダウンロードできなかったため、暗く表示しています。オンラインになると読み込まれます。',
     },

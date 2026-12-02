@@ -211,14 +211,14 @@ export const SECTIONS: HelpSection[] = [
     id: 'iris',
     title: 'Shaders with Iris or OptiFine',
     short: 'Iris / OptiFine',
-    icon: 'sparkles',
+    icon: 'gpu',
     accent: 'accent-purple',
     edition: 'Java',
     howto: { name: 'How to install a shader pack with Iris', steps: IRIS_STEPS },
     body: [
       el('p', { class: 'guide-intro' }, 'Classic shader packs need a shader mod. ', strong('Iris'), ' is the easiest and fastest; OptiFine works too.'),
       tabbed('iris', [
-        { value: 'iris', label: 'Iris (recommended)', icon: 'sparkles', content: [steps(IRIS_STEPS)] },
+        { value: 'iris', label: 'Iris (recommended)', icon: 'gpu', content: [steps(IRIS_STEPS)] },
         {
           value: 'optifine',
           label: 'OptiFine',
@@ -381,7 +381,7 @@ export const FAQ: FaqItem[] = [
         null,
         'Yes. Choose ',
         strong('Mobs'),
-        ' in the texture list (Blocks · Items · Mobs · All), or open any texture from the entity folder. The mob appears in 3D and paints like a block. Use the choices next to it (variant, age, wool colour, profession and so on) to reach every texture it uses; overlays such as sheep wool, glowing eyes and villager clothes paint on their own textures. In the Parts list, click a part to hide it and paint what it covers, double-click to show only that part, and use Show all to bring everything back. Bedrock mobs use Bedrock’s own models, and the tint masks hidden in their transparent pixels are kept.',
+        ' in the texture list (Blocks / Items / Mobs / All), or open any texture from the entity folder. The mob appears in 3D and paints like a block. Use the choices next to it (variant, age, wool colour, profession and so on) to reach every texture it uses; overlays such as sheep wool, glowing eyes and villager clothes paint on their own textures. In the Parts list, click a part to hide it and paint what it covers, double-click to show only that part, and use Show all to bring everything back. Bedrock mobs use Bedrock’s own models, and the tint masks hidden in their transparent pixels are kept.',
       ),
     ],
   },
@@ -483,7 +483,7 @@ export const FAQ: FaqItem[] = [
       el(
         'p',
         null,
-        'Yes. In the texture pack editor, press the music note at the end of the Blocks · Items · Mobs · All switch. Find a sound by name or category and press play to hear it. Open it, then ',
+        'Yes. In the texture pack editor, press the music note at the end of the Blocks / Items / Mobs / All switch. Find a sound by name or category and press play to hear it. Open it, then ',
         strong('Replace'),
         ' a file with your own audio (MP3, WAV, OGG, M4A and more) or record one with your microphone. Drag the handles on the waveform to trim it, set the volume or press ',
         strong('Normalise'),
@@ -678,7 +678,7 @@ export const FAQ: FaqItem[] = [
       el(
         'p',
         null,
-        'Yes. On Java 1.17 and newer a resource pack can change Minecraft’s own shaders (colour, vignette, fog, and bloom on 26.3). On Bedrock a Vibrant Visuals pack changes the built-in lighting, sky, fog and water. Real shadows and reflections on Java still need Iris or OptiFine. ',
+        'Yes. On Java 1.17 and newer a resource pack can change Minecraft’s own shaders (colour, vignette, fog, and bloom on 26.3). On Bedrock a Vibrant Visuals pack changes the built-in lighting, sky, fog and water. Sun shadows and reflections on Java still need Iris or OptiFine. ',
         link('/guides/make-shaders-without-mods', 'How it works'),
         '.',
       ),
@@ -711,7 +711,7 @@ type QuickId = 'java-packs' | 'java-skins' | 'iris' | 'faq';
 const QUICK: { id: QuickId; icon: IconName; accent: string }[] = [
   { id: 'java-packs', icon: 'image', accent: 'accent-green' },
   { id: 'java-skins', icon: 'human', accent: 'accent-blue' },
-  { id: 'iris', icon: 'sparkles', accent: 'accent-purple' },
+  { id: 'iris', icon: 'gpu', accent: 'accent-purple' },
   { id: 'faq', icon: 'circle-question', accent: 'accent-gold' },
 ];
 
@@ -742,7 +742,6 @@ export interface HelpText {
   };
   /** Edition badge for sections about both editions */
   bothEditions: string;
-  eyebrow: string;
   title: string;
   lead: string;
   faqTitle: string;
@@ -767,7 +766,6 @@ export const HELP_EN: HelpText = {
     allGuides: 'All guides',
   },
   bothEditions: 'Java & Bedrock',
-  eyebrow: 'Install guide & help',
   title: 'How to install texture packs, skins and shaders',
   lead: 'Get your creations into Minecraft: step-by-step guides for Java and Bedrock on PC, Mac, phones and consoles, plus answers to common questions.',
   faqTitle: 'Frequently asked questions',
@@ -804,7 +802,7 @@ export function helpPage(locale: Locale = 'en'): ElNode[] {
       'div',
       { class: 'toc-group' },
       el('span', { class: 'toc-label' }, t.toc.shaders),
-      tocItem('iris', t.toc.irisOptifine, 'sparkles', 'accent-purple', false),
+      tocItem('iris', t.toc.irisOptifine, 'gpu', 'accent-purple', false),
       tocItem('vanilla-shaders', t.toc.vanilla, 'sun', 'accent-purple', false),
       tocItem('vibrant-visuals', t.toc.vibrant, 'cloud-sun', 'accent-purple', false),
     ),
@@ -846,7 +844,6 @@ export function helpPage(locale: Locale = 'en'): ElNode[] {
       'header',
       { class: 'help-hero container' },
       breadcrumbs([{ label: u.home, to: '/' }, { label: meta.label }], u.breadcrumb),
-      el('span', { class: 'eyebrow' }, ic('book-open'), t.eyebrow),
       el('h1', { class: 'pixel-shadow' }, t.title),
       el('p', { class: 'lead' }, t.lead),
       el(
@@ -858,7 +855,6 @@ export function helpPage(locale: Locale = 'en'): ElNode[] {
             { class: ['help-quick-card', q.accent], to: `/help#${q.id}`, 'data-section': q.id },
             el('span', { class: 'help-quick-icon' }, ic(q.icon)),
             el('span', null, t.quick[q.id]),
-            ic('arrow-right', { class: 'help-quick-go' }),
           ),
         ),
       ),

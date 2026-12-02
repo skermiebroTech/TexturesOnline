@@ -40,7 +40,7 @@ const SECTION_ICONS: Record<GuiSectionId, IconName> = {
   widgets: 'square',
   backgrounds: 'image',
   title: 'monitor',
-  glint: 'sparkles',
+  glint: 'diamond-gem',
 };
 
 const THUMB = 40;
@@ -56,7 +56,7 @@ export function pieceTitle(piece: GuiPiece): string {
   const part = tg.parts[piece.part];
   const name = pieceName(piece);
   const single = ['crosshair', 'window', 'logo'].includes(piece.key) || part === name;
-  return single ? part : `${part} · ${name}`;
+  return single ? part : `${part}, ${name}`;
 }
 
 /** Which part of a whole container texture is the window (thumbnails). */
@@ -90,7 +90,6 @@ export function createGuiLibrary(opts: GuiLibraryOptions): GuiLibrary {
     { type: 'button', class: 'gui-splash-row', dataset: { part: 'splashes' } },
     h('span', { class: 'gui-splash-icon', 'aria-hidden': 'true' }, icon('notes')),
     h('span', { class: 'gui-splash-text' }, h('span', { class: 'gui-splash-name' }, tg.parts.splashes), splashCount),
-    icon('chevron-right', { class: 'gui-splash-go' }),
   );
   splashBtn.addEventListener('click', () => opts.onSplashes());
 
@@ -117,7 +116,7 @@ export function createGuiLibrary(opts: GuiLibraryOptions): GuiLibrary {
       c,
       h('span', { class: 'gui-tile-edit', 'aria-hidden': 'true' }, icon('pencil', { size: 16 })),
     );
-    tooltip(b, `${pieceTitle(piece)} · ${piece.path.replace(/^assets\/minecraft\/textures\/|^textures\//, '')}`);
+    tooltip(b, `${pieceTitle(piece)}, ${piece.path.replace(/^assets\/minecraft\/textures\/|^textures\//, '')}`);
     b.addEventListener('click', () => opts.onOpen(piece, 'pointer'));
     b.addEventListener('pointerenter', () => caption(piece.part, piece));
     b.addEventListener('focus', () => caption(piece.part, piece));

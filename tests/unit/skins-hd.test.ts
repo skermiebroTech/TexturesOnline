@@ -284,9 +284,9 @@ test('skin packs mix 64x64 and HD skins, each keeping its size', async () => {
   // Same stock geometry for every size: the HD texture maps onto the same (normalised) UVs.
   assert.deepEqual(skins.skins.map((s) => s.geometry), ['geometry.humanoid.custom', 'geometry.humanoid.customSlim']);
   assert.equal(res.hdCount, 1);
-  assert.match(res.meta ?? '', /2 skins · 1 HD/);
+  assert.match(res.meta ?? '', /2 skins, 1 HD/);
   const solo = await exportBedrockPack({ ...project, id: 'r' }, hd);
-  assert.match(solo.meta ?? '', /1 skin · 128×128 HD/);
+  assert.match(solo.meta ?? '', /1 skin, 128×128 HD/);
   assert.deepEqual(pngSize(encodePng(hd)), { width: 128, height: 128 });
   assert.deepEqual(pngSize(new Uint8Array([1, 2, 3])), { width: 0, height: 0 });
 });

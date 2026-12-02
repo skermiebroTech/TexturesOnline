@@ -265,7 +265,7 @@ export default async function view(root: HTMLElement, ctx: RouteContext): Promis
         { class: 'mg-info' },
         h('strong', { class: 'mg-name truncate', title: `${nameOf(p)} (${entry.fileName})` }, nameOf(p)),
         h('span', { class: 'mg-badges' }, badge(packLabel(p), p.edition === 'java' ? 'green' : 'blue'), p.resolution > 16 ? badge(`${p.resolution}×`, 'gray') : null, h('span', { class: 'mg-top-badge' })),
-        h('span', { class: 'faint small mg-counts' }, `${fmt(t.step1.textures, { count: textures })}${others ? ` · ${fmt(t.step1.otherFiles, { count: others })}` : ''}`),
+        h('span', { class: 'faint small mg-counts' }, `${fmt(t.step1.textures, { count: textures })}${others ? `, ${fmt(t.step1.otherFiles, { count: others })}` : ''}`),
         notes,
       ),
       h('div', { class: 'mg-row-actions' }, up, down, del),
@@ -607,7 +607,7 @@ export default async function view(root: HTMLElement, ctx: RouteContext): Promis
         dlBox.hidden = true;
         installBox.hidden = false;
         installBox.replaceChildren(
-          h('div', { class: 'cv-file' }, icon('check', { size: 20 }), h('strong', null, r.filename), h('span', { class: 'faint small' }, `${formatBytes(r.blob.size)} · ${fmt(t.result.files, { count: r.fileCount })}`)),
+          h('div', { class: 'cv-file' }, icon('check', { size: 20 }), h('strong', null, r.filename), h('span', { class: 'faint small' }, `${formatBytes(r.blob.size)}, ${fmt(t.result.files, { count: r.fileCount })}`)),
           h(
             'p',
             { class: 'small muted' },
@@ -658,7 +658,7 @@ export default async function view(root: HTMLElement, ctx: RouteContext): Promis
             { class: 'mg-contrib-info' },
             h('div', { class: 'mg-contrib-head' }, h('strong', { class: 'truncate' }, s.name), h('span', { class: 'faint small' }, fmt(t.result.usedOf, { used: s.kept + s.merged, total: s.files }))),
             h('div', { class: 'mg-bar', role: 'img', 'aria-label': fmt(t.result.bar, { used: String(s.kept), merged: String(s.merged), replaced: String(s.overridden), total: String(s.files) }) }, seg(s.kept, 'is-kept'), seg(s.merged, 'is-merged'), seg(s.overridden, 'is-lost')),
-            h('span', { class: 'faint small' }, parts.join(' · ')),
+            h('span', { class: 'faint small' }, parts.join(', ')),
           ),
         );
       }),
@@ -724,8 +724,8 @@ export default async function view(root: HTMLElement, ctx: RouteContext): Promis
         h(
           'div',
           { class: 'cv-res-titles' },
-          h('span', { class: 'eyebrow' }, `${fmt(t.result.eyebrowPacks, { count: projects.length })}${versions.size === 1 ? ` · ${[...versions][0]}` : ''} → ${targetText({ edition, version: report.version })}`),
           h('h2', { id: resultTitleId }, fmt(t.result.title, { count: projects.length, name: plainText(project.name) })),
+          h('p', { class: 'cv-res-meta faint small' }, `${fmt(t.result.packCount, { count: projects.length })}${versions.size === 1 ? ` (${[...versions][0]})` : ''} → ${targetText({ edition, version: report.version })}`),
           h('p', { class: 'muted cv-saved' }, fmt(t.result.saved, { file: packFileName(project) })),
         ),
       ),
@@ -794,8 +794,7 @@ export default async function view(root: HTMLElement, ctx: RouteContext): Promis
       h(
         'div',
         { class: 'cv-hero-text' },
-        h('span', { class: 'eyebrow' }, icon('git-merge'), t.hero.eyebrow),
-        h('h1', { class: 'pixel-shadow' }, fmtNodes(t.hero.title, { one: h('span', { class: 'accent' }, t.hero.one) })),
+        h('h1', { class: 'pixel-shadow' }, fmt(t.hero.title, { one: t.hero.one })),
         h('p', { class: 'lead' }, t.hero.lead),
       ),
       art,

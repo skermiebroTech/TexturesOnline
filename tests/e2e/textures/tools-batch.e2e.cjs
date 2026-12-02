@@ -152,7 +152,7 @@ const pngPixel = (img, x, y) => Array.from(img.data.slice((y * img.width + x) * 
     check('the 3D view gives way to it', await page.isHidden('.tx-pv-hero'));
     const chips = await page.$$eval('.tx-bm-chip', (l) => l.map((b) => b.dataset.biome));
     check('the biomes of 26.3 are listed (cherry grove, mangrove swamp, pale garden, dappled forest)', ['plains', 'desert', 'jungle', 'swamp', 'taiga', 'badlands', 'cherry_grove', 'mangrove_swamp', 'pale_garden', 'dappled_forest'].every((b) => chips.includes(b)), chips.join(','));
-    check('plains is picked at first, read at pixel 50, 173', (await page.getAttribute('.tx-bm-chip[data-biome="plains"]', 'aria-pressed')) === 'true' && /#91BD59 · Pixel 50, 173/.test(await page.textContent('.tx-bm-pickedsub')), await page.textContent('.tx-bm-pickedsub'));
+    check('plains is picked at first, read at pixel 50, 173', (await page.getAttribute('.tx-bm-chip[data-biome="plains"]', 'aria-pressed')) === 'true' && /#91BD59, Pixel 50, 173/.test(await page.textContent('.tx-bm-pickedsub')), await page.textContent('.tx-bm-pickedsub'));
     await page.waitForFunction(() => document.querySelectorAll('.tx-bm-tile canvas').length === 2, null, { timeout: 30000 }).catch(() => undefined);
     check('a grass block and oak leaves coloured for it', (await page.$$('.tx-bm-tile canvas')).length === 2 && /Grass Block/.test(await page.textContent('.tx-bm-blocks')));
     check('the notes say where the map is ignored (swamp noise, dark forests, fixed colours, water)', await page.textContent('.tx-bm-notes').then((t) => /two greens/.test(t) && /Dark forests mix/.test(t) && /Badlands/.test(t) && /Water has no colour map/.test(t)));

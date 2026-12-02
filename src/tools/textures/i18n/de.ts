@@ -10,9 +10,7 @@ const DE: TexturesLanguage = {
       bedrock: 'Bedrock {version}',
     },
     hero: {
-      eyebrow: 'Texture Pack Maker',
-      title: 'Gestalte Minecraft {your}',
-      your: 'nach deinem Geschmack',
+      title: 'Erstelle dein eigenes Minecraft-Texture-Pack',
       lead: 'Bemale jeden Block, jedes Item und jeden Mob neu, lade eigene Bilder hoch oder gib allem mit einem Klick einen neuen Stil. Für Java und Bedrock.',
       otherEdition: 'Pack für die andere Edition? ',
       convertIt: 'Umwandeln',
@@ -45,7 +43,6 @@ const DE: TexturesLanguage = {
     },
     focus: {
       painting: {
-        eyebrow: 'Gemälde-Ersteller',
         title: 'Mach deine eigenen Minecraft-Gemälde',
         lead: 'Mach deine Bilder zu den Gemälden an Minecrafts Wänden: Wähle ein Gemälde, lade ein Bild hoch oder mal es Pixel für Pixel und lade das Pack herunter. Für Java und Bedrock.',
         newTitle: 'Neues Gemälde-Pack',
@@ -54,7 +51,6 @@ const DE: TexturesLanguage = {
         name: 'Meine Gemälde',
       },
       gui: {
-        eyebrow: 'GUI-Ersteller',
         title: 'Gestalte deine eigene Minecraft-GUI',
         lead: 'Gestalte Schnellzugriffsleiste, Herzen, Hunger, Fadenkreuz, Inventar, Knöpfe und Menüs neu und sieh die Änderungen live in einer Vorschau wie im Spiel. Für Java und Bedrock.',
         newTitle: 'Neues GUI-Pack',
@@ -63,7 +59,6 @@ const DE: TexturesLanguage = {
         name: 'Mein GUI-Pack',
       },
       disc: {
-        eyebrow: 'Schallplatten-Ersteller',
         title: 'Bring deine eigene Musik auf eine Schallplatte',
         lead: 'Ersetze das Lied einer Schallplatte durch deine eigene Audiodatei oder eine Aufnahme, schneide es zu, gib der Platte ein neues Aussehen und lade das Pack herunter. Für Java und Bedrock.',
         newTitle: 'Neues Schallplatten-Pack',
@@ -72,7 +67,6 @@ const DE: TexturesLanguage = {
         name: 'Meine Schallplatten',
       },
       glint: {
-        eyebrow: 'Verzauberungsglanz',
         title: 'Ändere den Verzauberungs\u00ADglanz',
         lead: 'Färbe oder bemale den Schimmer auf verzauberten Items und Rüstungen neu und sieh beim Malen zu, wie er über ein Schwert, ein Buch und eine Spitzhacke zieht. Für Java und Bedrock.',
         newTitle: 'Neues Glanz-Pack',
@@ -87,7 +81,7 @@ const DE: TexturesLanguage = {
       opening: 'Pack wird geöffnet …',
       drop: 'Zieh ein Pack hierher oder klick zum Auswählen',
       dropTouch: 'Tippe, um ein Pack auszuwählen',
-      dropHint: '.zip für Java · .mcpack oder .mcaddon für Bedrock',
+      dropHint: '.zip für Java, .mcpack oder .mcaddon für Bedrock',
       convert: 'Pack umwandeln',
       convertHint: 'Java zu Bedrock, Bedrock zu Java oder eine andere Java-Version',
       merge: 'Packs zusammenführen',
@@ -441,6 +435,5 @@ export default DE;
 
 /** Text that is rightly the same as in English (names) */
 export const SAME_AS_ENGLISH = [
-  'textures:hero.eyebrow',
   'textures.effects:presets.gameBoy.label',
 ];

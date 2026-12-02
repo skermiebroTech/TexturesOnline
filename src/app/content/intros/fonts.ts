@@ -7,7 +7,6 @@ import type { ToolIntroBody } from '../tools';
 
 export const INTRO: ToolIntroBody = {
   base: 'fonts',
-  eyebrow: 'Font maker',
   heading: 'Minecraft Font Maker',
   appName: 'Minecraft Font Maker',
   lead: [

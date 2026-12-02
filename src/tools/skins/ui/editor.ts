@@ -1122,7 +1122,7 @@ export async function mountEditor(root: HTMLElement, id: string, opts: { pack?: 
         h('span', { class: 'sk-tip-text' }, text, reason ? h('span', { class: 'sk-tip-lock' }, icon('lock'), reason) : null),
       );
       tip.classList.toggle('is-locked', !!reason);
-      statusText.textContent = reason ? `${text} · ${reason}` : `${text} · ${hoverPixel!.x}, ${hoverPixel!.y}`;
+      statusText.textContent = reason ? `${text}, ${reason}` : `${text}, ${hoverPixel!.x}, ${hoverPixel!.y}`;
       status.classList.add('is-hover');
     } else if (hoverPixel) {
       tip.classList.remove('is-locked');

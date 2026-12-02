@@ -12,9 +12,7 @@ const PL: TexturesLanguage = {
       bedrock: 'Bedrock {version}',
     },
     hero: {
-      eyebrow: 'Texture Pack Maker',
-      title: 'Niech Minecraft wygląda {your}',
-      your: 'po twojemu',
+      title: 'Stwórz własną paczkę tekstur do Minecrafta',
       lead: 'Przemaluj dowolny blok, przedmiot albo moba, wgraj własne obrazki albo zmień styl wszystkiego jednym kliknięciem. Działa w Javie i Bedrocku.',
       otherEdition: 'Paczka do drugiej edycji? ',
       convertIt: 'Przekonwertuj ją',
@@ -47,7 +45,6 @@ const PL: TexturesLanguage = {
     },
     focus: {
       painting: {
-        eyebrow: 'Kreator obrazów',
         title: 'Zrób własne obrazy do Minecrafta',
         lead: 'Zamień swoje zdjęcia i rysunki w obrazy na ścianach Minecrafta: wybierz obraz, wgraj grafikę albo namaluj go piksel po pikselu i pobierz paczkę. Java i Bedrock.',
         newTitle: 'Nowa paczka obrazów',
@@ -56,7 +53,6 @@ const PL: TexturesLanguage = {
         name: 'Moje obrazy',
       },
       gui: {
-        eyebrow: 'Kreator GUI',
         title: 'Zaprojektuj własne GUI Minecrafta',
         lead: 'Zmień wygląd paska szybkiego wyboru, serc, głodu, celownika, ekwipunku, przycisków i menu i patrz, jak się zmieniają, w podglądzie jak w grze. Java i Bedrock.',
         newTitle: 'Nowa paczka GUI',
@@ -65,7 +61,6 @@ const PL: TexturesLanguage = {
         name: 'Moja paczka GUI',
       },
       disc: {
-        eyebrow: 'Kreator płyt',
         title: 'Nagraj własną muzykę na płytę',
         lead: 'Zamień utwór płyty muzycznej na własny plik audio albo nagranie, przytnij go, nadaj płycie nowy wygląd i pobierz paczkę. Java i Bedrock.',
         newTitle: 'Nowa paczka płyt',
@@ -74,7 +69,6 @@ const PL: TexturesLanguage = {
         name: 'Moje płyty',
       },
       glint: {
-        eyebrow: 'Połysk zaklęć',
         title: 'Zmień połysk zaklęć',
         lead: 'Zmień kolor połysku zaklętych przedmiotów i zbroi albo namaluj go od nowa i patrz, jak przesuwa się po mieczu, książce i kilofie, kiedy malujesz. Java i Bedrock.',
         newTitle: 'Nowa paczka połysku',
@@ -89,7 +83,7 @@ const PL: TexturesLanguage = {
       opening: 'Otwieranie paczki…',
       drop: 'Upuść tu paczkę albo kliknij, żeby wybrać',
       dropTouch: 'Stuknij, żeby wybrać paczkę',
-      dropHint: '.zip do Javy · .mcpack lub .mcaddon do Bedrocka',
+      dropHint: '.zip do Javy, .mcpack lub .mcaddon do Bedrocka',
       convert: 'Konwertuj paczkę',
       convertHint: 'Z Javy na Bedrock, z Bedrocka na Javę albo na inną wersję Javy',
       merge: 'Połącz paczki',
@@ -279,7 +273,6 @@ const PL: TexturesLanguage = {
 
 /** The tool's name and the one-click style names, which the Polish pages quote in English. */
 export const SAME_AS_ENGLISH = [
-  'textures:hero.eyebrow',
   'textures.effects:presets.darkMode.label',
   'textures.effects:presets.pastelDream.label',
   'textures.effects:presets.neonOutline.label',

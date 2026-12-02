@@ -63,7 +63,6 @@ export const ABOUT: AboutText = {
       a: [el('p', null, ext(`${REPO_URL}/issues`, 'GitHub'), 'でissueを作成してください。使っていたツール、エディション、バージョンも書いてください。')],
     },
   ],
-  eyebrow: 'このサイトについて',
   title: 'Texture Pack Makerについて',
   intro: `Texture Pack Makerは、Minecraftのテクスチャパック、スキン、シェーダーをブラウザで作れる無料・オープンソースのサイトです。Java版（${LATEST}と1.6.1までの全バージョン）と統合版に対応しています。作っているのは${PUBLISHER.name}です。`,
   differentTitle: 'Texture Pack Makerのここが違う',

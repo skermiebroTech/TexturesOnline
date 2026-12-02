@@ -8,7 +8,6 @@ import type { ToolIntroBody } from '../tools';
 
 export const INTRO: ToolIntroBody = {
   base: 'textures',
-  eyebrow: 'Music disc maker',
   heading: 'Custom Minecraft Music Disc Maker',
   appName: 'Minecraft Music Disc Maker',
   lead: [

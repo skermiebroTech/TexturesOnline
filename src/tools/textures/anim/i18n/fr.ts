@@ -27,7 +27,7 @@ const FR: AnimLanguage = {
       timing: 'Durée',
       timingHint: 'Vitesse, durée des images et fondu',
       more: 'Actions sur l’image',
-      frameDrag: 'Image {n} · fais-la glisser pour la déplacer',
+      frameDrag: 'Image {n}, fais-la glisser pour la déplacer',
       ownTime: '{ticks, plural, one {# tick} other {# ticks}}',
     },
     actions: {
@@ -87,7 +87,7 @@ const FR: AnimLanguage = {
       dropTouch: 'Touche pour choisir un GIF, une planche de sprites ou plusieurs images',
       dropHint: 'GIF, PNG, JPG ou WebP. Les images sont redimensionnées en {size} px, sans flou.',
       reading: 'Lecture…',
-      found: '{count, plural, one {# image} other {# images}} · {seconds} s',
+      found: '{count, plural, one {# image} other {# images}}, {seconds} s',
       count: '{count, plural, one {# image} other {# images}}',
       more: '+{count}',
       where: 'Images',

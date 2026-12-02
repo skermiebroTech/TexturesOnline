@@ -240,7 +240,7 @@ export const te = defineText('textures.editor', {
     browseAll: 'Browse all textures',
     packIcon: 'Pack icon',
     /** Texture header: "Pack icon · 128×128" */
-    packIconSub: 'Pack icon · {size}',
+    packIconSub: 'Pack icon ({size})',
     frames: '{count, plural, one {# frame} other {# frames}}',
     edited: 'Edited',
     animated: 'Animated',
@@ -288,7 +288,7 @@ export const te = defineText('textures.editor', {
     animation: 'Animation',
     framesTitle: 'Frames',
     frameOf: 'Frame {n} of {count}',
-    frameOfTicks: 'Frame {n} of {count} · {ticks, plural, one {# tick} other {# ticks}}',
+    frameOfTicks: 'Frame {n} of {count}, {ticks, plural, one {# tick} other {# ticks}}',
     frame: 'Frame {n}',
   },
   // ------------------------------------------------------------------ preview-panel.ts, paint3d.ts, used-by.ts
@@ -324,7 +324,7 @@ export const te = defineText('textures.editor', {
     partsHintTouch: 'Hide a part to reach what it covers. Double-tap to show only that part.',
     partsButton: 'Show or hide body parts',
     /** Parts button with some hidden: "Parts · 4 of 6" */
-    partsShown: 'Parts · {shown} of {total}',
+    partsShown: 'Parts ({shown} of {total})',
     bodyPartsTitle: 'Body parts',
     soloHint: 'Double-click a part to show only it.',
     /** soloHint on touch screens */
@@ -389,8 +389,8 @@ export const te = defineText('textures.editor', {
     /** A trim swatch: "#e0e0e0 becomes #c33" */
     becomes: '{key} becomes {value}',
     noColour: 'no colour',
-    touchHint: 'One finger paints · two fingers turn',
-    mouseHint: 'Drag to paint · right-drag to turn · scroll to zoom',
+    touchHint: 'One finger paints, two fingers turn',
+    mouseHint: 'Drag to paint, right-drag to turn, scroll to zoom',
     // paint3d.ts
     // used-by.ts
     usedBy: 'Used by',
@@ -553,7 +553,7 @@ export const te = defineText('textures.editor', {
     fromTextureHint: 'Make an icon from the texture that is open in the editor',
     autoIcon: 'Automatic: a grass block drawn from your pack.',
     /** "Your icon · 128×128" */
-    yourIcon: 'Your icon · {size}',
+    yourIcon: 'Your icon ({size})',
     iconUpdated: 'Pack icon updated',
     notImage: "That file couldn't be read as an image.",
     openTextureFirst: 'Open a texture in the editor first — then press this again.',
@@ -577,7 +577,7 @@ export const te = defineText('textures.editor', {
     resolution: 'Resolution',
     keepSize: ' Textures you already edited keep their size.',
     /** Bedrock pack version: "1.0.2 · next export: 1.0.3" */
-    nextExport: '{current} · next export: {next}',
+    nextExport: '{current}, next export: {next}',
     firstExport: 'First export will be {next}',
     packId: 'Pack ID',
     moduleId: 'Module ID',
@@ -615,7 +615,7 @@ export const te = defineText('textures.editor', {
   export: {
     title: 'Export your pack',
     /** After the version in the summary: "Java 1.21.11 · pack format 75" */
-    packFormat: '{version} · pack format {format}',
+    packFormat: '{version}, pack format {format}',
     editedTextures: 'Edited textures',
     customModels: 'Custom models',
     replacedSounds: 'Replaced sounds',
@@ -650,7 +650,7 @@ export const te = defineText('textures.editor', {
     bedrockActivate: 'Activate',
     notes: '{count, plural, one {# note about this export} other {# notes about this export}}',
     /** Under the file name: "2.4 MB · 312 files · downloading now" */
-    fileInfo: '{size} · {count, plural, one {# file} other {# files}} · downloading now',
+    fileInfo: '{size}, {count, plural, one {# file} other {# files}}, downloading now',
     downloadAgain: 'Download again',
     howToInstall: 'How to install',
     moreHelp: 'More help with installing',

@@ -242,7 +242,7 @@ function gifInfo(bytes) {
     await page.waitForSelector('.an-import-modal');
     await page.setInputFiles('.an-import-modal input[type=file]', GIF);
     await page.waitForSelector('.an-import:not([hidden])');
-    check('the GIF’s frames and length', /4 frames · 0\.4 s/.test(await page.textContent('.an-found')), await page.textContent('.an-found'));
+    check('the GIF’s frames and length', /4 frames, 0\.4 s/.test(await page.textContent('.an-found')), await page.textContent('.an-found'));
     await page.click('.an-import-modal .segmented-item[data-value="replace"]');
     await shot(page, 'anim-import-1280-dark');
     await page.click('.an-import-modal .btn-primary:has-text("Import")');

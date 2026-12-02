@@ -800,7 +800,7 @@ export default async function view(root: HTMLElement, ctx: RouteContext): Promis
       saveBlob(r.blob, r.filename);
       installBox.hidden = false;
       installBox.replaceChildren(
-        h('div', { class: 'cv-file' }, icon('check', { size: 20 }), h('strong', null, r.filename), h('span', { class: 'faint small' }, `${formatBytes(r.blob.size)} · ${fmt(t.step3.files, { count: r.files.length })}${r.packVersion ? ` · v${r.packVersion.join('.')}` : ''}`)),
+        h('div', { class: 'cv-file' }, icon('check', { size: 20 }), h('strong', null, r.filename), h('span', { class: 'faint small' }, `${formatBytes(r.blob.size)}, ${fmt(t.step3.files, { count: r.files.length })}${r.packVersion ? `, v${r.packVersion.join('.')}` : ''}`)),
         h(
           'p',
           { class: 'small muted' },
@@ -865,7 +865,6 @@ export default async function view(root: HTMLElement, ctx: RouteContext): Promis
       h(
         'div',
         { class: 'cv-hero-text' },
-        h('span', { class: 'eyebrow' }, icon('totem'), t.hero.eyebrow),
         h('h1', { class: 'pixel-shadow' }, t.hero.title),
         h('p', { class: 'lead' }, t.hero.lead),
       ),

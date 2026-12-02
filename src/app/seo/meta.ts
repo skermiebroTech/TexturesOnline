@@ -49,7 +49,7 @@ export const HOME_META: PageMeta = {
   tool: 'home',
   title: 'Minecraft Texture Pack Maker & Creator: Free, Java & Bedrock',
   description:
-    'Make a Minecraft texture pack in minutes: repaint blocks on real 3D models, apply one-click styles, export a .zip or .mcpack. Free, no sign-up, Java 26.3.',
+    'Make a Minecraft texture pack in minutes: repaint blocks on their 3D models, apply one-click styles, export a .zip or .mcpack. Free, no sign-up, Java 26.3.',
   label: 'Home',
 };
 
@@ -60,7 +60,7 @@ export const TOOL_META: Record<'textures' | 'painting' | 'gui' | 'disc' | 'glint
     tool: 'textures',
     title: 'Texture Pack Editor & Resource Pack Creator (Java, Bedrock)',
     description:
-      'Edit any Minecraft texture: repaint blocks, items and mobs on real 3D models, upload PNGs or restyle the game in one click, then export a .zip or .mcpack.',
+      'Edit any Minecraft texture: repaint blocks, items and mobs on their 3D models, upload PNGs or restyle the game in one click, then export a .zip or .mcpack.',
     label: 'Texture packs',
   },
   painting: {

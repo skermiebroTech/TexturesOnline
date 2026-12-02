@@ -8,7 +8,7 @@ export const META_JA: MetaTranslation = {
   pages: {
     '/': {
       title: 'マイクラ テクスチャパック作成ツール｜無料・Java版/統合版',
-      description: `Minecraftのテクスチャパックを数分で作成。本物の3Dモデルにブロックを描き、ワンクリックで雰囲気を変え、.zip/.mcpackで書き出し。無料・登録不要、Java版${LATEST}対応。`,
+      description: `Minecraftのテクスチャパックを数分で作成。ブロックを3Dモデルの上で描き、ワンクリックで雰囲気を変え、.zip/.mcpackで書き出し。無料・登録不要、Java版${LATEST}対応。`,
       label: 'ホーム',
     },
     '/textures': {

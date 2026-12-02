@@ -7,7 +7,6 @@ import { defineText } from '../../../i18n/editor-text';
 
 export const packText = defineText('skins.pack', {
   hero: {
-    eyebrow: 'Skin Pack Maker',
     title: 'Make your own skin pack',
     lead: 'Put your skins together in one Bedrock .mcpack: add saved skins, PNGs, starter skins or a player’s skin, give each one a name and an arm style, and download the pack. You can also open a skin pack you already have and change it.',
   },
@@ -46,7 +45,7 @@ export const packText = defineText('skins.pack', {
     username: 'Player’s skin',
     /** Drop target over the skins while files are dragged in */
     drop: 'Drop skin PNGs or a .mcpack',
-    dropHint: '64×64 or HD 128×128 skins, old 64×32 ones are converted. Several at once.',
+    dropHint: '64×64 or HD 128×128 skins, old 64×32 ones are converted. You can add several at once.',
     /** Toast */
     added: '{count, plural, one {Added # skin} other {Added # skins}}',
     /** A file that could not be added: "steve.png: That file is 32×32…" */
@@ -99,7 +98,7 @@ export const packText = defineText('skins.pack', {
     text: 'Saved in this browser. Download a pack, or save it as a project file, to keep a copy.',
     current: 'Open',
     /** "3 skins · 5 minutes ago" */
-    meta: '{count, plural, one {# skin} other {# skins}} · {when}',
+    meta: '{count, plural, one {# skin} other {# skins}}, {when}',
     newPack: 'New skin pack',
     open: 'Open a skin pack',
     openHint: 'Change a skin pack you already have: open its .mcpack or .zip.',

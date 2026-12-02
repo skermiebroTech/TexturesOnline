@@ -204,7 +204,7 @@ export default async function view(root: HTMLElement, ctx: RouteContext): Promis
   const hero = h(
     'header',
     { class: 'cm-hero' },
-    h('div', { class: 'cm-hero-text' }, h('span', { class: 'eyebrow' }, icon('bookmark'), t.hero.eyebrow), h('h1', { class: 'pixel-shadow' }, t.hero.title), h('p', { class: 'lead' }, t.hero.lead)),
+    h('div', { class: 'cm-hero-text' }, h('h1', { class: 'pixel-shadow' }, t.hero.title), h('p', { class: 'lead' }, t.hero.lead)),
   );
 
   // =============================================================================================
@@ -455,7 +455,7 @@ export default async function view(root: HTMLElement, ctx: RouteContext): Promis
       whereItem('monitor', t.where.javaTitle, t.where.java, t.where.javaMods),
       whereItem('smartphone', t.where.bedrockTitle, t.where.bedrock),
       whereItem('package', t.where.elytraTitle, t.where.elytra),
-      whereItem('camera', t.where.pictureTitle, t.where.picture, h('p', null, h('a', { class: 'sk-help-link', href: routeHref('/skins') }, icon('arrow-right'), t.where.openSkins))),
+      whereItem('camera', t.where.pictureTitle, t.where.picture, h('p', null, h('a', { class: 'sk-help-link', href: routeHref('/skins') }, icon('human'), t.where.openSkins))),
     ),
   );
 

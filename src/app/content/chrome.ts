@@ -26,7 +26,7 @@ export const NAV: NavItem[] = [
   { path: '/textures', key: 'textures', icon: 'image', tool: 'textures', accent: 'accent-green' },
   { path: '/texture-pack-converter', key: 'convert', icon: 'repeat', tool: 'convert', accent: 'accent-green' },
   { path: '/skins', key: 'skins', icon: 'human', tool: 'skins', accent: 'accent-blue' },
-  { path: '/shaders', key: 'shaders', icon: 'sparkles', tool: 'shaders', accent: 'accent-purple' },
+  { path: '/shaders', key: 'shaders', icon: 'sun', tool: 'shaders', accent: 'accent-purple' },
   { path: '/help', key: 'help', icon: 'circle-question', tool: 'help', accent: 'accent-gold' },
   { path: '/all', key: 'all', icon: 'grid-2x2-2', tool: 'all', accent: 'accent-gold' },
 ];
@@ -177,7 +177,7 @@ export function footer(year: number, locale: Locale = 'en', route = '/'): ElNode
       'div',
       { class: 'container footer-legal' },
       el('p', null, f.notOfficial),
-      el('p', null, `© ${year} ${SITE_NAME} · ${f.licence} · ${f.uiFont} (`, el('a', { to: '/fonts/OFL.txt', target: '_blank', rel: 'noopener' }, 'SIL OFL 1.1'), ')'),
+      el('p', null, `© ${year} ${SITE_NAME}, ${f.licence}. ${f.uiFont} (`, el('a', { to: '/fonts/OFL.txt', target: '_blank', rel: 'noopener' }, 'SIL OFL 1.1'), ').'),
     ),
   );
 }

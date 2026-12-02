@@ -7,7 +7,6 @@ import type { ToolIntroBody } from '../tools';
 
 export const INTRO: ToolIntroBody = {
   base: 'textures',
-  eyebrow: 'GUI maker',
   heading: 'Minecraft GUI & HUD Maker',
   appName: 'Minecraft GUI Maker',
   lead: [

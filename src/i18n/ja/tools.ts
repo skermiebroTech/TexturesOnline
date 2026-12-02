@@ -13,12 +13,11 @@ const p = (...c: Child[]) => el('p', null, ...c);
 // Tools without an entry here have no page in this language (yet).
 export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
   textures: {
-    eyebrow: 'テクスチャパック',
     heading: 'Minecraft テクスチャパックエディター＆リソースパック作成',
     appName: 'Minecraft テクスチャパック作成ツール',
     screenshotCaption: `Texture Pack Makerのテクスチャツール：ワンクリックのスタイルと、Java版${LATEST}・統合版向けの新しいパック`,
     lead: [
-      'Minecraftのテクスチャパックをオンラインで作成。遊んでいるバージョンのテクスチャを使って、ブロック・アイテム・モブを本物の3Dモデルの上で描き直し、Minecraftがすぐ読み込めるリソースパックをダウンロードできます。',
+      'Minecraftのテクスチャパックをオンラインで作成。遊んでいるバージョンのテクスチャを使って、ブロック・アイテム・モブを3Dモデルの上で描き直し、Minecraftがすぐ読み込めるリソースパックをダウンロードできます。',
       strong('Java版'),
       `（${LATEST}と1.6.1までの全バージョン）と`,
       strong('統合版（Bedrock）'),
@@ -187,7 +186,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
         'div',
         { class: 'tool-intro-card' },
         el(sub, null, 'テクスチャエディターでできること'),
-        el('p', null, 'テクスチャパック（Java版ではリソースパック）は、Minecraftが描く画像を差し替えるものです。ブロック、アイテム、モブ、防具、パーティクル、空、画面のUIまで変えられます。エディターは選んだバージョンの本物のテクスチャをMojangのサーバーから読み込むので、ゲームと同じ見た目から始められます。書き出すパックには、変更したファイルだけが、そのバージョンが読むパスと形式で入ります。'),
+        el('p', null, 'テクスチャパック（Java版ではリソースパック）は、Minecraftが描く画像を差し替えるものです。ブロック、アイテム、モブ、防具、パーティクル、空、画面のUIまで変えられます。エディターは選んだバージョンのゲームのテクスチャをMojangのサーバーから読み込むので、ゲームと同じ見た目から始められます。書き出すパックには、変更したファイルだけが、そのバージョンが読むパスと形式で入ります。'),
         el('p', null, 'すべてブラウザーの中で動きます。作業中のパックはこの端末に保存され、何もアップロードされません。ダウンロードしたものは普通のパックなので、インストールも共有もでき、あとでここで開き直したり、ほかの画像編集ソフトで続きを作ったりできます。'),
         el('p', null, 'はじめてなら', link('/guides/make-a-texture-pack', 'テクスチャパックの作り方'), 'で最初のパックを作ってみましょう。パックが読み込まれないときは、', link('/guides/texture-pack-not-working', '動かないときの直し方'), 'でエラーメッセージごとに解説しています。'),
       ),
@@ -223,7 +222,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'テクスチャパックを作る',
   },
   painting: {
-    eyebrow: '絵画作成',
     heading: 'Minecraftのオリジナル絵画メーカー',
     appName: 'Minecraft 絵画メーカー',
     screenshotCaption: 'Texture Pack Makerの絵画作成：ゲームの絵画を開いた状態で始まる新しいパック（Java版・統合版）',
@@ -308,7 +306,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: '絵画パックを作る',
   },
   gui: {
-    eyebrow: 'GUI作成',
     heading: 'MinecraftのGUI・HUDメーカー',
     appName: 'Minecraft GUIメーカー',
     screenshotCaption: 'Texture Pack MakerのGUI作成：ホットバー、ハート、メニューをライブプレビューつきで開く新しいパック',
@@ -386,7 +383,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'GUIパックを作る',
   },
   disc: {
-    eyebrow: 'レコード作成',
     heading: 'Minecraftのオリジナルレコードメーカー',
     appName: 'Minecraft レコードメーカー',
     screenshotCaption: 'Texture Pack Makerのレコード作成：レコードを開いた状態で始まり、すぐに自分の曲を入れられる新しいパック',
@@ -477,7 +473,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'レコードパックを作る',
   },
   glint: {
-    eyebrow: 'エンチャントの輝き',
     heading: 'オリジナルのエンチャントの輝きメーカー',
     appName: 'Minecraft エンチャントの輝きメーカー',
     screenshotCaption: 'Texture Pack Makerの輝き作成：エンチャントの輝きと動くプレビューを開いた状態で始まる新しいパック',
@@ -555,7 +550,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
   },
   converter: {
     extra: () => [el('div', { class: 'tool-intro-grid' }, figure(SHOTS.convertPack), figure(SHOTS.convertResult))],
-    eyebrow: '変換ツール',
     heading: 'Minecraft テクスチャパック変換ツール',
     appName: 'Minecraft テクスチャパック変換ツール',
     screenshotCaption: 'Texture Pack Makerのテクスチャパック変換ツール：Java版から統合版、統合版からJava版、Java版のバージョン間の更新',
@@ -625,7 +619,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
   },
   merge: {
     extra: () => [el('div', { class: 'tool-intro-grid' }, figure(SHOTS.mergeSettings), figure(SHOTS.mergeResult))],
-    eyebrow: 'パックを結合',
     heading: 'Minecraftのテクスチャパックを結合',
     appName: 'Minecraft テクスチャパック結合ツール',
     screenshotCaption: 'Texture Pack Makerのパック結合ツール：Java版または統合版の複数のテクスチャパックを1つに、上のパックを優先',
@@ -717,7 +710,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'パックを結合',
   },
   doctor: {
-    eyebrow: 'パックドクター',
     heading: '動かないマイクラのテクスチャパックを修復',
     appName: 'マイクラ パックドクター',
     screenshotCaption: 'Texture Pack Makerのパックドクター：壊れたテクスチャパックをチェックし、問題をひとつずつ説明して修復',
@@ -744,7 +736,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
       ['問題ごとに、深刻さ（読み込まれない・一部が壊れる・注意）、影響するバージョンやデバイス、直し方を表示します。'],
       ['Java版：余分なフォルダーの中のパック、ない・壊れた', code('pack.mcmeta'), '、バージョンに合わないパックフォーマット、', code('textures/blocks'), 'のような1.13より前のフォルダー、その後の名前の変更、大文字とスペース、JSONのエラー、足りないテクスチャとモデル。'],
       ['統合版：', code('manifest.json'), '（形式、UUID、モジュール、エンジンバージョン）、同じUUIDのコピーされたパック、テクスチャリスト、スマホで問題になる大文字・小文字、', code('.mcpack'), 'にすべき', code('.zip'), '。'],
-      ['本物のPNGではない画像、壊れた画像や16ビットの画像、2のべき乗ではないサイズ、', code('.mcmeta'), 'のないアニメーション、Ogg Vorbisではないサウンド。'],
+      ['正しいPNGではない画像、壊れた画像や16ビットの画像、2のべき乗ではないサイズ、', code('.mcmeta'), 'のないアニメーション、Ogg Vorbisではないサウンド。'],
       ['間違って入れたシェーダーパックやデータパックを見分け、統合版で使われたJava版のパック（またはその逆）は変換ツールへ案内します。'],
       [strong('すべて修復'), 'で安全な修復をすべて行い、もう一度チェックして変更内容を表示します。あとは修復したパックをダウンロードするだけです。'],
     ],
@@ -790,7 +782,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'パックをチェック',
   },
   totem: {
-    eyebrow: 'トーテム作成',
     heading: 'オリジナル不死のトーテム作成ツール',
     appName: 'オリジナル不死のトーテム作成ツール',
     screenshotCaption: 'Texture Pack Makerのトーテム作成：プレイヤーのスキンからオリジナルの不死のトーテムを作るリソースパック',
@@ -930,7 +921,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'トーテムを作る',
   },
   fonts: {
-    eyebrow: 'フォント作成',
     heading: 'Minecraft フォント作成',
     appName: 'Minecraft フォント作成ツール',
     screenshotCaption: 'Texture Pack Maker のフォント作成：グリッドに描いたピクセル文字を Minecraft のチャットで表示',
@@ -1031,7 +1021,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'フォントを作る',
   },
   skins: {
-    eyebrow: 'スキン',
     heading: 'Minecraft スキンエディター：オリジナルスキンを作る',
     appName: 'Minecraft スキンエディター',
     screenshotCaption: 'Texture Pack Makerのスキンエディター：最初から使えるスキン、クラシックまたはスリムの腕',
@@ -1039,7 +1028,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     featureList: [
       '部位の枠線と3Dプレビューつきで64×64のスキンテンプレートに描ける',
       'クラシック（腕4ピクセル）とスリム（腕3ピクセル）の両モデル',
-      '本当の左右対称塗り：左腕を塗ると右腕も同じように',
+      '左右対称塗り：左腕を塗ると右腕も同じように',
       '部位ごとのロックと、ベースレイヤー・外側レイヤーの個別編集',
       '白紙、色分けテンプレート、最初から使えるキャラクター、読み込んだPNG、Java版のプレイヤー名、ゲームファイルのデフォルトスキンから始められる',
       '古い64×32のスキンは開くときに変換',
@@ -1049,7 +1038,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     features: [
       ['部位の枠線と3Dプレビューつきで、64×64のテンプレートに描けます。'],
       ['クラシック（腕4ピクセル）とスリム（腕3ピクセル）の両モデル。'],
-      ['本当の左右対称：左腕を塗れば右腕もついてきます。部位をロックしたり、ベースレイヤーと外側レイヤーを別々に編集したりできます。'],
+      ['左右対称：左腕を塗れば右腕もついてきます。部位をロックしたり、ベースレイヤーと外側レイヤーを別々に編集したりできます。'],
       ['平面のテンプレートでも3Dモデルの上でも描けて、部位を隠せばどの面にも届きます。'],
       ['白紙、色分けテンプレート、オリジナルのキャラクター、読み込んだPNG、Java版プレイヤーのユーザー名から取ったスキン、ゲームファイルのデフォルトスキンから始められます。'],
       ['古い64×32のスキンは、開くと64×64に変換されます。'],
@@ -1097,7 +1086,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'スキンを作る',
   },
   skinpack: {
-    eyebrow: 'スキンパック',
     heading: 'Minecraft スキンパック作成ツール',
     appName: 'Minecraft スキンパック作成ツール',
     screenshotCaption: 'Texture Pack Makerのスキンパック作成：クラシックとスリムの3つのスキンを統合版の.mcpack 1つに',
@@ -1208,7 +1196,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'スキンパックを作る',
   },
   cape: {
-    eyebrow: 'マント作成',
     heading: 'Minecraft マント作成ツール',
     appName: 'Minecraft マント作成ツール',
     screenshotCaption: 'Texture Pack Makerのマント作成ツール：64×32のテンプレートに描いたオリジナルのマントとエリトラ',
@@ -1283,7 +1270,6 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     cta: 'マントを作る',
   },
   shaders: {
-    eyebrow: 'シェーダー',
     heading: 'Minecraftのシェーダーをオンラインで作成',
     appName: 'Minecraft シェーダー作成ツール',
     screenshotCaption: 'Texture Pack Makerのシェーダー作成ツール：Iris / OptiFine、Java版バニラ、統合版のバイブラントビジュアルズ',
@@ -1296,7 +1282,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
       '生成したシェーダーはすべてコンパイルチェック済み',
     ],
     features: [
-      [strong('Iris / OptiFineのシェーダーパック'), `（Java版、MODが必要）：本物の影、揺れる植物、水、ブルーム、光の筋、トーンマッピング、カラーグレーディング。ゲーム内でも調整できます。IrisはJava版1.16.5〜${LATEST}、OptiFineは26.2まで対応。`],
+      [strong('Iris / OptiFineのシェーダーパック'), `（Java版、MODが必要）：太陽の影、揺れる植物、水、ブルーム、光の筋、トーンマッピング、カラーグレーディング。ゲーム内でも調整できます。IrisはJava版1.16.5〜${LATEST}、OptiFineは26.2まで対応。`],
       [strong('Java版バニラ（MODなし）：'), `遊んでいるバージョンのシェーダーを書き換えるリソースパックで、カラーグレーディング、ビネット、霧、${LATEST}以降は画面全体のブルームも使えます。Java版1.17以降が必要です。`],
       [strong('統合版のバイブラントビジュアルズ：'), '対応端末で、太陽の光、空、霧、水、カラーグレーディングを調整する設定パック。'],
       ['プリセット、グループ分けしたスライダー、昼夜サイクルつきの3Dプレビュー。生成したシェーダーはすべてコンパイルチェックされます。'],
@@ -1322,7 +1308,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
       },
       {
         id: 'bedrock',
-        q: '統合版で本物のシェーダーパックは使えますか？',
+        q: '統合版で独自のシェーダーパックは使えますか？',
         a: [p('独自のシェーダーコードは使えません。統合版がRenderDragonエンジンに移行したときに使えなくなりました。代わりにバイブラントビジュアルズのパックで、ゲームに組み込まれたライティング、空、霧、水、カラーグレーディングを調整します。', link('/guides/bedrock-vibrant-visuals-settings', 'バイブラントビジュアルズの設定解説'), '。')],
       },
       {

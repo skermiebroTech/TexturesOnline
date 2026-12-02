@@ -44,10 +44,7 @@ export interface HomeText {
   /** WebApplication featureList in the structured data (the tools' blurbs are added to it) */
   appFeatures: string[];
   hero: {
-    chip: string;
-    chipOffline: string;
-    /** Title around its accent-coloured word: pre + accent + post */
-    title: { pre?: string; accent: string; post?: string };
+    title: string;
     lead: string;
     start: string;
     install: string;
@@ -58,14 +55,14 @@ export interface HomeText {
     blockLabel: string;
     dragHint: string;
   };
-  toolsSection: { eyebrow: string; title: string; lead: string };
+  toolsSection: { title: string; lead: string };
   converter: { title: string; text: string; cta: string };
   /** Banner next to the converter's: the skin pack maker */
   skinPack: { title: string; text: string; cta: string };
-  features: { eyebrow: string; title: string; lead: string; titles: Six<string>; items: Six<Child[]> };
-  how: { eyebrow: string; title: string; steps: [Item, Item, Item] };
-  guides: { eyebrow: string; title: string; lead: string; all: string };
-  faqHead: { eyebrow: string; title: string };
+  features: { title: string; lead: string; titles: Six<string>; items: Six<Child[]> };
+  how: { title: string; steps: [Item, Item, Item] };
+  guides: { title: string; lead: string; all: string };
+  faqHead: { title: string };
   startDialog: string;
 }
 
@@ -93,7 +90,7 @@ const TOOL_LIST: ToolInfo[] = [
   {
     key: 'shaders',
     title: 'Shaders',
-    icon: 'sparkles',
+    icon: 'sun',
     accent: 'accent-purple',
     blurb: 'Dial in lighting, colour, fog and water with sliders and a live preview.',
     features: ['Iris / OptiFine packs', 'No-mod vanilla shaders', 'Bedrock Vibrant Visuals'],
@@ -215,9 +212,7 @@ export const HOME_EN: HomeText = {
     'Runs in the browser: no sign-up, nothing uploaded, works offline after the first visit',
   ],
   hero: {
-    chip: 'Free · No sign-up',
-    chipOffline: ' · Works offline',
-    title: { accent: 'Minecraft', post: ' Texture Pack Maker' },
+    title: 'Minecraft Texture Pack Maker',
     lead: 'Create your own texture packs, skins and shaders right in your browser — a free resource pack creator for Java and Bedrock, with downloads ready to drop into the game.',
     start: 'Start creating',
     install: 'How to install',
@@ -228,7 +223,6 @@ export const HOME_EN: HomeText = {
     dragHint: 'Drag to spin',
   },
   toolsSection: {
-    eyebrow: 'Three tools, one place',
     title: 'What do you want to make?',
     lead: 'Everything you need to give Minecraft your own style. No installs, no accounts — just open a tool and start.',
   },
@@ -243,7 +237,6 @@ export const HOME_EN: HomeText = {
     cta: 'Make a skin pack',
   },
   features: {
-    eyebrow: 'Free texture pack creator',
     title: 'Everything a texture pack maker needs',
     lead: 'From a single repainted sword to a full HD resource pack, made and exported without leaving the browser.',
     titles: [
@@ -255,7 +248,7 @@ export const HOME_EN: HomeText = {
       'Shader maker, with or without mods',
     ],
     items: [
-      ['Paint every block, item and mob of the version you play, right on its real 3D model: furnaces, chests, stairs, and over 80 mobs from creepers to villagers.'],
+      ['Paint every block, item and mob of the version you play, right on its 3D model: furnaces, chests, stairs, and over 80 mobs from creepers to villagers.'],
       ['Restyle the whole game at once with effects such as Dark Mode, Pastel, Retro 8-bit, Autumn or Smooth HD, then fine-tune by hand.'],
       ['Load any Java ', el('code', null, '.zip'), ' or Bedrock ', el('code', null, '.mcpack'), ' and keep editing, or switch it to the other edition with the ', link('/texture-pack-converter', 'pack converter'), '.'],
       ['A resource pack maker that writes the exact ', el('code', null, 'pack.mcmeta'), ` for Java ${LATEST} back to 1.6.1, or a Bedrock `, el('code', null, 'manifest.json'), '.'],
@@ -264,16 +257,15 @@ export const HOME_EN: HomeText = {
     ],
   },
   how: {
-    eyebrow: 'How it works',
-    title: 'From idea to in-game in minutes',
+    title: 'How it works',
     steps: [
       { title: 'Pick your game', text: `Java ${LATEST} is ready by default — or choose any Java version back to 1.6.1, or Bedrock.` },
       { title: 'Create', text: 'Paint pixels, stack one-click effects or move shader sliders, with live 3D previews as you go.' },
       { title: 'Export & play', text: 'Download a ready-to-use .zip or .mcpack, then follow the install guide to use it in game.' },
     ],
   },
-  guides: { eyebrow: 'Guides', title: 'Learn the ropes', lead: 'Short, fact-checked guides for making and installing packs, skins and shaders.', all: 'All guides' },
-  faqHead: { eyebrow: 'Questions', title: 'Good to know' },
+  guides: { title: 'Guides', lead: 'Short, fact-checked guides for making and installing packs, skins and shaders.', all: 'All guides' },
+  faqHead: { title: 'Questions' },
   startDialog: 'What do you want to make?',
 };
 
@@ -326,17 +318,16 @@ function toolCard(t: ToolInfo): ElNode {
         { class: 'tool-features' },
         t.features.map((f) => el('li', null, f)),
       ),
-      el('span', { class: 'tool-card-cta', 'data-md': 'skip' }, t.cta, ic('arrow-right')),
+      el('span', { class: 'tool-card-cta', 'data-md': 'skip' }, t.cta),
     ),
   );
 }
 
-/** Section heading: a small label, the title and an optional lead, left-aligned. */
-const sectionHead = (eyebrow: string, id: string, title: string, lead?: Child): ElNode =>
+/** Section heading: the title and an optional lead, left-aligned. */
+const sectionHead = (id: string, title: string, lead?: Child): ElNode =>
   el(
     'div',
     { class: 'section-head' },
-    el('span', { class: 'eyebrow' }, eyebrow),
     el('h2', { id }, title),
     lead ? el('p', { class: 'lead' }, lead) : null,
   );
@@ -350,8 +341,7 @@ export function homePage(locale: Locale = 'en'): ElNode[] {
     el(
       'div',
       { class: 'hero-copy' },
-      el('p', { class: 'hero-chip' }, t.hero.chip, el('span', { class: 'hide-sm' }, t.hero.chipOffline)),
-      el('h1', { class: 'hero-title' }, t.hero.title.pre, el('span', { class: 'hero-accent' }, t.hero.title.accent), t.hero.title.post),
+      el('h1', { class: 'hero-title' }, t.hero.title),
       el('p', { class: 'hero-lead' }, t.hero.lead),
       el(
         'div',
@@ -364,7 +354,7 @@ export function homePage(locale: Locale = 'en'): ElNode[] {
         { class: 'edition-chips', 'aria-label': t.hero.editionsLabel },
         t.hero.chips.map((c) => el('li', null, c)),
       ),
-      el('p', { class: 'hero-all', 'data-md': 'skip' }, el('a', { to: '/all' }, el('span', null, t.hero.everything), ic('arrow-right'))),
+      el('p', { class: 'hero-all', 'data-md': 'skip' }, el('a', { to: '/all' }, t.hero.everything)),
     ),
     heroArt(t),
   );
@@ -372,7 +362,7 @@ export function homePage(locale: Locale = 'en'): ElNode[] {
   const tools = el(
     'section',
     { class: 'section tools container', 'aria-labelledby': 'tools-title' },
-    sectionHead(t.toolsSection.eyebrow, 'tools-title', t.toolsSection.title, t.toolsSection.lead),
+    sectionHead('tools-title', t.toolsSection.title, t.toolsSection.lead),
     el('div', { class: 'tool-grid' }, homeTools(locale).map(toolCard)),
     el(
       'div',
@@ -382,14 +372,14 @@ export function homePage(locale: Locale = 'en'): ElNode[] {
         { class: 'convert-banner accent-green', to: '/texture-pack-converter' },
         el('span', { class: 'convert-banner-icon' }, ic('repeat')),
         el('span', { class: 'convert-banner-text' }, el('strong', { class: 'convert-banner-title' }, t.converter.title), el('span', { class: 'muted' }, t.converter.text)),
-        el('span', { class: 'convert-banner-cta', 'data-md': 'skip' }, t.converter.cta, ic('arrow-right')),
+        el('span', { class: 'convert-banner-cta', 'data-md': 'skip' }, t.converter.cta),
       ),
       el(
         'a',
         { class: 'convert-banner accent-blue', to: '/skin-pack-maker' },
         el('span', { class: 'convert-banner-icon' }, ic('package')),
         el('span', { class: 'convert-banner-text' }, el('strong', { class: 'convert-banner-title' }, t.skinPack.title), el('span', { class: 'muted' }, t.skinPack.text)),
-        el('span', { class: 'convert-banner-cta', 'data-md': 'skip' }, t.skinPack.cta, ic('arrow-right')),
+        el('span', { class: 'convert-banner-cta', 'data-md': 'skip' }, t.skinPack.cta),
       ),
     ),
   );
@@ -397,46 +387,38 @@ export function homePage(locale: Locale = 'en'): ElNode[] {
   const features = el(
     'section',
     { class: 'section home-features container', 'aria-labelledby': 'features-title' },
-    sectionHead(t.features.eyebrow, 'features-title', t.features.title, t.features.lead),
+    sectionHead('features-title', t.features.title, t.features.lead),
     el(
-      'div',
-      { class: 'feature-grid' },
-      t.features.titles.map((title, i) => el('div', { class: 'feature' }, el('h3', null, title), el('p', { class: 'muted' }, t.features.items[i]))),
+      'dl',
+      { class: 'feature-list' },
+      t.features.titles.map((title, i) => el('div', { class: 'feature' }, el('dt', null, title), el('dd', null, t.features.items[i]))),
     ),
   );
 
   const how = el(
     'section',
     { class: 'section how container', 'aria-labelledby': 'how-title' },
-    sectionHead(t.how.eyebrow, 'how-title', t.how.title),
+    sectionHead('how-title', t.how.title),
     el(
       'ol',
       { class: 'steps' },
-      t.how.steps.map((s, i) =>
-        el(
-          'li',
-          { class: 'step' },
-          el('span', { class: 'step-num', 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0')),
-          el('h3', null, s.title),
-          el('p', { class: 'muted' }, s.text),
-        ),
-      ),
+      t.how.steps.map((s) => el('li', { class: 'step' }, el('h3', null, s.title), el('p', null, s.text))),
     ),
   );
 
   const guides = el(
     'section',
     { class: 'section home-guides container', 'aria-labelledby': 'guides-title' },
-    sectionHead(t.guides.eyebrow, 'guides-title', t.guides.title, t.guides.lead),
-    guideCards(['make-a-texture-pack', 'install-resource-packs', 'texture-pack-not-working', 'make-a-skin', 'make-shaders-without-mods', 'java-vs-bedrock-packs'], 'h3', 3, locale),
-    el('p', { class: 'home-guides-more' }, link('/guides', t.guides.all, ic('arrow-right')), link('/all', ui(locale).footer.everything, ic('arrow-right'))),
+    sectionHead('guides-title', t.guides.title, t.guides.lead),
+    guideCards(['make-a-texture-pack', 'install-resource-packs', 'texture-pack-not-working', 'make-a-skin', 'make-shaders-without-mods', 'java-vs-bedrock-packs'], 'h3', locale),
+    el('p', { class: 'home-guides-more' }, link('/guides', t.guides.all), link('/all', ui(locale).footer.everything)),
   );
 
   const faq = el(
     'section',
     { class: 'section home-faq container', 'aria-labelledby': 'home-faq-title' },
-    sectionHead(t.faqHead.eyebrow, 'home-faq-title', t.faqHead.title),
-    el('div', { class: 'home-faq-box' }, faqList(t.faq, { idPrefix: 'home-faq' })),
+    sectionHead('home-faq-title', t.faqHead.title),
+    faqList(t.faq, { idPrefix: 'home-faq' }),
   );
 
 

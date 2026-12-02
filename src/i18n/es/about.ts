@@ -63,7 +63,6 @@ export const ABOUT: AboutText = {
       a: [el('p', null, 'Abre una incidencia (issue) en ', ext(`${REPO_URL}/issues`, 'GitHub'), '. Indica qué herramienta, edición y versión estabas usando.')],
     },
   ],
-  eyebrow: 'Acerca de',
   title: 'Acerca de Texture Pack Maker',
   intro: `Texture Pack Maker es una web gratuita y de código abierto para crear texture packs, skins y shaders de Minecraft en el navegador, para Java Edition (${LATEST} y todas las versiones hasta la 1.6.1) y Bedrock Edition. La hace ${PUBLISHER.name}.`,
   differentTitle: 'Qué hace distinto a Texture Pack Maker',

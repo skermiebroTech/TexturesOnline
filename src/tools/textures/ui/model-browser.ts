@@ -44,13 +44,13 @@ const CATS: Record<LibraryKind, { value: Cat; label: CatText; short: CatText; ic
     { value: 'cube', label: 'fullBlocks', short: 'cubes', icon: 'cube', hint: 'cubesHint' },
     { value: 'shape', label: 'shaped', short: 'shapedShort', icon: 'shapes', hint: 'shapedHint' },
     { value: 'plant', label: 'plants', short: 'plants', icon: 'leaf', hint: 'plantsHint' },
-    { value: 'special', label: 'special', short: 'specialShort', icon: 'sparkles', hint: 'specialHint' },
+    { value: 'special', label: 'special', short: 'specialShort', icon: 'code', hint: 'specialHint' },
   ],
   item: [
     { value: 'all', label: 'allItems', short: 'all', icon: 'grid', hint: 'everyItem' },
     { value: 'sprite', label: 'flatItems', short: 'flat', icon: 'sword', hint: 'flatHint' },
     { value: 'blockitem', label: 'blockItems', short: 'blocks', icon: 'cube', hint: 'blockItemsHint' },
-    { value: 'special', label: 'special', short: 'specialShort', icon: 'sparkles', hint: 'specialItemsHint' },
+    { value: 'special', label: 'special', short: 'specialShort', icon: 'code', hint: 'specialItemsHint' },
   ],
   entity: [{ value: 'all', label: 'allMobs', short: 'all', icon: 'grid', hint: 'everyMob' }],
 };

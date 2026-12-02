@@ -7,7 +7,6 @@ import type { FontsLanguage } from './load';
 const FR: FontsLanguage = {
   fonts: {
     hero: {
-      eyebrow: 'Créateur de polices',
       title: 'Créateur de polices Minecraft',
       lead: 'Dessine ta propre police pixel ou transforme n’importe quel fichier de police en police pixel, vois-la dans le chat, sur les pancartes et dans les livres, puis télécharge un pack de ressources qui change le texte du jeu. Pour Java et Bedrock, tout dans ton navigateur.',
       yourGlyph: 'Tes lettres',
@@ -45,7 +44,7 @@ const FR: FontsLanguage = {
       deviceName: 'Police de l’appareil : {name}',
       notFont: 'Ce fichier n’est pas une police que ce navigateur sait lire.',
       loading: 'Lecture de la police…',
-      loaded: '{name} · {count, plural, one {# caractère connu} other {# caractères connus}} de cet outil',
+      loaded: '{name}, {count, plural, one {# caractère connu} other {# caractères connus}} de cet outil',
       loadedNoCount: '{name}',
       pixelSize: 'Taille',
       pixelSizeHint: 'La taille de la police en pixels de caractère. Les polices pixel sont plus nettes à la taille pour laquelle elles ont été dessinées.',
@@ -177,7 +176,7 @@ const FR: FontsLanguage = {
       projectsText: 'Les fichiers de la police vont dans le pack que tu choisis (une police qu’il a déjà est remplacée). Tu peux continuer à modifier le pack dans l’Éditeur de packs de textures.',
       projectsNone: 'Aucun pack de textures {edition} enregistré dans ce navigateur pour l’instant.',
       newProject: 'Nouveau pack de textures avec cette police',
-      projectInfo: '{edition} · modifié {when}',
+      projectInfo: '{edition}, modifié {when}',
       saveFailed: 'Impossible d’enregistrer le pack de textures',
       replacedFont: 'L’ancienne police du pack a été remplacée.',
     },

@@ -5,7 +5,6 @@ import type { DoctorLanguage } from './load';
 const PT_BR: DoctorLanguage = {
   doctor: {
     hero: {
-      eyebrow: 'Pack Doctor',
       title: 'Conserte um {pack} de Minecraft quebrado',
       pack: 'texture pack',
       lead: 'Solte um pack que não funciona. O Pack Doctor descobre o que quebra ele, explica cada problema, conserta o que dá para consertar com segurança e entrega o pack consertado. Tudo acontece no seu navegador: nada é enviado.',
@@ -16,7 +15,7 @@ const PT_BR: DoctorLanguage = {
       title: 'Seu pack',
       text: 'O .zip, .mcpack ou .mcaddon que não funciona, ou a pasta dele.',
       drop: 'Solte seu pack aqui ou clique para procurar',
-      dropHint: '.zip · .mcpack · .mcaddon · ou uma pasta',
+      dropHint: '.zip, .mcpack, .mcaddon, ou uma pasta',
       folder: 'Escolher uma pasta',
       reading: 'Lendo o pack…',
       change: 'Verificar outro',
@@ -208,8 +207,8 @@ const PT_BR: DoctorLanguage = {
       'nested-archive': {
         title: 'O pack é um zip dentro do zip',
         text: {
-          java: 'O download contém “{inner}”, que é o pack de verdade. O Java não olha dentro de um zip dentro de outro zip.',
-          bedrock: 'O download contém “{inner}”, que é o pack de verdade. O Bedrock precisa desse arquivo, não do zip em volta dele.',
+          java: 'O download contém “{inner}”, que é o pack em si. O Java não olha dentro de um zip dentro de outro zip.',
+          bedrock: 'O download contém “{inner}”, que é o pack em si. O Bedrock precisa desse arquivo, não do zip em volta dele.',
         },
         fix: 'O pack consertado é o de dentro, já tirado.',
       },
@@ -352,7 +351,7 @@ const PT_BR: DoctorLanguage = {
       },
       'sound-format': {
         title: 'Sons que não são Ogg Vorbis',
-        text: '{count, plural, one {# arquivo de som é} other {# arquivos de som são}} MP3, WAV ou outro formato, às vezes só renomeados para .ogg. O Java só toca arquivos Ogg Vorbis de verdade.',
+        text: '{count, plural, one {# arquivo de som é} other {# arquivos de som são}} MP3, WAV ou outro formato, às vezes só renomeados para .ogg. O Java só toca arquivos Ogg Vorbis.',
         steps: 'Converta para .ogg, por exemplo com o editor de sons do Texture Pack Maker, que importa áudio e salva em Ogg Vorbis.',
       },
       'overlay-missing': {
@@ -488,9 +487,9 @@ const PT_BR: DoctorLanguage = {
         text: '{count, plural, one {# arquivo .material.bin substitui} other {# arquivos .material.bin substituem}} os shaders RenderDragon do Bedrock. Eles só funcionam com ferramentas como o BetterRenderDragon ou um jogo modificado, e quebram com as atualizações.',
       },
       'not-png': {
-        title: 'Imagens que não são PNG de verdade',
-        text: '{count, plural, one {# arquivo se chama} other {# arquivos se chamam}} .png mas guardam uma imagem JPEG, WebP, GIF, BMP ou TGA. Ali o jogo só lê arquivos PNG de verdade e mostra a textura faltando.',
-        fix: 'Converte em PNGs de verdade.',
+        title: 'Imagens que não são PNG válidos',
+        text: '{count, plural, one {# arquivo se chama} other {# arquivos se chamam}} .png mas guardam uma imagem JPEG, WebP, GIF, BMP ou TGA. Ali o jogo só lê arquivos PNG e mostra a textura faltando.',
+        fix: 'Converte para PNG.',
       },
       'wrong-image-type': {
         title: 'Imagens em um formato que o jogo não lê',
@@ -525,6 +524,6 @@ const PT_BR: DoctorLanguage = {
   },
 };
 
-export const SAME_AS_ENGLISH = ['doctor:hero.eyebrow', 'doctor:hero.pack'];
+export const SAME_AS_ENGLISH = ['doctor:hero.pack'];
 
 export default PT_BR;

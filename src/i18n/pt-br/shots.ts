@@ -10,7 +10,7 @@ export const SHOTS = localShots({
   },
   editor: {
     alt: 'O editor de texturas com a frente da fornalha aberta no editor de pixels 16×16, traços laranja em volta da abertura do fogo e a mesma pintura no modelo 3D da fornalha na prévia.',
-    caption: 'Pintando a frente da fornalha: a prévia 3D mostra a mudança no modelo real do bloco.',
+    caption: 'Pintando a frente da fornalha: a prévia 3D mostra a mudança no modelo da fornalha.',
   },
   effects: {
     alt: 'A aba “Effects” com o preset Autumn aplicado: faixas de antes e depois das texturas recoloridas e os blocos de musgo da lista em tom marrom-alaranjado.',
@@ -46,7 +46,7 @@ export const SHOTS = localShots({
   },
   shaderIris: {
     alt: 'O Shader Maker para Iris e OptiFine ao pôr do sol: a prévia mostra luz quente e baixa e sombras longas, com presets e um controle da força do sol.',
-    caption: 'Um shader pack de Iris / OptiFine com sombras reais, visto ao pôr do sol.',
+    caption: 'Um shader pack de Iris / OptiFine com sombras do sol, visto ao pôr do sol.',
   },
   vibrantVisuals: {
     alt: 'O Shader Maker para os Visuais Vibrantes do Bedrock: uma prévia clara com céu azul, presets, um controle de brilho do sol e avisos de que não precisa de mods.',

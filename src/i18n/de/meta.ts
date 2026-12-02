@@ -7,7 +7,7 @@ export const META_DE: MetaTranslation = {
   pages: {
     '/': {
       title: 'Minecraft Texture Pack erstellen – kostenlos, Java & Bedrock',
-      description: `Erstelle dein eigenes Minecraft Texture Pack: Blöcke auf echten 3D-Modellen bemalen, Effekte per Klick, Export als .zip oder .mcpack. Gratis, Java ${LATEST}.`,
+      description: `Erstelle dein eigenes Minecraft Texture Pack: Blöcke auf ihren 3D-Modellen bemalen, Effekte per Klick, Export als .zip oder .mcpack. Gratis, Java ${LATEST}.`,
       label: 'Start',
     },
     '/textures': {

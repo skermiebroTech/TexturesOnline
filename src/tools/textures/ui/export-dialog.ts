@@ -113,7 +113,7 @@ export function openExportDialog(store: TexStore): void {
       row('pencil', te.export.editedTextures, String(edited)),
       shapes ? row('shapes', te.export.customModels, String(shapes)) : null,
       sounds ? row('music', te.export.replacedSounds, String(sounds)) : null,
-      row('sparkles', te.export.effects, fx.length ? (preset ? fmt(te.export.preset, { name: preset.label, count: fx.length }) : fx.map((l) => getEffect(l.type)!.label).slice(0, 3).join(te.effects.listSep) + (fx.length > 3 ? ` +${fx.length - 3}` : '')) : te.export.none),
+      row('filter', te.export.effects, fx.length ? (preset ? fmt(te.export.preset, { name: preset.label, count: fx.length }) : fx.map((l) => getEffect(l.type)!.label).slice(0, 3).join(te.effects.listSep) + (fx.length > 3 ? ` +${fx.length - 3}` : '')) : te.export.none),
       row(java ? 'laptop' : 'gamepad', te.export.madeFor, target),
       project.compat && java ? row('arrows-horizontal', te.export.alsoWorksIn, `${project.compat.minVersion} – ${project.compat.maxVersion}`) : null,
       row('grid', te.export.resolution, `${project.resolution}×`),

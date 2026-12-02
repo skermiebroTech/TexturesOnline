@@ -7,7 +7,6 @@ import type { ToolIntroBody } from '../tools';
 
 export const INTRO: ToolIntroBody = {
   base: 'doctor',
-  eyebrow: 'Pack Doctor',
   heading: 'Fix a broken Minecraft texture pack',
   appName: 'Minecraft Pack Doctor',
   lead: [
@@ -33,7 +32,7 @@ export const INTRO: ToolIntroBody = {
     ['Every problem says how bad it is (won’t load, partly broken or a warning), which versions or devices it affects, and how to fix it.'],
     ['Java: a pack in an extra folder, a missing or broken ', code('pack.mcmeta'), ', the wrong pack format for your version, pre-1.13 folders like ', code('textures/blocks'), ', later renames, capital letters and spaces, JSON errors, missing textures and models.'],
     ['Bedrock: ', code('manifest.json'), ' (format, UUIDs, modules, engine version), copied packs with the same UUID, texture lists, letters in the wrong case for phones, and a ', code('.zip'), ' that should be a ', code('.mcpack'), '.'],
-    ['Images that aren’t real PNGs, damaged or 16-bit images, sizes that aren’t powers of two, animations without their ', code('.mcmeta'), ', and sounds that aren’t Ogg Vorbis.'],
+    ['Images that aren’t valid PNGs, damaged or 16-bit images, sizes that aren’t powers of two, animations without their ', code('.mcmeta'), ', and sounds that aren’t Ogg Vorbis.'],
     ['Shader packs and data packs dropped in by mistake are recognised, and a Java pack used on Bedrock (or the other way round) leads to the converter.'],
     [strong('Fix all'), ' applies every safe fix, checks the pack again and shows what changed. Then download the fixed pack.'],
   ],

@@ -188,10 +188,6 @@
   flex-wrap: wrap;
   gap: 4px;
 }
-.pe-pick-go {
-  flex: none;
-  color: var(--text-3);
-}
 
 /* =============================================================== editor frame */
 .pe-editor {
@@ -841,7 +837,6 @@ details[open] > summary > .pe-chev {
 .pe-file.is-current {
   background: var(--tool-accent-soft);
   color: var(--text);
-  box-shadow: inset 2px 0 0 var(--tool-accent);
 }
 .pe-file-dot {
   flex: none;
@@ -1029,7 +1024,6 @@ details[open] > summary > .pe-chev {
   top: 8px;
   height: 24px;
   background: color-mix(in srgb, var(--gold) 16%, transparent);
-  box-shadow: inset 4px 0 0 var(--gold);
   pointer-events: none;
 }
 .pe-line-hl[hidden] {

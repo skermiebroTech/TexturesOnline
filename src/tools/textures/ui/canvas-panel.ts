@@ -970,7 +970,7 @@ export function createCanvasPanel(opts: CanvasPanelOptions): CanvasPanel {
     headTitle.textContent = t.name;
     const size = `${t.full.width}×${t.full.height}`;
     const cat = t.entry ? CATEGORY_INFO[t.entry.category].short : '';
-    headSub.textContent = t.key === ICON_KEY ? fmt(te.canvas.packIconSub, { size }) : `${cat ? `${cat} · ` : ''}${size}${t.anim ? ` · ${fmt(te.canvas.frames, { count: t.anim.count })}` : ''} · ${t.entry?.id ?? t.key}`;
+    headSub.textContent = t.key === ICON_KEY ? fmt(te.canvas.packIconSub, { size }) : `${cat ? `${cat}, ` : ''}${size}${t.anim ? `, ${fmt(te.canvas.frames, { count: t.anim.count })}` : ''}, ${t.entry?.id ?? t.key}`;
     headSub.title = t.key;
     const edited = t.key === ICON_KEY ? !!project.icon : store.isEdited(t.key);
     if (edited && t.key !== ICON_KEY) headBadges.append(badge(te.canvas.edited, 'green'));

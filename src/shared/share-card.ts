@@ -72,21 +72,15 @@ export function withAlpha(hex: string, a: number): string {
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
 }
 
-/** The editor's stage: dark ground, a faint pixel grid, a glow in the tool colour behind the hero. */
-export function paintBackdrop(ctx: CanvasRenderingContext2D, accent: string, glow: { x: number; y: number; r: number }): void {
+/** The editor's stage: dark ground and a faint pixel grid. */
+export function paintBackdrop(ctx: CanvasRenderingContext2D, accent: string): void {
   const c = CARD_COLORS;
   ctx.fillStyle = c.bg;
   ctx.fillRect(0, 0, CARD_W, CARD_H);
   ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
   for (let x = 24; x < CARD_W; x += 24) ctx.fillRect(x, 0, 2, CARD_H);
   for (let y = 27; y < CARD_H; y += 24) ctx.fillRect(0, y, CARD_W, 2);
-  const g = ctx.createRadialGradient(glow.x, glow.y, 0, glow.x, glow.y, glow.r);
-  g.addColorStop(0, withAlpha(accent, 0.26));
-  g.addColorStop(0.55, withAlpha(accent, 0.08));
-  g.addColorStop(1, withAlpha(accent, 0));
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, CARD_W, CARD_H);
-  // a darker floor so the credit line reads on any glow
+  // a darker floor so the credit line reads over the grid
   const floor = ctx.createLinearGradient(0, CARD_H - 140, 0, CARD_H);
   floor.addColorStop(0, 'rgba(13, 15, 20, 0)');
   floor.addColorStop(1, 'rgba(13, 15, 20, 0.85)');

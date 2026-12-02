@@ -139,9 +139,7 @@ export const HOME: HomeText = {
     'Läuft im Browser: keine Anmeldung, kein Upload, nach dem ersten Besuch auch offline',
   ],
   hero: {
-    chip: 'Kostenlos · Ohne Anmeldung',
-    chipOffline: ' · Auch offline',
-    title: { accent: 'Minecraft', post: ' Texture Packs selbst erstellen' },
+    title: 'Minecraft Texture Packs selbst erstellen',
     lead: 'Erstelle eigene Texture Packs, Skins und Shader direkt im Browser – ein kostenloser Ressourcenpaket-Ersteller für Java und Bedrock, mit Downloads, die sofort ins Spiel passen.',
     start: 'Jetzt loslegen',
     install: 'So installierst du',
@@ -152,7 +150,6 @@ export const HOME: HomeText = {
     dragHint: 'Zum Drehen ziehen',
   },
   toolsSection: {
-    eyebrow: 'Drei Tools, eine Seite',
     title: 'Was möchtest du erstellen?',
     lead: 'Alles, was du brauchst, um Minecraft deinen eigenen Stil zu geben. Nichts installieren, kein Konto – einfach ein Tool öffnen und loslegen.',
   },
@@ -167,7 +164,6 @@ export const HOME: HomeText = {
     cta: 'Skinpaket erstellen',
   },
   features: {
-    eyebrow: 'Kostenloser Pack-Ersteller',
     title: 'Alles, was ein Texture Pack Maker können muss',
     lead: 'Vom einzelnen neu bemalten Schwert bis zum kompletten HD-Ressourcenpaket – erstellt und exportiert, ohne den Browser zu verlassen.',
     titles: [
@@ -179,7 +175,7 @@ export const HOME: HomeText = {
       'Shader-Ersteller, mit oder ohne Mods',
     ],
     items: [
-      ['Bemale jeden Block, jedes Item und jeden Mob deiner Version direkt auf dem echten 3D-Modell: Öfen, Truhen, Treppen und über 80 Mobs vom Creeper bis zum Dorfbewohner.'],
+      ['Bemale jeden Block, jedes Item und jeden Mob deiner Version direkt auf seinem 3D-Modell: Öfen, Truhen, Treppen und über 80 Mobs vom Creeper bis zum Dorfbewohner.'],
       ['Gestalte das ganze Spiel auf einmal um, mit Effekten wie Dunkelmodus, Pastelltraum, Retro 8-Bit, Herbst oder Glattes HD, und feile dann von Hand nach.'],
       ['Lade eine beliebige Java-', code('.zip'), ' oder ein Bedrock-', code('.mcpack'), ' und bearbeite weiter, oder wandle es mit dem ', link('/texture-pack-converter', 'Pack-Konverter'), ' in die andere Edition um.'],
       ['Ein Ressourcenpaket-Baukasten, der die exakte ', code('pack.mcmeta'), ` für Java ${LATEST} bis zurück zu 1.6.1 schreibt, oder eine Bedrock-`, code('manifest.json'), '.'],
@@ -188,15 +184,14 @@ export const HOME: HomeText = {
     ],
   },
   how: {
-    eyebrow: 'So funktioniert’s',
-    title: 'Von der Idee ins Spiel in wenigen Minuten',
+    title: 'So funktioniert’s',
     steps: [
       { title: 'Spiel wählen', text: `Java ${LATEST} ist schon eingestellt – oder wähle eine beliebige Java-Version bis zurück zu 1.6.1 oder Bedrock.` },
       { title: 'Gestalten', text: 'Pixel malen, Effekte per Klick stapeln oder Shader-Regler verschieben – mit 3D-Live-Vorschau.' },
       { title: 'Exportieren & spielen', text: 'Lade eine fertige .zip oder ein .mcpack herunter und folge der Installationsanleitung, um es im Spiel zu nutzen.' },
     ],
   },
-  guides: { eyebrow: 'Anleitungen', title: 'Das Wichtigste lernen', lead: 'Kurze, geprüfte Anleitungen zum Erstellen und Installieren von Packs, Skins und Shadern.', all: 'Alle Anleitungen' },
-  faqHead: { eyebrow: 'Fragen', title: 'Gut zu wissen' },
+  guides: { title: 'Anleitungen', lead: 'Kurze, geprüfte Anleitungen zum Erstellen und Installieren von Packs, Skins und Shadern.', all: 'Alle Anleitungen' },
+  faqHead: { title: 'Fragen' },
   startDialog: 'Was möchtest du erstellen?',
 };

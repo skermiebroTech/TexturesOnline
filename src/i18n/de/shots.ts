@@ -9,7 +9,7 @@ export const SHOTS = localShots({
   },
   editor: {
     alt: 'Der Textur-Editor mit der Ofenfront im 16×16-Pixel-Editor, orange Striche um die Feueröffnung, dieselbe Farbe auf dem 3D-Modell des Ofens in der Vorschau.',
-    caption: 'Die Ofenfront bemalen: Die 3D-Vorschau zeigt die Änderung am echten Blockmodell.',
+    caption: 'Die Ofenfront bemalen: Die 3D-Vorschau zeigt die Änderung am Modell des Ofens.',
   },
   effects: {
     alt: 'Der Tab „Effects“ mit dem Preset Autumn: Vorher-nachher-Streifen umgefärbter Texturen, Moosblöcke in der Blockliste in Orangebraun.',
@@ -45,7 +45,7 @@ export const SHOTS = localShots({
   },
   shaderIris: {
     alt: 'Der Shader-Ersteller für Iris und OptiFine bei Sonnenuntergang: warmes, flaches Licht und lange Schatten in der Vorschau, dazu Presets und ein Regler für die Sonnenstärke.',
-    caption: 'Ein Iris-/OptiFine-Shaderpaket mit echten Schatten in der Vorschau bei Sonnenuntergang.',
+    caption: 'Ein Iris-/OptiFine-Shaderpaket mit Sonnenschatten in der Vorschau bei Sonnenuntergang.',
   },
   vibrantVisuals: {
     alt: 'Der Shader-Ersteller für Bedrock Vibrant Visuals: helle Vorschau mit blauem Himmel, Presets, ein Regler für die Sonnenhelligkeit und Hinweise, dass keine Mods nötig sind.',

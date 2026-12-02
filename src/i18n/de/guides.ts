@@ -36,7 +36,6 @@ const PACKS = 'Ressourcenpakete …';
 const OPEN_FOLDER = 'Paketordner öffnen';
 
 export const GUIDES_INDEX: GuidesIndexText = {
-  eyebrow: 'Anleitungen',
   title: 'Anleitungen zu Minecraft Packs, Skins und Shadern',
   lead: 'Klare, geprüfte Antworten für Minecraft-Creator: wie du Texture Packs, Skins und Shader für Java und Bedrock erstellst und installierst, und welches Pack-Format jede Java-Version braucht.',
   more: ['Suchst du Schritt-für-Schritt-Installationsanleitungen für jede Plattform? Sieh dir die ', link('/help', 'Installationsanleitung & FAQ'), ' an.'],
@@ -121,7 +120,7 @@ const makeATexturePack: GuideText = {
       body: [
         p(MAKE_PACK_STEPS[1]),
         p(
-          'Jede Textur wird auf ihrem echten 3D-Modell gezeigt: Ein Ofen zeigt Vorderseite, Seiten und Oberseite, Treppen und Stufen ihre Form, Mobs ihre Körperteile. Male mit Stift, Füllen, Linie, Formen, Rauschen und Farbwähler, spiegle deine Striche und mach alles rückgängig. Die Kachelvorschau zeigt, wie sich ein Block auf dem Boden wiederholt, damit keine Kanten sichtbar sind.',
+          'Jede Textur wird auf ihrem 3D-Modell aus dem Spiel gezeigt: Ein Ofen zeigt Vorderseite, Seiten und Oberseite, Treppen und Stufen ihre Form, Mobs ihre Körperteile. Male mit Stift, Füllen, Linie, Formen, Rauschen und Farbwähler, spiegle deine Striche und mach alles rückgängig. Die Kachelvorschau zeigt, wie sich ein Block auf dem Boden wiederholt, damit keine Kanten sichtbar sind.',
         ),
         p(
           'Lieber den Block beim Malen sehen? Schalte den Editor auf ',
@@ -1217,7 +1216,7 @@ const shadersWithoutMods: GuideText = {
   intro: [
     p(
       strong('Ja, mit Einschränkungen.'),
-      ` Für einfache Shader-Effekte brauchst du weder OptiFine noch Iris noch eine andere Mod. Ab Java 1.17 kann ein ganz normales Ressourcenpaket einige von Minecrafts eigenen Shader-Dateien ersetzen – so bekommst du Color Grading, eine Vignette, anderen Nebel und in ${LATEST} auch Bloom, ohne etwas zu installieren. In Bedrock ist eigener Shader-Code nicht erlaubt, aber ein Vibrant-Visuals-Paket stimmt das eingebaute Licht, den Himmel, Nebel und Wasser ab. Echte Schatten und Spiegelungen brauchen in Java weiterhin Iris oder OptiFine.`,
+      ` Für einfache Shader-Effekte brauchst du weder OptiFine noch Iris noch eine andere Mod. Ab Java 1.17 kann ein ganz normales Ressourcenpaket einige von Minecrafts eigenen Shader-Dateien ersetzen – so bekommst du Color Grading, eine Vignette, anderen Nebel und in ${LATEST} auch Bloom, ohne etwas zu installieren. In Bedrock ist eigener Shader-Code nicht erlaubt, aber ein Vibrant-Visuals-Paket stimmt das eingebaute Licht, den Himmel, Nebel und Wasser ab. Sonnenschatten und Spiegelungen brauchen in Java weiterhin Iris oder OptiFine.`,
     ),
   ],
   howto: { name: 'Minecraft-Java-Shaderpaket ohne Mods erstellen', steps: VANILLA_SHADER_STEPS },
@@ -1235,7 +1234,7 @@ const shadersWithoutMods: GuideText = {
             ['Nebelweite und -farbe', 'Java 1.17 und neuer'],
             ['Bloom (Leuchten über den ganzen Bildschirm)', `Java ${LATEST} und neuer`],
             ['Wehende Pflanzen', 'nur 1.17 – 1.21.4 und 1.21.6 – 1.21.10'],
-            ['Echte Schatten, Spiegelungen, Lichtstrahlen', 'Ohne Iris oder OptiFine nicht möglich'],
+            ['Sonnenschatten, Spiegelungen, Lichtstrahlen', 'Ohne Iris oder OptiFine nicht möglich'],
           ],
         ),
         p(`Java ${LATEST} hat einen immer aktiven Vollbild-Effekt eingeführt, deshalb funktionieren dort Bloom und saubereres Color Grading. Versionen 1.16.5 und älter haben keine ersetzbaren Welt-Shader.`),
@@ -1264,7 +1263,7 @@ const shadersWithoutMods: GuideText = {
       title: 'Shader ohne OptiFine: nimm Iris',
       body: [
         p(
-          `Wenn „ohne Mods“ eigentlich „ohne OptiFine“ heißt, ist die Antwort Iris. Es lädt dieselben Shaderpakete (echte Sonnenschatten, wehende Blätter, spiegelndes Wasser, Lichtstrahlen), läuft zusammen mit der Performance-Mod Sodium und ist für Java 1.16.5 bis ${LATEST} verfügbar. Beim Schreiben dieser Anleitung reicht OptiFine bis 26.2.`,
+          `Wenn „ohne Mods“ eigentlich „ohne OptiFine“ heißt, ist die Antwort Iris. Es lädt dieselben Shaderpakete (Sonnenschatten, wehende Blätter, spiegelndes Wasser, Lichtstrahlen), läuft zusammen mit der Performance-Mod Sodium und ist für Java 1.16.5 bis ${LATEST} verfügbar. Beim Schreiben dieser Anleitung reicht OptiFine bis 26.2.`,
         ),
         steps([
           ['Lade den Iris-Installer von ', ext('https://www.irisshaders.dev/', 'irisshaders.dev'), ' herunter und starte ihn. Er installiert Iris und Sodium für die gewählte Version.'],
@@ -2573,7 +2572,7 @@ const pbrPack: GuideText = {
     {
       id: 'metal',
       q: 'Warum sollte Metall 0 oder 100 sein?',
-      a: [p('Echte Dinge sind Metall oder nicht, und labPBR wie Vibrant Visuals behandeln ein Pixel als das eine oder das andere. Werte dazwischen wirken grau und stumpf. Für glänzenden Stein erhöhst du den Glanz und lässt Metall auf 0.')],
+      a: [p('Ein Material ist Metall oder nicht, und labPBR wie Vibrant Visuals behandeln ein Pixel als das eine oder das andere. Werte dazwischen wirken grau und stumpf. Für glänzenden Stein erhöhst du den Glanz und lässt Metall auf 0.')],
     },
   ],
   ctaLabel: 'Texture Pack Maker öffnen',
@@ -3115,7 +3114,7 @@ const customTotem: GuideText = {
           'Das Pack ist für eine andere Java-Version: Vor 1.13 hat die Datei einen anderen Namen. Mach es noch mal für die Version, die du spielst.',
           ['Die Zip enthält einen Ordner statt der Dateien: ', code('pack.mcmeta'), ' oder ', code('manifest.json'), ' muss ganz oben in der Zip liegen.'],
         ]),
-        p(link('/guides/install-resource-packs', 'Ressourcenpakete installieren'), ' · ', link('/guides/texture-pack-not-working', 'Texture Pack funktioniert nicht: Lösungen')),
+        p(link('/guides/install-resource-packs', 'Ressourcenpakete installieren'), ', ', link('/guides/texture-pack-not-working', 'Texture Pack funktioniert nicht: Lösungen')),
       ],
     },
   ],

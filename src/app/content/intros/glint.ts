@@ -7,7 +7,6 @@ import type { ToolIntroBody } from '../tools';
 
 export const INTRO: ToolIntroBody = {
   base: 'textures',
-  eyebrow: 'Enchantment glint',
   heading: 'Custom Enchantment Glint Maker',
   appName: 'Minecraft Enchantment Glint Maker',
   lead: [

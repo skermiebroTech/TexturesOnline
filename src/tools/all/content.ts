@@ -86,7 +86,6 @@ interface Section {
 
 /** Every text on the page. */
 export interface AllText {
-  eyebrow: string;
   title: string;
   lead: string;
   /** Label of the jump links above the sections */
@@ -110,7 +109,7 @@ const SECTIONS: Section[] = [
       { id: 'skins', icon: 'human', to: '/skins' },
       { id: 'skinpack', icon: 'package', to: '/skin-pack-maker' },
       { id: 'cape', icon: 'bookmark', to: '/cape-maker' },
-      { id: 'shaders', icon: 'sparkles', to: '/shaders' },
+      { id: 'shaders', icon: 'sun', to: '/shaders' },
     ],
   },
   {
@@ -134,7 +133,7 @@ const SECTIONS: Section[] = [
       { id: 'gui', icon: 'layout', to: '/gui-maker' },
       { id: 'paintings', icon: 'image', to: '/painting-maker' },
       { id: 'discs', icon: 'music', to: '/music-disc-maker' },
-      { id: 'glint', icon: 'sparkles', to: '/enchantment-glint-maker' },
+      { id: 'glint', icon: 'diamond-gem', to: '/enchantment-glint-maker' },
       { id: 'pbr', icon: 'diamond-gem', to: '/guides/make-a-pbr-texture-pack' },
       { id: 'names', icon: 'label', to: '/guides/rename-items-texture-pack' },
       { id: 'openPack', icon: 'folder', to: '/guides/make-a-texture-pack' },
@@ -158,11 +157,11 @@ const SECTIONS: Section[] = [
   },
   {
     id: 'shaders',
-    icon: 'sparkles',
+    icon: 'sun',
     accent: 'accent-purple',
     cards: [
       { id: 'iris', icon: 'sun', to: '/help#iris' },
-      { id: 'vanilla', icon: 'sparkle', to: '/guides/make-shaders-without-mods' },
+      { id: 'vanilla', icon: 'sun', to: '/guides/make-shaders-without-mods' },
       { id: 'vibrant', icon: 'cloud-sun', to: '/guides/bedrock-vibrant-visuals-settings' },
       { id: 'presets', icon: 'sliders', to: '/shaders' },
       { id: 'packEditor', icon: 'code', to: '/shaders' },
@@ -196,7 +195,6 @@ const SECTIONS: Section[] = [
 const ORDER: AllSectionId[] = ['tools', 'textures', 'skins', 'shaders', 'site', 'guides', 'help'];
 
 export const ALL_EN: AllText = {
-  eyebrow: 'Everything',
   title: 'Everything on Texture Pack Maker',
   lead: 'Every tool, feature, guide and help page in one place. Pick a card to go straight to it. Everything is free and runs in your browser.',
   jumpLabel: 'Jump to',
@@ -226,7 +224,7 @@ export const ALL_EN: AllText = {
     swap: { title: 'Colour swap', desc: 'Replace a colour, similar colours or a whole shade ramp in a texture, the selection or every texture of the pack, with one undo.' },
     biomes: { title: 'Biome colours', desc: 'Edit the grass, leaf and leaf-litter colour maps with the biomes marked on them, and see grass and leaves in any biome.' },
     paint3d: { title: 'Paint in 3D', desc: 'Paint straight onto a block’s 3D model and watch every face it uses change at once.' },
-    mobs: { title: 'Mobs and entities', desc: 'Repaint mobs on their real 3D models, one body part at a time.' },
+    mobs: { title: 'Mobs and entities', desc: 'Repaint mobs on their 3D models, one body part at a time.' },
     gear: { title: 'Saddles, armour and trims', desc: 'See saddles, horse armour, armour sets and armour trims on the mob that wears them.' },
     effects: { title: 'One-click effects', desc: 'Restyle the whole pack at once: colour, contrast, outlines, pastel, retro and more.' },
     animation: { title: 'Animated textures', desc: 'Animate any block or item: paint frames with an onion skin, set the speed in ticks, import or save GIFs.' },
@@ -278,7 +276,7 @@ function card(c: Card, accent: string, t: AllText): ElNode {
     { class: ['guide-card', 'all-card', accent], ...attrs },
     el('span', { class: 'guide-card-icon' }, ic(c.icon)),
     el('span', { class: 'guide-card-text' }, el('h3', { class: 'guide-card-title' }, text.title), el('span', { class: 'guide-card-desc' }, text.desc)),
-    ic(c.external ? 'external-link' : 'arrow-right', { class: 'guide-card-go' }),
+    c.external ? ic('external-link', { class: 'guide-card-go' }) : null,
   );
 }
 
@@ -297,7 +295,7 @@ function section(id: AllSectionId, t: AllText, locale: Locale): ElNode {
       el('span', { class: 'all-section-icon' }, ic(SECTION_ICONS[id])),
       el('div', null, el('h2', { id: `${id}-title` }, s.title), el('p', { class: 'muted' }, s.lead)),
     ),
-    def ? el('div', { class: 'guide-grid' }, def.cards.map((c) => card(c, def.accent, t))) : guideCards(undefined, 'h3', 3, locale),
+    def ? el('div', { class: 'guide-grid' }, def.cards.map((c) => card(c, def.accent, t))) : guideCards(undefined, 'h3', locale),
   );
 }
 
@@ -312,7 +310,6 @@ export function allPage(locale: Locale = 'en'): ElNode {
     el(
       'header',
       { class: 'guide-hero' },
-      el('span', { class: 'eyebrow' }, ic('grid-2x2-2'), t.eyebrow),
       el('h1', { id: 'all-title', class: 'pixel-shadow' }, t.title),
       el('p', { class: 'lead' }, t.lead),
     ),

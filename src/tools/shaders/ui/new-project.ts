@@ -48,7 +48,7 @@ export function openNewProjectDialog(targetId: ShaderTarget, opts: { preset?: st
     { class: 'sh-new' },
     h('div', { class: 'sh-new-intro' }, h('span', { class: 'sh-new-icon' }, icon(target.icon)), h('p', { class: 'muted' }, target.tagline)),
     h('div', { class: 'sh-new-fields' }, nameField, versionHost),
-    h('div', { class: 'sh-new-head' }, h('h3', { class: 'section-title' }, icon('sparkles'), t.newPack.presets), h('span', { class: 'faint small' }, t.newPack.later)),
+    h('div', { class: 'sh-new-head' }, h('h3', { class: 'section-title' }, icon('sliders'), t.newPack.presets), h('span', { class: 'faint small' }, t.newPack.later)),
     presetsHost,
   );
 

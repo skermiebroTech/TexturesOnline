@@ -8,7 +8,6 @@ import type { ToolIntroBody } from '../tools';
 
 export const INTRO: ToolIntroBody = {
   base: 'skins',
-  eyebrow: 'Skin packs',
   heading: 'Minecraft Custom Skin Pack Maker',
   appName: 'Minecraft Skin Pack Maker',
   lead: [

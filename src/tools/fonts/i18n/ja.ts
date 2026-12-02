@@ -6,7 +6,6 @@ import type { FontsLanguage } from './load';
 const JA: FontsLanguage = {
   fonts: {
     hero: {
-      eyebrow: 'フォント作成',
       title: 'Minecraft フォント作成',
       lead: '自分だけのピクセルフォントを描くか、フォントファイルから作って、チャット・看板・本での見え方を確かめ、ゲームの文字を変えるリソースパックをダウンロードできます。Java版と統合版に対応し、すべてブラウザーの中で動きます。',
       yourGlyph: 'あなたの文字',
@@ -44,7 +43,7 @@ const JA: FontsLanguage = {
       deviceName: '端末のフォント：{name}',
       notFont: 'このファイルは、このブラウザーで読めるフォントではありません。',
       loading: 'フォントを読み込み中…',
-      loaded: '{name} · このツールで扱える {count} 文字',
+      loaded: '{name}、このツールで扱える {count} 文字',
       loadedNoCount: '{name}',
       pixelSize: 'サイズ',
       pixelSizeHint: 'グリフのピクセル単位でのフォントサイズ。ピクセルフォントは、作られたサイズでいちばんくっきりします。',
@@ -176,7 +175,7 @@ const JA: FontsLanguage = {
       projectsText: 'フォントのファイルを選んだパックに入れます（すでにフォントがあれば置き換えます）。パックは Texture Pack Maker で続けて編集できます。',
       projectsNone: 'このブラウザーには {edition} のテクスチャパックがまだありません。',
       newProject: 'このフォントで新しいテクスチャパック',
-      projectInfo: '{edition} · {when}に更新',
+      projectInfo: '{edition}、{when}に更新',
       saveFailed: 'テクスチャパックを保存できませんでした',
       replacedFont: 'パックの古いフォントを置き換えました。',
     },

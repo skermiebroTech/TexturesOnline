@@ -6,7 +6,6 @@ import { defineText } from '../../../i18n/editor-text';
 
 export const t = defineText('totem', {
   hero: {
-    eyebrow: 'Totem Maker',
     title: 'Custom Totem of Undying Maker',
     lead: 'Turn any Minecraft skin into a Totem of Undying that looks like the player, then download it as a resource pack for Java or Bedrock. Everything happens in your browser.',
     yourSkin: 'Your skin',

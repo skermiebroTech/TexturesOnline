@@ -24,7 +24,7 @@ import { markBackedUp, openerFor, projectsChanged, setPending } from './handoff'
 export type SaveRequest = { id: string; flush?: () => Promise<unknown> } | { tool: ProjectTool; item: ProjectItem };
 
 const ROUTE: Record<ItemType, string> = { texturepack: '/textures', skin: '/skins', skinpack: '/skin-pack-maker', shader: '/shaders', cape: '/cape-maker', font: '/font-maker' };
-const TYPE_ICON: Record<ItemType, IconName> = { texturepack: 'image', skin: 'human', skinpack: 'package', shader: 'sparkles', cape: 'bookmark', font: 'text-start-a' };
+const TYPE_ICON: Record<ItemType, IconName> = { texturepack: 'image', skin: 'human', skinpack: 'package', shader: 'sun', cape: 'bookmark', font: 'text-start-a' };
 const TYPE_ACCENT: Record<ItemType, string> = { texturepack: 'accent-green', skin: 'accent-blue', skinpack: 'accent-blue', shader: 'accent-purple', cape: 'accent-blue', font: 'accent-green' };
 const TYPE_ORDER: ItemType[] = ['texturepack', 'skin', 'skinpack', 'shader', 'cape', 'font'];
 
@@ -247,7 +247,7 @@ export function openRestoreDialog(archive: ProjectArchive): void {
     const box = h('input', { type: 'checkbox', class: 'pf-check', checked: true }) as HTMLInputElement;
     const note = h('span', { class: 'pf-row-note', hidden: true });
     const tag = h('span', { class: 'pf-row-tag', hidden: true }, badge(pf.restore.already, 'gold'));
-    const meta = [pf.types[item.type], item.updatedAt ? fmt(pf.restore.edited, { date: timeAgo(item.updatedAt) }) : ''].filter(Boolean).join(' · ');
+    const meta = [pf.types[item.type], item.updatedAt ? fmt(pf.restore.edited, { date: timeAgo(item.updatedAt) }) : ''].filter(Boolean).join(', ');
     const el = h(
       'label',
       { class: ['pf-row', TYPE_ACCENT[item.type]], dataset: { type: item.type, id: item.id } },

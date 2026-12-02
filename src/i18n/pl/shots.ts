@@ -10,7 +10,7 @@ export const SHOTS = localShots({
   },
   editor: {
     alt: 'Edytor tekstur z przodem pieca w edytorze pikseli 16×16, pomarańczowe kreski wokół paleniska i ten sam kolor na modelu 3D pieca w podglądzie.',
-    caption: 'Malowanie przodu pieca: podgląd 3D pokazuje zmianę na prawdziwym modelu bloku.',
+    caption: 'Malowanie przodu pieca: podgląd 3D pokazuje zmianę na modelu pieca.',
   },
   effects: {
     alt: 'Karta „Effects” z presetem Autumn: paski „przed i po” z przekolorowanymi teksturami, bloki mchu na liście bloków w pomarańczowo-brązowym kolorze.',
@@ -46,7 +46,7 @@ export const SHOTS = localShots({
   },
   shaderIris: {
     alt: 'Kreator shaderów dla Irisa i OptiFine o zachodzie słońca: ciepłe, niskie światło i długie cienie w podglądzie, presety i suwak siły słońca.',
-    caption: 'Paczka shaderów do Irisa i OptiFine z prawdziwymi cieniami w podglądzie o zachodzie słońca.',
+    caption: 'Paczka shaderów do Irisa i OptiFine z cieniami od słońca w podglądzie o zachodzie słońca.',
   },
   vibrantVisuals: {
     alt: 'Kreator shaderów dla Vibrant Visuals w Bedrocku: jasny podgląd z niebieskim niebem, presety, suwak jasności słońca i informacja, że mody nie są potrzebne.',

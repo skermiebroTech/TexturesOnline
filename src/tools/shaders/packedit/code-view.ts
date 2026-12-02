@@ -240,7 +240,7 @@ export function createCodeView(opts: {
     const line = (before.match(/\r\n|\r|\n/g)?.length ?? 0) + 1;
     const col = pos - Math.max(before.lastIndexOf('\n'), before.lastIndexOf('\r')) ;
     const parts = [fmt(pt.code.position, { line: String(line), column: String(col) }), fmt(pt.code.lines, { count: String(lineCount) }), ws.encodingOf(current) === 'latin1' ? 'ISO-8859-1' : 'UTF-8'];
-    status.replaceChildren(h('span', null, parts.join(' · ')), jsonStatusEl);
+    status.replaceChildren(h('span', null, parts.join(', ')), jsonStatusEl);
   }
   const jsonStatusEl = h('span', { class: 'pe-json-status' });
   area.addEventListener('keyup', caretStatus);

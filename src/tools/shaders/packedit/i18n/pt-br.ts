@@ -127,7 +127,7 @@ const PT_BR: PackEditLanguage = {
       jsonAt: '{message} (linha {line}, coluna {column})',
       matchOf: '{index} de {count}',
       noMatches: 'Nenhum resultado',
-      binary: '{size} · arquivo binário',
+      binary: '{size}, arquivo binário',
       noImage: 'Esta imagem não pode ser mostrada.',
       binaryText: 'Arquivo binário ({size}). Ele fica exatamente como está no pack.',
       reverted: '{file} revertido',

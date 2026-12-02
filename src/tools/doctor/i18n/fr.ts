@@ -7,7 +7,6 @@ import type { DoctorLanguage } from './load';
 const FR: DoctorLanguage = {
   doctor: {
     hero: {
-      eyebrow: 'Pack Doctor',
       title: 'Répare un {pack} Minecraft cassé',
       pack: 'pack de textures',
       lead: 'Dépose un pack qui ne marche pas. Pack Doctor trouve ce qui le casse, explique chaque problème, corrige ce qu’il peut corriger sans risque et te donne le pack réparé. Tout se passe dans ton navigateur : rien n’est envoyé.',
@@ -18,7 +17,7 @@ const FR: DoctorLanguage = {
       title: 'Ton pack',
       text: 'Le .zip, .mcpack ou .mcaddon qui ne marche pas, ou son dossier.',
       drop: 'Dépose ton pack ici ou clique pour parcourir',
-      dropHint: '.zip · .mcpack · .mcaddon · ou un dossier',
+      dropHint: '.zip, .mcpack, .mcaddon, ou un dossier',
       folder: 'Choisir un dossier',
       reading: 'Lecture du pack…',
       change: 'En vérifier un autre',
@@ -354,7 +353,7 @@ const FR: DoctorLanguage = {
       },
       'sound-format': {
         title: 'Des sons qui ne sont pas en Ogg Vorbis',
-        text: '{count, plural, one {# fichier son est} other {# fichiers son sont}} en MP3, WAV ou un autre format, parfois juste renommé en .ogg. Java ne joue que de vrais fichiers Ogg Vorbis.',
+        text: '{count, plural, one {# fichier son est} other {# fichiers son sont}} en MP3, WAV ou un autre format, parfois juste renommé en .ogg. Java ne joue que des fichiers Ogg Vorbis.',
         steps: 'Convertis-les en .ogg, par exemple avec l’éditeur de sons de l’Éditeur de packs de textures, qui importe de l’audio et enregistre en Ogg Vorbis.',
       },
       'overlay-missing': {
@@ -491,8 +490,8 @@ const FR: DoctorLanguage = {
       },
       'not-png': {
         title: 'Des images qui ne sont pas vraiment des PNG',
-        text: '{count, plural, one {# fichier est nommé} other {# fichiers sont nommés}} .png mais contiennent une image JPEG, WebP, GIF, BMP ou TGA. Le jeu n’y lit que de vrais fichiers PNG et affiche la texture manquante.',
-        fix: 'Les convertit en vrais PNG.',
+        text: '{count, plural, one {# fichier est nommé} other {# fichiers sont nommés}} .png mais contiennent une image JPEG, WebP, GIF, BMP ou TGA. Le jeu n’y lit que des fichiers PNG et affiche la texture manquante.',
+        fix: 'Les convertit en PNG.',
       },
       'wrong-image-type': {
         title: 'Des images dans un format que le jeu ne lit pas',
@@ -528,6 +527,6 @@ const FR: DoctorLanguage = {
 };
 
 /** Rightly the same as in English (the name of the tool; "texture" is a French word too). */
-export const SAME_AS_ENGLISH = ['doctor:hero.eyebrow', 'doctor:step1.textures'];
+export const SAME_AS_ENGLISH = ['doctor:step1.textures'];
 
 export default FR;

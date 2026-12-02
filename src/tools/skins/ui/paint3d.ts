@@ -200,7 +200,7 @@ export function createPaint3d(host: Paint3dHost): Paint3d {
     const info = PART_INFO[hit.part];
     hintDot.style.background = info.color;
     const name = hit.layer === 'outer' ? info.outerLabel : info.label;
-    hintText.textContent = reason ? reason : `${name} · ${FACE_LABELS[hit.face]} · ${hit.x}, ${hit.y}`;
+    hintText.textContent = reason ? reason : `${name}, ${FACE_LABELS[hit.face]}, ${hit.x}, ${hit.y}`;
   }
 
   // ---- painting ----

@@ -7,7 +7,6 @@ import type { ToolIntroBody } from '../tools';
 
 export const INTRO: ToolIntroBody = {
   base: 'skins',
-  eyebrow: 'Cape maker',
   heading: 'Minecraft Cape Maker',
   appName: 'Minecraft Cape Maker',
   lead: [

@@ -6,7 +6,6 @@ import { defineText } from '../../../i18n/editor-text';
 
 export const capeText = defineText('skins.cape', {
   hero: {
-    eyebrow: 'Cape maker',
     title: 'Make your own Minecraft cape',
     lead: 'Paint a cape and its elytra on the 64×32 cape texture while the 3D player wears it, then download the PNG or an elytra texture pack.',
   },
@@ -39,7 +38,7 @@ export const capeText = defineText('skins.cape', {
     fit: 'Fit to screen',
     unused: 'Unused area: the game never shows these pixels',
     /** Status line: "Cape outside · 4, 7" */
-    at: '{region} · {x}, {y}',
+    at: '{region}, {x}, {y}',
     hint: 'The outside of the cape is the big face on the left. The elytra uses the faces on the right.',
   },
   preview: {

@@ -503,7 +503,7 @@ export function openPoseStudio(opts: PoseStudioOptions): { close(): void } {
       ctx.fillRect(0, 0, w, hgt);
       return;
     }
-    // Studio: the editor's stage (grid lines and a soft glow in the tool colour).
+    // Studio: the editor's stage (grid lines on a flat ground).
     const css = getComputedStyle(stage);
     const v = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
     ctx.fillStyle = v('--bg-elev', '#12151c');
@@ -513,14 +513,6 @@ export function openPoseStudio(opts: PoseStudioOptions): { close(): void } {
     const line = Math.max(1, 2 * k);
     for (let x = 0; x < w; x += step) ctx.fillRect(Math.round(x), 0, Math.round(line), hgt);
     for (let y = 0; y < hgt; y += step) ctx.fillRect(0, Math.round(y), w, Math.round(line));
-    const cx = w / 2;
-    const cy = hgt * 0.42;
-    const r = Math.hypot(Math.max(cx, w - cx), Math.max(cy, hgt - cy));
-    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-    g.addColorStop(0, v('--tool-accent-soft', 'rgba(79,179,255,0.14)'));
-    g.addColorStop(0.68, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w, hgt);
   }
 
   // ---- dialog

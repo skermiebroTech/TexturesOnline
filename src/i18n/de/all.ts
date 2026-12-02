@@ -4,7 +4,6 @@ import { LATEST } from '../../app/content/facts';
 import type { AllText } from '../../tools/all/content';
 
 export const ALL: AllText = {
-  eyebrow: 'Alles',
   title: 'Alles auf Texture Pack Maker',
   lead: 'Jedes Tool, jede Funktion, jede Anleitung und jede Hilfeseite an einem Ort. Wähl eine Karte, um direkt dorthin zu springen. Alles ist kostenlos und läuft in deinem Browser.',
   jumpLabel: 'Springe zu',
@@ -34,7 +33,7 @@ export const ALL: AllText = {
     swap: { title: 'Farbe tauschen', desc: 'Ersetze eine Farbe, ähnliche Farben oder eine ganze Farbabstufung in einer Textur, der Auswahl oder allen Texturen des Packs, mit einem Rückgängig.' },
     biomes: { title: 'Biomfarben', desc: 'Bearbeite die Farbtabellen für Gras, Laub und trockenes Laub mit den Biomen darauf und sieh Gras und Laub in jedem Biom.' },
     paint3d: { title: 'In 3D malen', desc: 'Male direkt auf das 3D-Modell eines Blocks und sieh, wie sich jede Seite gleichzeitig ändert.' },
-    mobs: { title: 'Mobs und Kreaturen', desc: 'Male Mobs auf ihren echten 3D-Modellen neu, Körperteil für Körperteil.' },
+    mobs: { title: 'Mobs und Kreaturen', desc: 'Male Mobs auf ihren 3D-Modellen neu, Körperteil für Körperteil.' },
     gear: { title: 'Sättel, Rüstung und Verzierungen', desc: 'Sieh Sättel, Rossharnische, Rüstungssets und Rüstungsverzierungen an dem Mob, der sie trägt.' },
     effects: { title: 'Effekte per Klick', desc: 'Gestalte das ganze Pack auf einmal um: Farbe, Kontrast, Umrisse, Pastell, Retro und mehr.' },
     animation: { title: 'Animierte Texturen', desc: 'Animiere jeden Block und jedes Item: Bilder mit Zwiebelschicht malen, Tempo in Ticks einstellen, GIFs importieren oder speichern.' },

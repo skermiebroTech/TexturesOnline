@@ -9,7 +9,7 @@ export const SHOTS = localShots({
   },
   editor: {
     alt: 'El editor de texturas con el frente del horno abierto en el editor de píxeles de 16×16, trazos naranjas alrededor de la boca del fuego y la misma pintura en el modelo 3D del horno en la vista previa.',
-    caption: 'Pintando el frente del horno: la vista previa 3D muestra el cambio en el modelo real del bloque.',
+    caption: 'Pintando el frente del horno: la vista previa 3D muestra el cambio en el modelo del horno.',
   },
   effects: {
     alt: 'La pestaña «Effects» con el preset Autumn aplicado: tiras de antes y después de texturas recoloreadas y los bloques de musgo de la lista en tono marrón anaranjado.',
@@ -45,7 +45,7 @@ export const SHOTS = localShots({
   },
   shaderIris: {
     alt: 'El Shader Maker para Iris y OptiFine al atardecer: la vista previa muestra una luz cálida y baja y sombras largas, con presets y un control de intensidad del sol.',
-    caption: 'Un shader pack de Iris / OptiFine con sombras reales, visto al atardecer.',
+    caption: 'Un shader pack de Iris / OptiFine con sombras del sol, visto al atardecer.',
   },
   vibrantVisuals: {
     alt: 'El Shader Maker para Visuales vibrantes de Bedrock: una vista previa luminosa con cielo azul, presets, un control de brillo del sol y avisos de que no hacen falta mods.',

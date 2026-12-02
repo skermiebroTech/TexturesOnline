@@ -5,7 +5,6 @@ import { PUBLISHER, REPO_URL, SITE_NAME } from '../../app/site';
 import type { PrivacyText } from '../../tools/privacy/content';
 
 export const PRIVACY: PrivacyText = {
-  eyebrow: 'プライバシー',
   title: 'プライバシーポリシー',
   intro: `${SITE_NAME}は、あなたの作品が端末の外に出ないように作られています。アカウントも広告もトラッキングもありません。このページでは、それが実際にどういうことなのかを、ウェブサイトとインストールしたアプリの両方について説明します。`,
   updated: '最終更新日',

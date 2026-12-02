@@ -206,7 +206,7 @@ function packRow(opts: { name: string; model: SkinModel; image: ImageData | Blob
   const meta = h('span', { class: 'sk-pack-meta' }, armsLabel(opts.model));
   const draw = (img: ImageData) => {
     // 64x64 and HD 128x128 skins mix freely in one pack (each is its own texture).
-    if (isHdSkin(img)) meta.textContent = `${armsLabel(opts.model)} · ${t.pack.hd}`;
+    if (isHdSkin(img)) meta.textContent = `${armsLabel(opts.model)}, ${t.pack.hd}`;
     else if (img.width !== 64 || img.height !== 64) return;
     const c = h('canvas', { class: 'sk-figure', 'aria-hidden': 'true' });
     thumb.appendChild(c);
@@ -280,7 +280,6 @@ async function choosePackSkins(project: SkinProjectData, img: ImageData): Promis
     { type: 'button', class: 'sk-totem-link sk-pack-handoff' },
     h('span', { class: 'sk-import-icon' }, icon('package')),
     h('span', { class: 'sk-totem-text' }, h('strong', null, packText.handoff.title), h('span', { class: 'faint small' }, packText.handoff.text)),
-    icon('arrow-right'),
   );
   handoff.addEventListener('click', () =>
     void (async () => {
@@ -438,7 +437,7 @@ export async function exportSkin(kind: ExportKind, project: SkinProjectData, img
         { class: 'sk-export-file' },
         h('span', { class: 'sk-export-ok' }, icon('check'), t.done.started),
         h('code', { class: 'sk-export-name' }, res.filename),
-        h('span', { class: 'muted small sk-export-meta' }, [info.edition === 'Java' ? t.done.javaEdition : t.done.bedrockEdition, skinCount > 1 ? null : armsLabel(project.model), res.meta].filter(Boolean).join(' · ')),
+        h('span', { class: 'muted small sk-export-meta' }, [info.edition === 'Java' ? t.done.javaEdition : t.done.bedrockEdition, skinCount > 1 ? null : armsLabel(project.model), res.meta].filter(Boolean).join(', ')),
         h('div', { class: 'row', style: { '--gap': '8px', marginTop: '8px' } }, again),
       ),
     ),
@@ -473,7 +472,7 @@ export function openPackReady(opts: { res: ExportResult; packName: string; skinN
         { class: 'sk-export-file' },
         h('span', { class: 'sk-export-ok' }, icon('check'), t.done.started),
         h('code', { class: 'sk-export-name' }, res.filename),
-        h('span', { class: 'muted small sk-export-meta' }, [t.done.bedrockEdition, res.meta].filter(Boolean).join(' · ')),
+        h('span', { class: 'muted small sk-export-meta' }, [t.done.bedrockEdition, res.meta].filter(Boolean).join(', ')),
         h('div', { class: 'row', style: { '--gap': '8px', marginTop: '8px' } }, again),
       ),
     ),

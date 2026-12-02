@@ -5,7 +5,6 @@ import type { SkinsLanguage } from './load';
 const ES: SkinsLanguage = {
   skins: {
     hero: {
-      eyebrow: 'Editor de skins',
       title: 'Diseña tu propia skin',
       lead: 'Pinta en la plantilla de la skin o directamente sobre el modelo 3D y mira cómo tu personaje cobra vida. Cuando termines, expórtala para Java o Bedrock.',
     },
@@ -15,8 +14,8 @@ const ES: SkinsLanguage = {
     pick: {
       armStyle: 'Brazos',
       armStyleLabel: 'Tipo de brazos para las skins nuevas',
-      classic: 'Clásico · 4px',
-      slim: 'Delgado · 3px',
+      classic: 'Clásico (4px)',
+      slim: 'Delgado (3px)',
       size: 'Tamaño',
       sizeLabel: 'Tamaño de las skins nuevas',
       hd: 'HD 128×128',
@@ -387,8 +386,8 @@ const ES: SkinsLanguage = {
       layer: 'Capa',
       tool: 'Herramienta',
       brush: 'Pincel',
-      touchHint: 'Un dedo pinta · dos dedos giran',
-      mouseHint: 'Arrastra para pintar · botón derecho gira',
+      touchHint: 'Un dedo pinta, dos dedos giran',
+      mouseHint: 'Arrastra para pintar, botón derecho gira',
       shapesOnTemplate: 'Las formas y selecciones funcionan en la plantilla. Sobre el modelo pintas con el lápiz.',
     },
     preview: {
@@ -588,7 +587,7 @@ const ES: SkinsLanguage = {
     noCape: 'Aún no hay capa: {link} para hacer una y aparecerá aquí.',
     capeMaker: 'abre el creador de capas',
     pictureSize: 'Tamaño de la imagen',
-    sizeOption: '{scale}× · {width} × {height}',
+    sizeOption: '{scale}×, {width} × {height}',
     save: 'Guardar imagen',
     saved: 'Se guardó {file}',
     failed: 'No se pudo crear la imagen.',
@@ -597,7 +596,6 @@ const ES: SkinsLanguage = {
   },
   'skins.cape': {
     hero: {
-      eyebrow: 'Creador de capas',
       title: 'Haz tu propia capa de Minecraft',
       lead: 'Pinta una capa y sus élitros en la textura de capa de 64×32 mientras el jugador 3D la lleva puesta, y luego descarga el PNG o un texture pack de élitros.',
     },
@@ -627,7 +625,7 @@ const ES: SkinsLanguage = {
       grid: 'Cuadrícula de píxeles',
       fit: 'Ajustar a la pantalla',
       unused: 'Zona sin usar: el juego nunca muestra estos píxeles',
-      at: '{region} · {x}, {y}',
+      at: '{region}, {x}, {y}',
       hint: 'La parte de fuera de la capa es la cara grande de la izquierda. Los élitros usan las caras de la derecha.',
     },
     preview: {
@@ -715,7 +713,6 @@ const ES: SkinsLanguage = {
   },
   'skins.pack': {
     hero: {
-      eyebrow: 'Creador de packs de skins',
       title: 'Crea tu propio pack de skins',
       lead: 'Junta tus skins en un solo .mcpack de Bedrock: añade skins guardadas, PNG, skins de inicio o la skin de un jugador, ponle a cada una su nombre y su tipo de brazos, y descarga el pack. También puedes abrir un pack de skins que ya tengas y cambiarlo.',
     },
@@ -749,7 +746,7 @@ const ES: SkinsLanguage = {
       starters: 'Skins de inicio',
       username: 'Skin de un jugador',
       drop: 'Suelta PNG de skins o un .mcpack',
-      dropHint: 'Skins de 64×64 o HD de 128×128; las antiguas de 64×32 se convierten. Varias a la vez.',
+      dropHint: 'Skins de 64×64 o HD de 128×128; las antiguas de 64×32 se convierten. Puedes añadir varias a la vez.',
       added: '{count, plural, one {Se añadió # skin} other {Se añadieron # skins}}',
       failed: '{name}: {error}',
       uploadedName: 'Skin',
@@ -795,7 +792,7 @@ const ES: SkinsLanguage = {
       title: 'Tus packs de skins',
       text: 'Guardados en este navegador. Descarga un pack o guárdalo como archivo de proyecto para tener una copia.',
       current: 'Abierto',
-      meta: '{count, plural, one {# skin} other {# skins}} · {when}',
+      meta: '{count, plural, one {# skin} other {# skins}}, {when}',
       newPack: 'Nuevo pack de skins',
       open: 'Abrir un pack de skins',
       openHint: 'Cambia un pack de skins que ya tengas: abre su .mcpack o .zip.',

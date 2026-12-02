@@ -78,7 +78,7 @@ export const poseText = defineText('skins.pose', {
   capeMaker: 'open the cape maker',
   pictureSize: 'Picture size',
   /** Size choice, e.g. "2× · 1280 × 960" */
-  sizeOption: '{scale}× · {width} × {height}',
+  sizeOption: '{scale}×, {width} × {height}',
   save: 'Save picture',
   saved: 'Saved {file}',
   failed: 'Could not make the picture.',

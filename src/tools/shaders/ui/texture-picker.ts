@@ -537,7 +537,7 @@ export function createTexturePicker(opts: TexturePickerOptions): TexturePicker {
             checked: pref.kind === 'project' && pref.projectId === p.id,
             art: projectArt(p),
             title: p.name || T().untitled,
-            sub: bits.join(' · '),
+            sub: bits.join(', '),
             onClick: () => choose({ kind: 'project', projectId: p.id, name: p.name, ...(pref.imported ? { imported: pref.imported } : {}) }),
           }),
         );

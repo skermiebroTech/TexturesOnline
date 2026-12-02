@@ -5,7 +5,6 @@ import type { ConvertLanguage } from './load';
 const PL: ConvertLanguage = {
   convert: {
     hero: {
-      eyebrow: 'Konwerter paczek tekstur',
       title: 'Konwertuj paczki tekstur między {java} a {bedrock}',
       lead: 'Zamień paczkę z Javy na .mcpack do Bedrocka, paczkę z Bedrocka na .zip do Javy albo zaktualizuj starą paczkę z Javy do wersji, w którą grasz. Wszystko zostaje w twojej przeglądarce.',
     },
@@ -13,7 +12,7 @@ const PL: ConvertLanguage = {
       title: 'Wybierz paczkę',
       text: '.zip z Javy, .mcpack z Bedrocka albo tekstury PNG nazwane tak jak w grze.',
       drop: 'Upuść tu paczkę albo kliknij, żeby wybrać',
-      dropHint: '.zip do Javy · .mcpack lub .mcaddon do Bedrocka · albo tekstury PNG',
+      dropHint: '.zip do Javy, .mcpack lub .mcaddon do Bedrocka, albo tekstury PNG',
       reading: 'Odczytywanie paczki…',
       untitled: 'Paczka bez nazwy',
       pngTextures: 'Tekstury PNG',
@@ -62,7 +61,7 @@ const PL: ConvertLanguage = {
       allConverted: '{count, plural, one {Gotowe: # tekstura} few {Gotowe: wszystkie # tekstury} many {Gotowe: wszystkie # tekstur} other {Gotowe: wszystkie # tekstury}}',
       someConverted: 'Gotowe: {done} z {total, plural, one {# tekstury} few {# tekstur} many {# tekstur} other {# tekstury}}',
       noTextures: 'Paczka nie ma tekstur do konwersji',
-      saved: 'Zapisano jako „{name}” w twoich paczkach tekstur · {file}',
+      saved: 'Zapisano jako „{name}” w twoich paczkach tekstur, {file}',
       statConverted: 'przekonwertowane',
       statSkipped: 'pominięte',
       statKept: 'zachowane jako własne',

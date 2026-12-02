@@ -37,7 +37,6 @@
   border-radius: var(--r-md);
   overflow: hidden;
   background:
-    radial-gradient(240px 170px at 50% 55%, var(--tool-accent-soft), transparent 70%),
     linear-gradient(var(--grid-line) 2px, transparent 2px) 0 0 / 16px 16px,
     linear-gradient(90deg, var(--grid-line) 2px, transparent 2px) 0 0 / 16px 16px,
     var(--bg-elev);
@@ -46,7 +45,6 @@
 }
 .pbr-hero.is-night {
   background:
-    radial-gradient(240px 170px at 50% 55%, rgba(80, 110, 200, 0.16), transparent 70%),
     linear-gradient(rgba(255, 255, 255, 0.04) 2px, transparent 2px) 0 0 / 16px 16px,
     linear-gradient(90deg, rgba(255, 255, 255, 0.04) 2px, transparent 2px) 0 0 / 16px 16px,
     #0b0f1a;

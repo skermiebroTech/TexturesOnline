@@ -195,7 +195,7 @@ export const HELP: HelpText = {
         tabbed(
           'iris',
           [
-            { value: 'iris', label: 'Iris (recommandé)', icon: 'sparkles', content: [steps(IRIS_STEPS)] },
+            { value: 'iris', label: 'Iris (recommandé)', icon: 'gpu', content: [steps(IRIS_STEPS)] },
             {
               value: 'optifine',
               label: 'OptiFine',
@@ -338,7 +338,7 @@ export const HELP: HelpText = {
         p(
           'Oui. Choisis ',
           strong('Mobs'),
-          ' dans la liste des textures (Blocs · Objets · Mobs · Tout), ou ouvre n’importe quelle texture du dossier entity. La créature apparaît en 3D et se peint comme un bloc. Utilise les choix à côté (variante, âge, couleur de la laine, métier, etc.) pour atteindre chaque texture qu’elle utilise ; les couches comme la laine du mouton, les yeux lumineux et les vêtements des villageois se peignent sur leurs propres textures. Dans la liste Parts, clique sur une partie pour la masquer et peindre ce qu’elle cache, double-clique pour n’afficher que cette partie, et utilise Tout afficher pour tout faire revenir. Les créatures Bedrock utilisent les modèles de Bedrock, et les masques de teinte cachés dans leurs pixels transparents sont gardés.',
+          ' dans la liste des textures (Blocs / Objets / Mobs / Tout), ou ouvre n’importe quelle texture du dossier entity. La créature apparaît en 3D et se peint comme un bloc. Utilise les choix à côté (variante, âge, couleur de la laine, métier, etc.) pour atteindre chaque texture qu’elle utilise ; les couches comme la laine du mouton, les yeux lumineux et les vêtements des villageois se peignent sur leurs propres textures. Dans la liste Parts, clique sur une partie pour la masquer et peindre ce qu’elle cache, double-clique pour n’afficher que cette partie, et utilise Tout afficher pour tout faire revenir. Les créatures Bedrock utilisent les modèles de Bedrock, et les masques de teinte cachés dans leurs pixels transparents sont gardés.',
         ),
       ],
     },
@@ -430,7 +430,7 @@ export const HELP: HelpText = {
       q: 'Je peux changer les sons dans mon pack ?',
       a: [
         p(
-          'Oui. Dans l’éditeur de packs de textures, appuie sur la note de musique au bout de l’interrupteur Blocs · Objets · Mobs · Tout. Trouve un son par son nom ou sa catégorie et appuie sur lecture pour l’écouter. Ouvre-le, puis ',
+          'Oui. Dans l’éditeur de packs de textures, appuie sur la note de musique au bout de l’interrupteur Blocs / Objets / Mobs / Tout. Trouve un son par son nom ou sa catégorie et appuie sur lecture pour l’écouter. Ouvre-le, puis ',
           strong('Remplacer'),
           ' un fichier par ton propre audio (MP3, WAV, OGG, M4A et d’autres) ou enregistre-en un avec ton micro. Fais glisser les poignées sur la forme d’onde pour le couper, règle le volume ou appuie sur ',
           strong('Normaliser'),
@@ -591,7 +591,7 @@ export const HELP: HelpText = {
       q: 'Je peux faire des shaders sans mods ?',
       a: [
         p(
-          `Oui. Sur Java 1.17 et plus récent, un pack de ressources peut changer les shaders de Minecraft lui-même (couleurs, vignette, brouillard, et bloom en ${LATEST}). Sur Bedrock, un pack Graphismes éclatants change la lumière, le ciel, le brouillard et l’eau intégrés. Les vraies ombres et les reflets sur Java ont toujours besoin d’Iris ou d’OptiFine. `,
+          `Oui. Sur Java 1.17 et plus récent, un pack de ressources peut changer les shaders de Minecraft lui-même (couleurs, vignette, brouillard, et bloom en ${LATEST}). Sur Bedrock, un pack Graphismes éclatants change la lumière, le ciel, le brouillard et l’eau intégrés. Les ombres du soleil et les reflets sur Java ont toujours besoin d’Iris ou d’OptiFine. `,
           link('/guides/make-shaders-without-mods', 'Comment ça marche'),
           '.',
         ),
@@ -629,7 +629,6 @@ export const HELP: HelpText = {
     allGuides: 'Tous les guides',
   },
   bothEditions: 'Java et Bedrock',
-  eyebrow: 'Guide d’installation et aide',
   title: 'Comment installer des packs de textures, des skins et des shaders',
   lead: 'Fais entrer tes créations dans Minecraft : des guides pas à pas pour Java et Bedrock sur PC, Mac, téléphones et consoles, et des réponses aux questions courantes.',
   faqTitle: 'Questions fréquentes',

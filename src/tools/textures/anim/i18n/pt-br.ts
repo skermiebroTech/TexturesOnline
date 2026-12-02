@@ -25,7 +25,7 @@ const PT_BR: AnimLanguage = {
       timing: 'Tempos',
       timingHint: 'Velocidade, tempo de cada quadro e mesclagem',
       more: 'Ações do quadro',
-      frameDrag: 'Quadro {n} · arraste para mover',
+      frameDrag: 'Quadro {n}, arraste para mover',
       ownTime: '{ticks, plural, one {# tick} other {# ticks}}',
     },
     actions: {
@@ -85,7 +85,7 @@ const PT_BR: AnimLanguage = {
       dropTouch: 'Toque para escolher um GIF, uma folha de sprites ou várias imagens',
       dropHint: 'GIF, PNG, JPG ou WebP. Os quadros são ajustados para {size} px, nítidos.',
       reading: 'Lendo…',
-      found: '{count, plural, one {# quadro} other {# quadros}} · {seconds} s',
+      found: '{count, plural, one {# quadro} other {# quadros}}, {seconds} s',
       count: '{count, plural, one {# quadro} other {# quadros}}',
       more: '+{count}',
       where: 'Quadros',

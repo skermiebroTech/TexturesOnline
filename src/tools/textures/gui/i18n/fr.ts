@@ -123,7 +123,7 @@ const FR: GuiLanguage = {
       scale: 'Taille de l’interface {scale}',
       hint: 'Clique sur une partie pour la peindre.',
       hintTouch: 'Touche une partie pour la peindre.',
-      hitTip: '{name} · {file}',
+      hitTip: '{name}, {file}',
       paused: 'Les animations sont en pause parce que ton appareil demande moins de mouvement.',
       panoramaMissing: 'Le panorama de cette version n’a pas pu être téléchargé, il s’affiche donc en sombre. Il se charge dès que tu es en ligne.',
     },

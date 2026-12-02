@@ -5,9 +5,7 @@ import type { ShadersLanguage } from './load';
 const JA: ShadersLanguage = {
   shaders: {
     hero: {
-      eyebrow: 'シェーダー作成ツール',
-      title: 'Minecraftをまったく新しい{look}に',
-      look: '見た目',
+      title: 'Minecraftのシェーダーを作る',
       lead: '遊ぶ環境を選び、プリセットを選んで、いくつかのスライダーを動かし、ライブプレビューで確認します。あとはそのままゲームに入れられるパックを書き出すだけです。',
     },
     chooser: {
@@ -25,10 +23,9 @@ const JA: ShadersLanguage = {
       installGuide: '導入ガイド',
     },
     recent: {
-      eyebrow: 'シェーダーのプロジェクト',
       title: '続きから作る',
       edited: '{when}に編集',
-      files: '{count}ファイル · {when}',
+      files: '{count}ファイル、{when}',
       imported: 'インポート',
       more: '{name}のその他の操作',
       open: '開く',
@@ -81,7 +78,6 @@ const JA: ShadersLanguage = {
       vanillaSub: 'シェーダーファイルを編集',
       bedrockKind: '統合版のパック（.mcpack）',
       bedrockSub: 'JSONの設定を編集',
-      eyebrow: 'パックをもう持っていますか？',
       title: 'シェーダーパックを開く',
       text: 'ダウンロードしたパックや、ここで前に作ったパックを編集できます。シェーダー作成ツールで書き出したパックは、すべての設定つきで開きます。',
       license: 'ほかの人が作ったパックには独自のライセンスがあります。ライセンスで共有が許可されていない限り、編集したコピーは自分だけで使ってください。',
@@ -92,10 +88,10 @@ const JA: ShadersLanguage = {
       iris: {
         name: 'Iris / OptiFineシェーダーパック',
         shortName: 'Iris / OptiFine',
-        tagline: '本格的なシェーダーの見た目：本物の影、揺れる植物、輝く水、ブルーム、光の筋。',
+        tagline: '本格的なシェーダーの見た目：太陽の影、揺れる植物、輝く水、ブルーム、光の筋。',
         bestFor: 'IrisかOptiFineのMODを使っている（または入れられる）Java版のプレイヤー向け。',
         gets: {
-          shadows: '太陽と月による本物の影',
+          shadows: '太陽と月が落とす影',
           waving: '揺れる葉、草、作物',
           water: '波打ち、映り込む水',
           bloom: 'ブルーム、光の筋、カラーグレーディング',
@@ -128,7 +124,7 @@ const JA: ShadersLanguage = {
         },
         limits: {
           version: '1つのバージョン専用：自分のバージョンを選びます（標準は26.3）',
-          shadows: '本物の影や映り込みはありません（Irisが必要です）',
+          shadows: '太陽の影や映り込みはありません（Irisが必要です）',
           min: 'Java版1.17以降が必要',
         },
         install: {

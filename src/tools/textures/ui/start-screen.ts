@@ -24,7 +24,7 @@ import { applyEffects, getPreset } from '../effects';
 import { renderIsoCube } from '../iso-cube';
 import { firstSquare } from './meta';
 import { paintCanvas } from './thumbs';
-import { fmt, fmtNodes } from '../../../i18n/editor-text';
+import { fmt } from '../../../i18n/editor-text';
 import { kit } from '../../../ui/i18n/kit';
 import { t } from '../i18n/start';
 import { byPointer } from './media';
@@ -42,7 +42,6 @@ const FOCUS_PAGES: Record<string, TextureFocus> = {
   '/music-disc-maker': 'disc',
   '/enchantment-glint-maker': 'glint',
 };
-const FOCUS_ICONS = { painting: 'image', gui: 'layout', disc: 'music', glint: 'sparkles' } as const;
 
 /** "Java 1.21.11", "Bedrock latest", "Bedrock 1.21.50" (also the editor's badge and export summary) */
 export function versionLabel(p: { edition: Edition; version: string }): string {
@@ -285,7 +284,7 @@ export function renderStartScreen(root: HTMLElement, ctx: RouteContext): () => v
   };
 
   const descField = textInput({ label: t.create.description, value: '', placeholder: t.create.descriptionPlaceholder, multiline: true, maxLength: 200, onInput: (v) => (description = v) });
-  const createBtn = button({ label: ft?.button ?? t.create.button, icon: 'arrow-right', variant: 'primary', size: 'lg', class: 'tx-create-btn', onClick: () => void create() });
+  const createBtn = button({ label: ft?.button ?? t.create.button, icon: 'plus', variant: 'primary', size: 'lg', class: 'tx-create-btn', onClick: () => void create() });
 
   async function create() {
     if (createBtn.disabled) return;
@@ -349,14 +348,12 @@ export function renderStartScreen(root: HTMLElement, ctx: RouteContext): () => v
       { class: 'tx-convert-link', href: routeHref('/texture-pack-converter') },
       h('span', { class: 'tx-convert-icon' }, icon('repeat')),
       h('span', { class: 'tx-convert-text' }, h('strong', null, t.open.convert), h('span', { class: 'faint small' }, t.open.convertHint)),
-      icon('arrow-right'),
     ),
     h(
       'a',
       { class: 'tx-convert-link tx-merge-link', href: routeHref('/merge-texture-packs') },
       h('span', { class: 'tx-convert-icon' }, icon('git-merge')),
       h('span', { class: 'tx-convert-text' }, h('strong', null, t.open.merge), h('span', { class: 'faint small' }, t.open.mergeHint)),
-      icon('arrow-right'),
     ),
   );
 
@@ -406,10 +403,10 @@ export function renderStartScreen(root: HTMLElement, ctx: RouteContext): () => v
     'ol',
     { class: 'tx-howto' },
     [
-      ['image', t.howto.pick, t.howto.pickText],
-      ['brush', t.howto.paint, t.howto.paintText],
-      ['download', t.howto.export, t.howto.exportText],
-    ].map(([ic, title, d], i) => h('li', null, h('span', { class: 'tx-howto-n' }, String(i + 1)), h('span', { class: 'tx-howto-icon' }, icon(ic as 'image')), h('span', { class: 'tx-howto-text' }, h('strong', null, title), h('span', { class: 'faint small' }, d)))),
+      [t.howto.pick, t.howto.pickText],
+      [t.howto.paint, t.howto.paintText],
+      [t.howto.export, t.howto.exportText],
+    ].map(([title, d]) => h('li', null, h('span', { class: 'tx-howto-text' }, h('strong', null, title), h('span', { class: 'faint small' }, d)))),
   );
 
   // ---------------------------------------------------------------- recent
@@ -486,7 +483,7 @@ export function renderStartScreen(root: HTMLElement, ctx: RouteContext): () => v
               { class: 'tx-rc-info' },
               h('span', { class: 'tx-rc-name truncate' }, plainText(p.name) || t.recent.untitled),
               h('span', { class: 'tx-rc-badges' }, badge(versionLabel(p), p.edition === 'java' ? 'green' : 'blue'), p.resolution > 16 ? badge(`${p.resolution}×`, 'gray') : null),
-              h('span', { class: 'tx-rc-meta faint small truncate' }, `${fmt(t.recent.edited, { count: edited })}${fx ? ` · ${fmt(t.recent.effects, { count: fx })}` : ''}`),
+              h('span', { class: 'tx-rc-meta faint small truncate' }, `${fmt(t.recent.edited, { count: edited })}${fx ? `, ${fmt(t.recent.effects, { count: fx })}` : ''}`),
               h('span', { class: 'tx-rc-time faint small' }, fmt(t.recent.editedAgo, { time: timeAgo(p.updatedAt || p.createdAt) })),
             ),
           ),
@@ -566,15 +563,13 @@ export function renderStartScreen(root: HTMLElement, ctx: RouteContext): () => v
       h(
         'div',
         { class: 'tx-hero-text' },
-        h('span', { class: 'eyebrow' }, icon(focus ? FOCUS_ICONS[focus] : 'image'), ft?.eyebrow ?? t.hero.eyebrow),
-        h('h1', { class: 'pixel-shadow' }, ft ? ft.title : fmtNodes(t.hero.title, { your: h('span', { class: 'accent' }, t.hero.your) })),
+        h('h1', { class: 'pixel-shadow' }, ft ? ft.title : t.hero.title),
         h('p', { class: 'lead' }, ft?.lead ?? t.hero.lead),
         h(
           'a',
           { class: 'tx-hero-convert', href: routeHref('/texture-pack-converter') },
           icon('repeat'),
           h('span', null, t.hero.otherEdition, h('strong', null, t.hero.convertIt)),
-          icon('arrow-right'),
         ),
       ),
       hero.el,

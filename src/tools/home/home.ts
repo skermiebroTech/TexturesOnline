@@ -51,7 +51,6 @@ function startDialog(locale: Locale): void {
       { class: ['start-option', t.accent], href: href(`/${t.key}`) },
       h('span', { class: 'start-option-icon' }, icon(t.icon)),
       h('span', { class: 'start-option-text' }, h('span', { class: 'start-option-title' }, t.title), h('span', { class: 'start-option-blurb' }, t.blurb)),
-      icon('chevron-right', { class: 'start-option-go' }),
     ),
   );
   // (shown after the tap's own paint, see afterPaint)
@@ -69,13 +68,13 @@ const KIND_INFO: Record<Project['kind'], { label: string; icon: IconName; accent
   texturepack: { label: 'Texture pack', icon: 'image', accent: 'accent-green', path: (id) => `/textures/${encodeURIComponent(id)}` },
   skin: { label: 'Skin', icon: 'human', accent: 'accent-blue', path: (id) => `/skins/${encodeURIComponent(id)}` },
   skinpack: { label: 'Skin pack', icon: 'package', accent: 'accent-blue', path: (id) => `/skin-pack-maker?pack=${encodeURIComponent(id)}` },
-  shader: { label: 'Shader', icon: 'sparkles', accent: 'accent-purple', path: (id) => `/shaders/${encodeURIComponent(id)}` },
+  shader: { label: 'Shader', icon: 'sun', accent: 'accent-purple', path: (id) => `/shaders/${encodeURIComponent(id)}` },
 };
 
 function projectMeta(p: Project): string {
   if (p.kind === 'texturepack') return `${p.edition === 'java' ? 'Java' : 'Bedrock'} ${p.version === 'latest' ? 'latest' : p.version}`;
   if (p.kind === 'skin') return p.model === 'slim' ? 'Slim arms' : 'Classic arms';
-  if (p.kind === 'skinpack') return `Bedrock · ${p.skins?.length ?? 0} ${p.skins?.length === 1 ? 'skin' : 'skins'}`;
+  if (p.kind === 'skinpack') return `Bedrock, ${p.skins?.length ?? 0} ${p.skins?.length === 1 ? 'skin' : 'skins'}`;
   const target = p.target === 'iris' ? 'Iris / OptiFine' : p.target === 'java-vanilla' ? `Vanilla ${p.version}` : 'Vibrant Visuals';
   return target;
 }
@@ -156,7 +155,7 @@ function recentSection(t: UiText['recent']): { el: HTMLElement; destroy(): void 
     h(
       'div',
       { class: 'recent-head' },
-      h('div', { class: 'stack', style: { '--gap': '8px' } }, h('span', { class: 'eyebrow' }, icon('clock'), t.eyebrow), h('h2', { id: 'recent-title' }, t.title)),
+      h('h2', { id: 'recent-title' }, t.title),
       moreBtn,
     ),
     reminder,
@@ -212,7 +211,7 @@ function recentSection(t: UiText['recent']): { el: HTMLElement; destroy(): void 
               'span',
               { class: 'recent-info' },
               h('span', { class: 'recent-name truncate' }, p.name || 'Untitled'),
-              h('span', { class: 'recent-meta truncate', title: `${info.label} · ${projectMeta(p)}` }, h('span', { class: 'recent-kind' }, info.label), ` · ${projectMeta(p)}`),
+              h('span', { class: 'recent-meta truncate', title: `${info.label}: ${projectMeta(p)}` }, h('span', { class: 'recent-kind' }, info.label), `: ${projectMeta(p)}`),
               h('span', { class: 'recent-time faint small' }, `Edited ${timeAgo(p.updatedAt || p.createdAt)}`),
             ),
           ),

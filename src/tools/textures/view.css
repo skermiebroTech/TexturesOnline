@@ -249,15 +249,6 @@
   outline: none;
   box-shadow: inset 0 0 0 2px var(--tool-accent), var(--focus-ring);
 }
-.tx-convert-link > .icon {
-  flex: none;
-  color: var(--text-3);
-  transition: transform var(--dur-1) var(--ease);
-}
-.tx-convert-link:hover > .icon {
-  transform: translateX(3px);
-  color: var(--tool-accent);
-}
 .tx-convert-link + .tx-convert-link {
   margin-top: -12px;
 }
@@ -273,21 +264,15 @@
   flex: 1;
   min-width: 0;
 }
-/* Converter link under the start screen's lead */
+/* Converter link under the start screen's lead: a plain line of text */
 .tx-hero-convert {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   align-self: flex-start;
   max-width: 100%;
-  margin-top: 4px;
-  padding: 8px 14px;
-  border-radius: var(--r-pill, 999px);
-  background: color-mix(in srgb, var(--tool-accent) 10%, var(--surface));
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--tool-accent) 35%, var(--border));
   color: var(--text-2);
   text-decoration: none;
-  transition: background var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease);
 }
 .tx-hero-convert strong {
   color: var(--tool-accent);
@@ -295,49 +280,30 @@
 .tx-hero-convert > .icon {
   flex: none;
   color: var(--tool-accent);
-  transition: transform var(--dur-1) var(--ease);
 }
 .tx-hero-convert:hover {
-  background: color-mix(in srgb, var(--tool-accent) 16%, var(--surface));
   color: var(--text);
 }
-.tx-hero-convert:hover > .icon:last-child {
-  transform: translateX(3px);
-}
-.tx-hero-convert:focus-visible {
-  outline: none;
-  box-shadow: inset 0 0 0 2px var(--tool-accent), var(--focus-ring);
+.tx-hero-convert:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 .tx-howto-card {
   padding: 20px 24px 24px;
   gap: 16px;
 }
+/* Three steps, numbered by the list */
 .tx-howto {
-  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-top: 16px;
-}
-.tx-howto li {
-  display: flex;
-  align-items: flex-start;
   gap: 12px;
+  margin-top: 12px;
+  padding-left: 24px;
 }
-.tx-howto-n {
-  display: none;
-}
-.tx-howto-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-md);
-  background: var(--surface-2);
-  color: var(--tool-accent);
-  box-shadow: inset 0 0 0 2px var(--border);
+.tx-howto li::marker {
+  color: var(--text-3);
 }
 .tx-howto-text {
   display: flex;
@@ -1486,7 +1452,6 @@
   overflow: auto;
   padding: 24px;
   background:
-    radial-gradient(480px 320px at 50% 40%, var(--tool-accent-soft), transparent 70%),
     var(--bg);
 }
 .tx-center.is-empty .tx-stage-empty {
@@ -2079,7 +2044,6 @@
   border-radius: var(--r-md);
   overflow: hidden;
   background:
-    radial-gradient(260px 180px at 50% 58%, var(--tool-accent-soft), transparent 70%),
     linear-gradient(var(--grid-line) 2px, transparent 2px) 0 0 / 16px 16px,
     linear-gradient(90deg, var(--grid-line) 2px, transparent 2px) 0 0 / 16px 16px,
     var(--bg-elev);
@@ -3022,17 +2986,12 @@
   counter-increment: tx-step;
 }
 .tx-steps li::before {
-  content: counter(tx-step);
+  content: counter(tx-step) '.';
   position: absolute;
   left: 0;
   top: 0;
-  display: grid;
-  place-items: center;
   width: 24px;
-  height: 24px;
-  border-radius: var(--r-sm);
-  background: var(--tool-accent-soft);
-  color: var(--tool-accent);
+  color: var(--text-3);
 }
 .tx-steps strong {
   color: var(--text);
@@ -3867,7 +3826,6 @@
   border-radius: 0;
   box-shadow: none;
   background:
-    radial-gradient(520px 380px at 50% 55%, var(--tool-accent-soft), transparent 70%),
     linear-gradient(var(--grid-line) 2px, transparent 2px) 0 0 / 24px 24px,
     linear-gradient(90deg, var(--grid-line) 2px, transparent 2px) 0 0 / 24px 24px,
     var(--bg);

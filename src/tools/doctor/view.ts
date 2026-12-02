@@ -23,7 +23,7 @@ import { targetText } from '../convert/target';
 import { t } from './i18n/text';
 import { loadDoctorText } from './i18n/load';
 import { kit } from '../../ui/i18n/kit';
-import { fmt, fmtNodes } from '../../i18n/editor-text';
+import { fmt } from '../../i18n/editor-text';
 import type { PackInfo, ReportHandle, Source } from './report-view';
 
 const reportView = () => import('./report-view');
@@ -218,7 +218,7 @@ export default async function view(root: HTMLElement, ctx: RouteContext): Promis
             { class: 'cv-pack-badges' },
             info.edition ? badge(info.edition === 'java' ? (info.packVersion ? fmt(kit.edition.javaVersion, { version: info.packVersion }) : kit.edition.java) : kit.edition.bedrock, info.edition === 'java' ? 'green' : 'blue') : null,
           ),
-          h('span', { class: 'faint small dr-pack-counts' }, [fmt(t.step1.files, { count: info.files }), info.textures ? fmt(t.step1.textures, { count: info.textures }) : null].filter(Boolean).join(' · ')),
+          h('span', { class: 'faint small dr-pack-counts' }, [fmt(t.step1.files, { count: info.files }), info.textures ? fmt(t.step1.textures, { count: info.textures }) : null].filter(Boolean).join(', ')),
         ),
         button({ label: t.step1.change, icon: 'folder', variant: 'ghost', size: 'sm', class: 'cv-change', title: t.step1.changeTitle, onClick: () => (dz.querySelector('input[type=file]') as HTMLInputElement | null)?.click() }),
       ),
@@ -319,8 +319,7 @@ export default async function view(root: HTMLElement, ctx: RouteContext): Promis
       h(
         'div',
         { class: 'cv-hero-text' },
-        h('span', { class: 'eyebrow' }, icon('potion'), t.hero.eyebrow),
-        h('h1', { class: 'pixel-shadow' }, fmtNodes(t.hero.title, { pack: h('span', { class: 'accent' }, t.hero.pack) })),
+        h('h1', { class: 'pixel-shadow' }, fmt(t.hero.title, { pack: t.hero.pack })),
         h('p', { class: 'lead' }, t.hero.lead),
       ),
       art,

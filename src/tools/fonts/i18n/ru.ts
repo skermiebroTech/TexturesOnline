@@ -7,7 +7,6 @@ import type { FontsLanguage } from './load';
 const RU: FontsLanguage = {
   fonts: {
     hero: {
-      eyebrow: 'Свой шрифт',
       title: 'Создание шрифта для Minecraft',
       lead: 'Нарисуй свой пиксельный шрифт или сделай его из файла шрифта, посмотри, как он выглядит в чате, на табличках и в книгах, и скачай набор ресурсов, который меняет текст в игре. Для Java и Bedrock, всё в твоём браузере.',
       yourGlyph: 'Твои буквы',
@@ -45,7 +44,7 @@ const RU: FontsLanguage = {
       deviceName: 'Шрифт устройства: {name}',
       notFont: 'Этот файл не похож на шрифт, который может прочитать браузер.',
       loading: 'Читаем шрифт…',
-      loaded: '{name} · {count, plural, one {# символ} few {# символа} many {# символов} other {# символа}} из тех, что знает этот инструмент',
+      loaded: '{name}, {count, plural, one {# символ} few {# символа} many {# символов} other {# символа}} из тех, что знает этот инструмент',
       loadedNoCount: '{name}',
       pixelSize: 'Размер',
       pixelSizeHint: 'Размер шрифта в пикселях глифа. Пиксельные шрифты чётче всего в том размере, для которого их рисовали.',
@@ -177,7 +176,7 @@ const RU: FontsLanguage = {
       projectsText: 'Файлы шрифта попадут в выбранный пак (если там уже был шрифт, он заменится). Пак можно дальше редактировать в Texture Pack Maker.',
       projectsNone: 'В этом браузере пока нет текстурпаков для {edition}.',
       newProject: 'Новый текстурпак с этим шрифтом',
-      projectInfo: '{edition} · изменён {when}',
+      projectInfo: '{edition}, изменён {when}',
       saveFailed: 'Не получилось сохранить текстурпак',
       replacedFont: 'Старый шрифт пака заменён.',
     },

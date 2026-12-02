@@ -9,10 +9,7 @@ import { defineText } from '../../../i18n/editor-text';
 
 export const t = defineText('shaders', {
   hero: {
-    eyebrow: 'Shader Maker',
-    /** "Give Minecraft a whole new {look}", {look} is highlighted */
-    title: 'Give Minecraft a whole new {look}',
-    look: 'look',
+    title: 'Make your own Minecraft shaders',
     lead: 'Choose where you play, pick a preset, move a few sliders and watch the live preview. Then export a pack that’s ready to drop into the game.',
   },
   chooser: {
@@ -31,12 +28,11 @@ export const t = defineText('shaders', {
     installGuide: 'Install guide',
   },
   recent: {
-    eyebrow: 'Your shader projects',
     title: 'Continue where you left off',
     /** "Edited 5 min ago" ({when} comes from the kit's time words) */
     edited: 'Edited {when}',
     /** Imported pack: "120 files · Edited 5 min ago" */
-    files: '{count} files · {when}',
+    files: '{count} files, {when}',
     imported: 'Imported',
     more: 'More actions for {name}',
     open: 'Open',
@@ -88,14 +84,13 @@ export const t = defineText('shaders', {
   openPack: {
     loadFailed: "The pack opener couldn't load. Check your connection and try again.",
     drop: 'Drop a pack here or click to choose',
-    dropHint: '.zip or .mcpack · it stays on your device',
+    dropHint: '.zip or .mcpack, it stays on your device',
     irisKind: 'Iris / OptiFine shader packs',
     irisSub: 'Change their options with sliders',
     vanillaKind: 'Vanilla shader resource packs',
     vanillaSub: 'Edit the shader files',
     bedrockKind: 'Bedrock packs (.mcpack)',
     bedrockSub: 'Edit the JSON settings',
-    eyebrow: 'Already have a pack?',
     title: 'Open a shader pack',
     text: 'Edit a pack you downloaded or made here before. Packs exported from the Shader Maker open with all their settings.',
     license: 'Packs by other people have their own licenses. Edited copies are for your own use unless the license allows sharing.',
@@ -106,10 +101,10 @@ export const t = defineText('shaders', {
     iris: {
       name: 'Iris / OptiFine shader pack',
       shortName: 'Iris / OptiFine',
-      tagline: 'The full shader look: real shadows, waving plants, shiny water, bloom and god rays.',
+      tagline: 'The full shader look: sun shadows, waving plants, shiny water, bloom and god rays.',
       bestFor: 'Java players who use (or can install) the Iris or OptiFine mod.',
       gets: {
-        shadows: 'Real sun and moon shadows',
+        shadows: 'Sun and moon shadows',
         waving: 'Waving leaves, grass and crops',
         water: 'Rippling, reflective water',
         bloom: 'Bloom, god rays and color grading',
@@ -142,7 +137,7 @@ export const t = defineText('shaders', {
       },
       limits: {
         version: 'Made for one exact version: pick yours (26.3 by default)',
-        shadows: 'No real shadows or reflections (those need Iris)',
+        shadows: 'No sun shadows or reflections (those need Iris)',
         min: 'Needs Java 1.17 or newer',
       },
       install: {

@@ -10,9 +10,7 @@ const JA: TexturesLanguage = {
       bedrock: '統合版 {version}',
     },
     hero: {
-      eyebrow: 'Texture Pack Maker',
-      title: 'Minecraftを{your}見た目に',
-      your: '自分好みの',
+      title: 'Minecraftのテクスチャパックを作る',
       lead: 'どのブロック・アイテム・モブも描き直せて、自分の画像も読み込めて、ワンクリックで全体のスタイルも変えられます。Java版と統合版に対応しています。',
       otherEdition: '別のエディション用のパックですか？',
       convertIt: '変換する',
@@ -45,7 +43,6 @@ const JA: TexturesLanguage = {
     },
     focus: {
       painting: {
-        eyebrow: '絵画作成',
         title: '自分だけのMinecraftの絵画を作る',
         lead: 'お気に入りの画像をMinecraftの壁に飾る絵画にできます。絵画を選んで画像を読み込むか、ピクセル単位で描いて、パックをダウンロードします。Java版と統合版に対応しています。',
         newTitle: '新しい絵画パック',
@@ -54,7 +51,6 @@ const JA: TexturesLanguage = {
         name: 'マイ絵画',
       },
       gui: {
-        eyebrow: 'GUI作成',
         title: '自分だけのMinecraftのGUIを作る',
         lead: 'ホットバー、ハート、満腹度、照準、インベントリ、ボタン、メニューのデザインを変えて、ゲーム内のようなライブプレビューで確認できます。Java版と統合版に対応しています。',
         newTitle: '新しいGUIパック',
@@ -63,7 +59,6 @@ const JA: TexturesLanguage = {
         name: 'マイGUIパック',
       },
       disc: {
-        eyebrow: 'レコード作成',
         title: '自分の音楽をレコードに入れる',
         lead: 'レコードの曲を自分の音声ファイルや録音に差し替え、トリミングして、レコードの見た目も変えて、パックをダウンロードします。Java版と統合版に対応しています。',
         newTitle: '新しいレコードパック',
@@ -72,7 +67,6 @@ const JA: TexturesLanguage = {
         name: 'マイレコード',
       },
       glint: {
-        eyebrow: 'エンチャントの輝き',
         title: 'エンチャントの輝きを変える',
         lead: 'エンチャントされたアイテムや防具の輝きの色を変えたり描き直したりして、剣・本・ツルハシの上を流れる様子を描きながら確認できます。Java版と統合版に対応しています。',
         newTitle: '新しい輝きパック',
@@ -441,7 +435,6 @@ export default JA;
 
 /** Text that is rightly the same as in English (names) */
 export const SAME_AS_ENGLISH = [
-  'textures:hero.eyebrow',
   'textures:categories.gui.label',
   'textures:categories.gui.short',
   'textures.effects:presets.gameBoy.label',

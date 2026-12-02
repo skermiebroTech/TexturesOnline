@@ -197,7 +197,7 @@ export const HELP: HelpText = {
         tabbed(
           'iris',
           [
-            { value: 'iris', label: 'Iris (empfohlen)', icon: 'sparkles', content: [steps(IRIS_STEPS)] },
+            { value: 'iris', label: 'Iris (empfohlen)', icon: 'gpu', content: [steps(IRIS_STEPS)] },
             {
               value: 'optifine',
               label: 'OptiFine',
@@ -327,7 +327,7 @@ export const HELP: HelpText = {
         p(
           'Ja. Wähle ',
           strong('Mobs'),
-          ' in der Texturliste (Blöcke · Items · Mobs · Alle) oder öffne eine beliebige Textur aus dem Ordner „entity“. Der Mob erscheint in 3D und lässt sich wie ein Block bemalen. Mit den Auswahlfeldern daneben (Variante, Alter, Wollfarbe, Beruf und so weiter) erreichst du jede Textur, die er nutzt; Auflagen wie Schafwolle, leuchtende Augen und Dorfbewohner-Kleidung bemalst du auf ihren eigenen Texturen. In der Liste „Teile“ blendest du ein Teil per Klick aus, um zu bemalen, was es verdeckt, ein Doppelklick zeigt nur dieses Teil, und „Alle zeigen“ holt alles zurück. Bedrock-Mobs nutzen die eigenen Modelle von Bedrock, und die Tönungsmasken in ihren transparenten Pixeln bleiben erhalten.',
+          ' in der Texturliste (Blöcke / Items / Mobs / Alle) oder öffne eine beliebige Textur aus dem Ordner „entity“. Der Mob erscheint in 3D und lässt sich wie ein Block bemalen. Mit den Auswahlfeldern daneben (Variante, Alter, Wollfarbe, Beruf und so weiter) erreichst du jede Textur, die er nutzt; Auflagen wie Schafwolle, leuchtende Augen und Dorfbewohner-Kleidung bemalst du auf ihren eigenen Texturen. In der Liste „Teile“ blendest du ein Teil per Klick aus, um zu bemalen, was es verdeckt, ein Doppelklick zeigt nur dieses Teil, und „Alle zeigen“ holt alles zurück. Bedrock-Mobs nutzen die eigenen Modelle von Bedrock, und die Tönungsmasken in ihren transparenten Pixeln bleiben erhalten.',
         ),
       ],
     },
@@ -406,7 +406,7 @@ export const HELP: HelpText = {
       id: 'sounds',
       q: 'Kann ich Sounds in meinem Pack ändern?',
       a: [
-        p('Ja. Drücke im Texture-Pack-Editor die Musiknote am Ende des Schalters Blöcke · Items · Mobs · Alle. Suche einen Sound nach Name oder Kategorie und drücke Abspielen, um ihn zu hören. Öffne ihn und ersetze eine Datei mit ', strong('Ersetzen'), ' durch eigenes Audio (MP3, WAV, OGG, M4A und mehr) oder nimm eine mit deinem Mikrofon auf. Ziehe die Griffe an der Wellenform, um zu kürzen, stelle die Lautstärke ein oder drücke ', strong('Normalisieren'), '; mit „Auf den Sound des Spiels zurücksetzen“ kehrst du zum Original zurück. Ersetzte Sounds werden als Ogg Vorbis gespeichert und mit deinem Pack exportiert: Java-Packs legen sie in ', code('assets/minecraft/sounds'), ' ab, Bedrock-Packs in ', code('sounds/'), ' mit passenden Einträgen in ', code('sound_definitions.json'), '.'),
+        p('Ja. Drücke im Texture-Pack-Editor die Musiknote am Ende des Schalters Blöcke / Items / Mobs / Alle. Suche einen Sound nach Name oder Kategorie und drücke Abspielen, um ihn zu hören. Öffne ihn und ersetze eine Datei mit ', strong('Ersetzen'), ' durch eigenes Audio (MP3, WAV, OGG, M4A und mehr) oder nimm eine mit deinem Mikrofon auf. Ziehe die Griffe an der Wellenform, um zu kürzen, stelle die Lautstärke ein oder drücke ', strong('Normalisieren'), '; mit „Auf den Sound des Spiels zurücksetzen“ kehrst du zum Original zurück. Ersetzte Sounds werden als Ogg Vorbis gespeichert und mit deinem Pack exportiert: Java-Packs legen sie in ', code('assets/minecraft/sounds'), ' ab, Bedrock-Packs in ', code('sounds/'), ' mit passenden Einträgen in ', code('sound_definitions.json'), '.'),
         p('Die Aufnahme fragt erst beim Drücken von „Aufnahme starten“ nach dem Mikrofon; ist es blockiert, erlaube es für diese Seite über das Symbol in der Adressleiste. Aufnahmen verlassen nie dein Gerät. Halte die meisten Sounds mono, damit sie von ihrem Ort in der Welt kommen, und nutze Stereo für Musik und Menüsounds. Die Java-Sounds des Spiels kommen direkt von Mojangs Servern, die Webseiten das Audio nicht lesen lassen: Du kannst sie anhören, aber nur hochgeladene oder aufgenommene Sounds kürzen. Sounds bearbeiten geht ab Java 1.7.10 und in Bedrock.'),
       ],
     },
@@ -506,7 +506,7 @@ export const HELP: HelpText = {
       q: 'Kann ich Shader ohne Mods erstellen?',
       a: [
         p(
-          `Ja. Ab Java 1.17 kann ein Ressourcenpaket Minecrafts eigene Shader ändern (Farbe, Vignette, Nebel und in ${LATEST} auch Bloom). In Bedrock ändert ein Vibrant-Visuals-Paket das eingebaute Licht, den Himmel, Nebel und Wasser. Echte Schatten und Spiegelungen in Java brauchen weiterhin Iris oder OptiFine. `,
+          `Ja. Ab Java 1.17 kann ein Ressourcenpaket Minecrafts eigene Shader ändern (Farbe, Vignette, Nebel und in ${LATEST} auch Bloom). In Bedrock ändert ein Vibrant-Visuals-Paket das eingebaute Licht, den Himmel, Nebel und Wasser. Sonnenschatten und Spiegelungen in Java brauchen weiterhin Iris oder OptiFine. `,
           link('/guides/make-shaders-without-mods', 'So funktioniert es'),
           '.',
         ),
@@ -544,7 +544,6 @@ export const HELP: HelpText = {
     allGuides: 'Alle Anleitungen',
   },
   bothEditions: 'Java & Bedrock',
-  eyebrow: 'Installationsanleitung & Hilfe',
   title: 'Texture Packs, Skins und Shader installieren',
   lead: 'So bringst du deine Werke in Minecraft: Schritt-für-Schritt-Anleitungen für Java und Bedrock auf PC, Mac, Handy und Konsole, dazu Antworten auf häufige Fragen.',
   faqTitle: 'Häufig gestellte Fragen',
