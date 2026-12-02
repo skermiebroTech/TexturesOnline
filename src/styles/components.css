@@ -1534,8 +1534,10 @@ input[type='number']::-webkit-outer-spin-button {
   text-transform: lowercase;
 }
 .cp-alpha-input {
-  width: 64px;
+  width: 56px;
   flex: none;
+  padding-left: 8px;
+  padding-right: 8px;
   text-align: right;
 }
 /* Room for all seven characters (#5bd35b) in the 288 px picker */
