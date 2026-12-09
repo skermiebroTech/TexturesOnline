@@ -243,7 +243,7 @@ test('preview texture ids, stored-pack filter, labels and saved preference', () 
   assert.ok(!isPreviewPackPath(`${J}block/stone.png`, 'bedrock'));
   assert.ok(isPreviewPackPath(`${B}blocks/tallgrass.tga`, 'bedrock'));
 
-  assert.equal(previewVersionFor({ id: 'iris', edition: 'java' }, '1.20.1'), '26.3');
+  assert.equal(previewVersionFor({ id: 'iris', edition: 'java' }, '1.20.1'), '26.4');
   assert.equal(previewVersionFor({ id: 'java-vanilla', edition: 'java' }, '1.21.5'), '1.21.5');
   assert.equal(previewVersionFor({ id: 'bedrock-vibrant', edition: 'bedrock' }, '1.21.120'), 'latest');
 

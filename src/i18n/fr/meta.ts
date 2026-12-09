@@ -136,6 +136,13 @@ export const META_FR: MetaTranslation = {
       label: 'Formats de pack par version',
       blurb: `Le pack format de chaque version Java jusqu’à ${LATEST}, avec un générateur de pack.mcmeta.`,
     },
+    'minecraft-26-4-texture-pack-changes': {
+      title: 'Minecraft 26.4 : ce qui change pour les packs de textures',
+      h1: 'Ce qui change pour les packs de textures dans Minecraft 26.4',
+      description: 'Minecraft 26.4 utilise le format de pack 104 et ajoute 54 textures. Quoi peindre, quels sprites et modèles cassent et comment mettre ton pack à jour.',
+      label: 'Packs de textures en 26.4',
+      blurb: 'Le format de pack 104, les nouvelles textures et ce qui casse dans un pack pour la 26.3.',
+    },
     'make-a-skin': {
       title: 'Comment faire un skin Minecraft (Java et Bedrock)',
       h1: 'Comment faire ton propre skin Minecraft',
@@ -195,7 +202,7 @@ export const META_FR: MetaTranslation = {
     'make-a-pvp-texture-pack': {
       title: 'Comment faire un pack de textures PvP (Java et Bedrock)',
       h1: 'Comment faire un pack de textures PvP pour Minecraft',
-      description: 'Fais un pack de textures PvP Minecraft gratuit : feu bas, verre transparent, petites épées, viseur perso et textures 8× pour les FPS, de 1.8.9 à 26.3.',
+      description: `Fais un pack de textures PvP Minecraft gratuit : feu bas, verre transparent, petites épées, viseur perso et textures 8× pour les FPS, de 1.8.9 à ${LATEST}.`,
       label: 'Faire un pack PvP',
       blurb: 'Feu bas, verre transparent, petites épées, viseur et textures pour les FPS.',
     },

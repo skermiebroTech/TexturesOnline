@@ -335,14 +335,20 @@ test('llms-full.txt has the text of every English page (translations say the sam
 
 test('facts come from the app data', () => {
   assert.equal(formatPackFormat(KNOWN_RELEASE_FORMATS['26.3']), '97.1');
+  assert.equal(formatPackFormat(KNOWN_RELEASE_FORMATS['26.4']), '104');
   const groups = formatGroups();
   assert.equal(groups[0].format, '1');
   assert.equal(groups[0].versions[0], '1.6.1');
-  assert.equal(groups[groups.length - 1].format, '97.1');
-  assert.deepEqual(groups[groups.length - 1].versions, ['26.3']);
+  assert.equal(groups[groups.length - 2].format, '97.1');
+  assert.deepEqual(groups[groups.length - 2].versions, ['26.3']);
+  assert.equal(groups[groups.length - 1].format, '104');
+  assert.deepEqual(groups[groups.length - 1].versions, ['26.4']);
   assert.deepEqual(BEDROCK_MIN_ENGINE, DEFAULT_MIN_ENGINE);
   const formats = byName.get('guides/minecraft-pack-format-versions/index.html')!;
+  assert.match(formats, /<th scope="row">104<\/th><td>26\.4<\/td>/);
   assert.match(formats, /<th scope="row">97\.1<\/th><td>26\.3<\/td>/);
+  // The quick answer and the pack.mcmeta example are for the newest release (a minor number of 0 is left out)
+  assert.match(formats, /"min_format": 104,\n\s*"max_format": 104\n/);
   assert.match(formats, /<th scope="row">1<\/th><td>1\.6\.1, 1\.6\.2/);
 });
 

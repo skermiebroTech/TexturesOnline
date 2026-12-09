@@ -165,7 +165,7 @@ capabilities (`runFullTrust`, `packageManagement`) are expected for PWAs and can
 > and build shader packs with a live preview, then export a pack that loads straight into the game.
 >
 > TEXTURE PACKS
-> Pick Java Edition (26.3 and every version back to 1.6.1) or Bedrock Edition. The app downloads that
+> Pick Java Edition (26.4 and every version back to 1.6.1) or Bedrock Edition. The app downloads that
 > version's own textures from Mojang, so you always start from the real game. Paint with pixel
 > tools on the texture or directly on the 3D model, upload your own images, replace sounds, or apply
 > a one-click style to every texture at once. Export a .zip with the right pack.mcmeta for Java or an
@@ -198,7 +198,7 @@ capabilities (`runFullTrust`, `packageManagement`) are expected for PWAs and can
 **Product features** (one per line, up to 20):
 
 1. Texture pack editor: repaint blocks, items and mobs on their 3D models
-2. Every Java Edition version from 1.6.1 to 26.3, plus Bedrock Edition
+2. Every Java Edition version from 1.6.1 to 26.4, plus Bedrock Edition
 3. One-click styles that restyle a whole pack
 4. Exports ready-to-use .zip (Java) and .mcpack (Bedrock) files
 5. Texture pack converter: Java to Bedrock, Bedrock to Java, or another Java version
@@ -254,7 +254,7 @@ Japanese, matching the site's translated pages. Optional; English is used everyw
 
 > Texture Pack Maker is a progressive web app (https://texturepackmaker.com/) packaged with
 > PWABuilder. No sign-in or test account is needed. To try it: open the app, choose Textures, keep
-> the default Java 26.3 and choose Create pack; the game's textures download from Mojang (an internet
+> the default Java 26.4 and choose Create pack; the game's textures download from Mojang (an internet
 > connection is needed the first time). Paint a block and use Export to download a .zip. It is a
 > fan-made tool and is not affiliated with Mojang or Microsoft; it downloads Mojang's own game files
 > at the user's request and does not redistribute them.

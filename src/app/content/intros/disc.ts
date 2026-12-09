@@ -4,6 +4,7 @@
 import { el } from '../../markup';
 import { code, link, strong } from '../blocks';
 import { discLengths } from '../discs';
+import { LATEST } from '../facts';
 import type { ToolIntroBody } from '../tools';
 
 export const INTRO: ToolIntroBody = {
@@ -49,8 +50,8 @@ export const INTRO: ToolIntroBody = {
         'div',
         { class: 'tool-intro-card' },
         el(sub, null, 'How long can the song be?'),
-        el('p', null, 'In Java 1.21 and newer every disc has a set length: the jukebox stops it one second after the original song would end, even when your file is longer. Pick a disc at least as long as your song. The lengths in Java 26.3:'),
-        discLengths('Disc lengths in Java 26.3'),
+        el('p', null, `In Java 1.21 and newer every disc has a set length: the jukebox stops it one second after the original song would end, even when your file is longer. Pick a disc at least as long as your song. The lengths in Java ${LATEST}:`),
+        discLengths(`Disc lengths in Java ${LATEST}`),
       ),
       el(
         'div',

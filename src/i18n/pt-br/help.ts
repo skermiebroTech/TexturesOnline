@@ -5,7 +5,7 @@
 import { el, type Child } from '../../app/markup';
 import { backupButtons, callout, code, ext, folderTable, link, steps, strong, tabbed, uiPath } from '../../app/content/blocks';
 import { REPO_URL } from '../../app/site';
-import { F, LATEST, maxFormat, minFormat } from '../../app/content/facts';
+import { BLOOM_SINCE, F, LATEST, maxFormat, minFormat } from '../../app/content/facts';
 import type { HelpText } from '../../tools/help/content';
 import { UI_PT_BR } from './ui';
 
@@ -380,7 +380,7 @@ export const HELP: HelpText = {
       q: 'Posso fazer um pack de PvP ou de FPS?',
       a: [
         p(
-          'Sim. Ao criar um pack, escolha ', strong('Pack de PvP / FPS'), ': o editor liga o fogo baixo, o vidro e os painéis transparentes, sem borda de abóbora, uma mira menor, espadas menores e um escudo mais baixo, conforme a sua versão tiver. A aba ', strong('PvP'), ' tem um interruptor para cada coisa, com opções como a altura do fogo, cinco miras ou uma desenhada por você e o tamanho da espada, além de opções de FPS: texturas 8× e sem animações. Cada ajuste grava arquivos normais do pack para a sua versão (do Java 1.6.1 ao 26.3, com os nomes de arquivo do 1.8.9) e pode ser desligado ou desfeito. No Bedrock funcionam o vidro transparente, a abóbora, a mira e as texturas 8×; lá um pack não consegue mudar o fogo nem os itens na mão. Zoom, contador de FPS ou tirar a névoa precisam de mods. Passo a passo: ',
+          'Sim. Ao criar um pack, escolha ', strong('Pack de PvP / FPS'), ': o editor liga o fogo baixo, o vidro e os painéis transparentes, sem borda de abóbora, uma mira menor, espadas menores e um escudo mais baixo, conforme a sua versão tiver. A aba ', strong('PvP'), ` tem um interruptor para cada coisa, com opções como a altura do fogo, cinco miras ou uma desenhada por você e o tamanho da espada, além de opções de FPS: texturas 8× e sem animações. Cada ajuste grava arquivos normais do pack para a sua versão (do Java 1.6.1 ao ${LATEST}, com os nomes de arquivo do 1.8.9) e pode ser desligado ou desfeito. No Bedrock funcionam o vidro transparente, a abóbora, a mira e as texturas 8×; lá um pack não consegue mudar o fogo nem os itens na mão. Zoom, contador de FPS ou tirar a névoa precisam de mods. Passo a passo: `,
           link('/guides/make-a-pvp-texture-pack', 'Como fazer um texture pack de PvP'),
           '.',
         ),
@@ -491,7 +491,7 @@ export const HELP: HelpText = {
       q: 'Posso fazer shaders sem mods?',
       a: [
         p(
-          `Sim. No Java 1.17 e mais novos, um pacote de recursos pode mudar os shaders do próprio Minecraft (cor, vinheta, neblina e bloom na ${LATEST}). No Bedrock, um pacote de Visuais Vibrantes muda a iluminação, o céu, a neblina e a água do jogo. Sombras do sol e reflexos no Java ainda precisam de Iris ou OptiFine. `,
+          `Sim. No Java 1.17 e mais novos, um pacote de recursos pode mudar os shaders do próprio Minecraft (cor, vinheta, neblina e bloom a partir da ${BLOOM_SINCE}). No Bedrock, um pacote de Visuais Vibrantes muda a iluminação, o céu, a neblina e a água do jogo. Sombras do sol e reflexos no Java ainda precisam de Iris ou OptiFine. `,
           link('/guides/make-shaders-without-mods', 'Como funciona'),
           '.',
         ),

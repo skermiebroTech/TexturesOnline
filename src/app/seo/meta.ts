@@ -8,6 +8,7 @@
 // (UNTRANSLATED below), so links, the language switcher and hreflang work for every language.
 
 import { SITE_NAME } from '../site';
+import { F, LATEST } from '../content/facts';
 import { DEFAULT_LOCALE, LOCALES, TRANSLATED_LOCALES, prefixPath, splitLocale, type Locale, type TranslatedLocale } from '../../i18n/locales';
 
 export type PageKind = 'home' | 'tool' | 'help' | 'about' | 'privacy' | 'all' | 'guides' | 'guide';
@@ -49,7 +50,7 @@ export const HOME_META: PageMeta = {
   tool: 'home',
   title: 'Minecraft Texture Pack Maker & Creator: Free, Java & Bedrock',
   description:
-    'Make a Minecraft texture pack in minutes: repaint blocks on their 3D models, apply one-click styles, export a .zip or .mcpack. Free, no sign-up, Java 26.3.',
+    `Make a Minecraft texture pack in minutes: repaint blocks on their 3D models, apply one-click styles, export a .zip or .mcpack. Free, no sign-up, Java ${LATEST}.`,
   label: 'Home',
 };
 
@@ -231,7 +232,7 @@ export const GUIDES_META: PageMeta = {
   tool: 'help',
   title: `Minecraft Pack, Skin & Shader Guides — ${SITE_NAME}`,
   description:
-    'Step-by-step guides to making and installing Minecraft texture packs, skins and shaders, plus every Java resource pack format from 1.6.1 to 26.3.',
+    `Step-by-step guides to making and installing Minecraft texture packs, skins and shaders, plus every Java resource pack format from 1.6.1 to ${LATEST}.`,
   label: 'Guides',
 };
 
@@ -266,7 +267,7 @@ export const GUIDES: GuideMeta[] = [
     title: 'How to Make a PvP Texture Pack (Java & Bedrock)',
     h1: 'How to make a PvP texture pack for Minecraft',
     description:
-      'Make a Minecraft PvP texture pack for free: low fire, clear glass, smaller swords, a custom crosshair and 8× FPS textures, with files for 1.8.9 to 26.3.',
+      `Make a Minecraft PvP texture pack for free: low fire, clear glass, smaller swords, a custom crosshair and 8× FPS textures, with files for 1.8.9 to ${LATEST}.`,
     label: 'Make a PvP pack',
     icon: 'sword',
     accent: 'accent-green',
@@ -290,7 +291,7 @@ export const GUIDES: GuideMeta[] = [
     title: 'Custom Textures for Renamed Items in Minecraft, No OptiFine',
     h1: 'Rename items to change their texture',
     description:
-      'Give a renamed sword or totem its own look: the item definition that needs no mods on Java 1.21.5 to 26.3, CIT for older versions, and a free maker.',
+      `Give a renamed sword or totem its own look: the item definition that needs no mods on Java 1.21.5 to ${LATEST}, CIT for older versions, and a free maker.`,
     label: 'Rename items',
     icon: 'label',
     accent: 'accent-green',
@@ -343,16 +344,27 @@ export const GUIDES: GuideMeta[] = [
   }),
   guide({
     slug: 'minecraft-pack-format-versions',
-    blurb: 'Every Java pack format from 1.6.1 to 26.3, and a pack.mcmeta maker.',
-    // Searchers type "26.3 pack format" / "pack.mcmeta 26.3". The number alone no longer makes a
+    blurb: `Every Java pack format from 1.6.1 to ${LATEST}, and a pack.mcmeta maker.`,
+    // Searchers type "26.4 pack format" / "pack.mcmeta 26.4". The number alone no longer makes a
     // working file, and a snippet that gives it away gets no click: the title and description offer
     // the generator on the page (a copyable pack.mcmeta for any version or range) instead.
-    title: 'Minecraft 26.3 Pack Format & pack.mcmeta Generator',
-    h1: 'Minecraft pack format for every Java version (26.3 uses 97.1)',
+    title: `Minecraft ${LATEST} Pack Format & pack.mcmeta Generator`,
+    h1: `Minecraft pack format for every Java version (${LATEST} uses ${F(LATEST)})`,
     description:
-      'Pick a version or a range and copy a pack.mcmeta that loads with no “made for an older version” warning, 1.6.1 to 26.3, plus every pack format.',
+      `Pick a version or a range and copy a pack.mcmeta that loads with no “made for an older version” warning, 1.6.1 to ${LATEST}, plus every pack format.`,
     label: 'Pack format versions',
     icon: 'bulletlist',
+    accent: 'accent-gold',
+  }),
+  guide({
+    slug: 'minecraft-26-4-texture-pack-changes',
+    blurb: 'Pack format 104, the new textures, and the files that break in a 26.3 pack.',
+    title: 'Minecraft 26.4 Texture Pack Changes: What to Update',
+    h1: 'What’s new for texture packs in Minecraft 26.4',
+    description:
+      'Minecraft 26.4 uses pack format 104 and adds 54 textures. What to paint, which GUI sprites and models break, and how to update your pack for free.',
+    label: 'Texture packs in 26.4',
+    icon: 'snowflake',
     accent: 'accent-gold',
   }),
   guide({

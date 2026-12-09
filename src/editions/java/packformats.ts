@@ -2,7 +2,7 @@ import type { PackFormat } from '../../core/types';
 
 /*
  * Resource pack formats that can be known without touching a jar.
- * Releases 1.6.1-26.3 are listed explicitly (≤1.13.2 jars have no version.json; the rest are
+ * Releases 1.6.1-26.4 are listed explicitly (≤1.13.2 jars have no version.json; the rest are
  * bundled so the app works offline). Newer versions resolve via misode's summary or version.json.
  */
 
@@ -39,6 +39,7 @@ const RELEASE_TABLE: [string, string[]][] = [
   ['84.0', ['26.1', '26.1.1', '26.1.2']],
   ['88.0', ['26.2']],
   ['97.1', ['26.3']],
+  ['104.0', ['26.4']],
 ];
 
 export function parsePackFormat(s: string | number): PackFormat {
@@ -55,7 +56,7 @@ export function comparePackFormats(a: PackFormat, b: PackFormat): number {
   return a.major - b.major || a.minor - b.minor;
 }
 
-/** Release id -> resource pack format, for every release from 1.6.1 to 26.3. */
+/** Release id -> resource pack format, for every release from 1.6.1 to 26.4. */
 export const KNOWN_RELEASE_FORMATS: Readonly<Record<string, PackFormat>> = Object.freeze(
   Object.fromEntries(RELEASE_TABLE.flatMap(([fmt, ids]) => ids.map((id) => [id, parsePackFormat(fmt)]))),
 );

@@ -3,7 +3,7 @@
 
 import { el, type Child } from '../../app/markup';
 import { code, figure, link, strong, toolCallout } from '../../app/content/blocks';
-import { F, LATEST } from '../../app/content/facts';
+import { BLOOM_SINCE, F, IRIS_UP_TO, LATEST } from '../../app/content/facts';
 import type { IntroTool, ToolIntroText } from '../../app/content/tools';
 import { discLengths } from '../../app/content/discs';
 import { SHOTS } from './shots';
@@ -425,8 +425,8 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
           'div',
           { class: 'tool-intro-card' },
           el(sub, null, 'Quanto a música pode durar?'),
-          p('No Java 1.21 e mais recentes cada disco tem uma duração fixa: o toca-discos para um segundo depois de onde a música original acabaria, mesmo que seu arquivo seja mais longo. Escolha um disco que dure pelo menos o mesmo que a sua música. As durações no Java 26.3:'),
-          discLengths('Duração dos discos no Java 26.3'),
+          p(`No Java 1.21 e mais recentes cada disco tem uma duração fixa: o toca-discos para um segundo depois de onde a música original acabaria, mesmo que seu arquivo seja mais longo. Escolha um disco que dure pelo menos o mesmo que a sua música. As durações no Java ${LATEST}:`),
+          discLengths(`Duração dos discos no Java ${LATEST}`),
         ),
         el(
           'div',
@@ -514,7 +514,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
         el(sub, null, 'Como o brilho funciona'),
         p('O jogo não pinta o brilho por cima: ele soma a luz da imagem do brilho ao item, inclinada, em movimento e repetida. Por isso cores claras brilham, as escuras quase não aparecem e o preto não acrescenta nada. Uma cor lisa dá um brilho uniforme; listras dão as faixas que se movem.'),
         p(strong('Java, versões antigas:'), ' uma imagem para tudo, ', code('textures/misc/enchanted_item_glint.png'), '.'),
-        p(strong('Java, versões novas:'), ' ', code('misc/enchanted_glint_item.png'), ' para os itens e uma segunda imagem para as armaduras: ', code('misc/enchanted_glint_entity.png'), ' ou, na 26.3, ', code('misc/enchanted_glint_armor.png'), '.'),
+        p(strong('Java, versões novas:'), ' ', code('misc/enchanted_glint_item.png'), ' para os itens e uma segunda imagem para as armaduras: ', code('misc/enchanted_glint_entity.png'), ' ou, da 26.3 em diante, ', code('misc/enchanted_glint_armor.png'), '.'),
         p(strong('Bedrock:'), ' ', code('textures/misc/enchanted_item_glint.png'), ' para os itens e ', code('textures/misc/enchanted_actor_glint.png'), ' para as armaduras e os mobs.'),
         p('O editor abre a que a sua versão tiver. No Java 1.19 e mais recentes, os jogadores também podem deixar o brilho mais lento ou mais fraco nas configurações de acessibilidade.'),
       ),
@@ -1277,14 +1277,14 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     lead: ['Escolha onde você joga, pegue um preset, mexa em alguns controles e veja uma prévia 3D ao vivo com ciclo de dia e noite. Depois exporte um pack pronto para colocar no jogo.'],
     featureList: [
       'Shader packs de Iris / OptiFine para Java: sombras, plantas balançando, água, bloom, raios de luz, tone mapping e correção de cor',
-      `Shaders vanilla do Java sem mods: correção de cor, vinheta, neblina e, a partir da ${LATEST}, bloom`,
+      `Shaders vanilla do Java sem mods: correção de cor, vinheta, neblina e, a partir da ${BLOOM_SINCE}, bloom`,
       'Pacotes de Visuais Vibrantes para Bedrock: iluminação, céu, neblina, água e correção de cor',
       'Presets, controles agrupados e prévia 3D ao vivo com ciclo de dia e noite',
       'Cada shader gerado é verificado na compilação',
     ],
     features: [
-      [strong('Shader packs de Iris / OptiFine'), ` (Java, precisa do mod): sombras do sol, plantas balançando, água, bloom, raios de luz, tone mapping e correção de cor, tudo ajustável também dentro do jogo. O Iris cobre do Java 1.16.5 ao ${LATEST}; o OptiFine vai até a 26.2.`],
-      [strong('Java vanilla, sem mods:'), ` um pacote de recursos que ajusta os shaders da sua versão para correção de cor, vinheta, neblina e, a partir da ${LATEST}, bloom em tela cheia. Precisa do Java 1.17 ou mais novo.`],
+      [strong('Shader packs de Iris / OptiFine'), ` (Java, precisa do mod): sombras do sol, plantas balançando, água, bloom, raios de luz, tone mapping e correção de cor, tudo ajustável também dentro do jogo. O Iris cobre do Java 1.16.5 ao ${IRIS_UP_TO}; o OptiFine vai até a 26.2.`],
+      [strong('Java vanilla, sem mods:'), ` um pacote de recursos que ajusta os shaders da sua versão para correção de cor, vinheta, neblina e, a partir da ${BLOOM_SINCE}, bloom em tela cheia. Precisa do Java 1.17 ou mais novo.`],
       [strong('Visuais Vibrantes do Bedrock:'), ' um pacote de configurações para luz do sol, céu, neblina, água e correção de cor em aparelhos compatíveis com Visuais Vibrantes.'],
       ['Presets, controles agrupados e prévia 3D ao vivo com ciclo de dia e noite. Cada shader gerado é verificado na compilação.'],
     ],

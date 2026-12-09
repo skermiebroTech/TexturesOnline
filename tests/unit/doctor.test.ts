@@ -352,14 +352,13 @@ test('textures renamed in a later version (grass → short_grass in 1.20.3)', as
   assert.ok(z[`${J}block/short_grass.png`] && !z[`${J}block/grass.png`]);
 });
 
-test('a 26.3 pack checked for 26.4-pre-1: pack format and the GUI sprites 26.4 renamed', async () => {
-  const pre: DoctorTarget = { edition: 'java', version: '26.4-pre-1' };
-  const ctx = { javaVanilla: null, targetFormat: { major: 104, minor: 0 } };
-  const s = await check({ ...healthyJava(), [`${J}gui/sprites/friends/button.png`]: png(200, 20), [`${J}gui/sprites/friends/remove.png`]: png() }, 'p.zip', pre, ctx);
+test('a 26.3 pack checked for 26.4: pack format and the GUI sprites 26.4 renamed', async () => {
+  const target: DoctorTarget = { edition: 'java', version: '26.4' };
+  const s = await check({ ...healthyJava(), [`${J}gui/sprites/friends/button.png`]: png(200, 20), [`${J}gui/sprites/friends/remove.png`]: png() }, 'p.zip', target, { javaVanilla: null });
   assert.equal(s.now.packVersion, '26.3');
   assert.equal(issue(s, 'format-mismatch')!.params.direction, 'old');
   const i = issue(s, 'renamed-textures')!;
-  assert.deepEqual(i.params, { count: 1, version: '26.4-pre-1', from: '26.3' });
+  assert.deepEqual(i.params, { count: 1, version: '26.4', from: '26.3' });
   const { zip: z, again } = await fixAndRecheck(s);
   assert.ok(z[`${J}gui/sprites/friends/tab.png`] && !z[`${J}gui/sprites/friends/button.png`]);
   assert.deepEqual(JSON.parse(dec.decode(z['pack.mcmeta'])).pack.max_format, 104);

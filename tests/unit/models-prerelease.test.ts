@@ -1,15 +1,15 @@
 /**
- * The newest development version's jar (TO_FIXTURES/client-26.4-pre-1.jar, never stored in the repo)
- * against the model library and the texture list: every model finds its parents, the blocks and items
- * that are new since 26.3 resolve to real textures in every state, and their textures get categories.
- * Skips when the jar is missing. When 26.4 is out, point PRE at the release (or the next pre-release).
+ * The newest version's jar (TO_FIXTURES/client-26.4.jar, never stored in the repo; first written for
+ * 26.4-pre-1) against the model library and the texture list: every model finds its parents, the
+ * blocks and items that are new since 26.3 resolve to real textures in every state, and their textures
+ * get categories. Skips when the jar is missing. Point PRE at the next pre-release when one comes out.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadModelLibrary } from '../../src/shared/models/index';
 import { javaJarAssets } from '../tools/models/fixtures';
 
-const PRE = '26.4-pre-1';
+const PRE = '26.4';
 const OLD = '26.3';
 const pre = javaJarAssets(PRE);
 const old = javaJarAssets(OLD);

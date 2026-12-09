@@ -1,7 +1,7 @@
 // End-to-end test of Pack Doctor in Chromium.
 // Usage: NODE_PATH=$(npm root -g) TO_FIXTURES=<dir> node tests/e2e/textures/doctor.e2e.cjs [baseUrl] [--shots <dir>]
 // Builds tiny packs on the fly (original pixel art, no game files): a broken Java pack, a broken
-// Bedrock pack and a healthy Java pack. Java 26.3 game file names come from TO_FIXTURES (client
+// Bedrock pack and a healthy Java pack. The default Java version's game file names come from TO_FIXTURES (client
 // jar, routed locally) or the real network; Bedrock's come from the bundled index.
 // Checks the report, Fix all, the before-and-after, the downloaded zip (opened again and checked:
 // nothing serious may be left), "Looks good" for a healthy pack, 1280 and 390 px in light and dark,
@@ -9,7 +9,11 @@
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { ROOT, startVite, launch, routeMojang, fixturesDir, unzip, decodePng } = require('./lib.cjs');
+const { ROOT, startVite, launch, routeMojang, fixturesDir, unzip, decodePng, defaultJava, mcmetaFor } = require('./lib.cjs');
+
+/** The version Pack Doctor checks for by default, and the pack.mcmeta fields of a pack made for it. */
+const V = defaultJava(fixturesDir());
+const VMETA = fixturesDir() ? mcmetaFor(fixturesDir(), V) : { min_format: 104, max_format: 104 };
 
 const argv = process.argv.slice(2);
 const baseArg = argv.find((a) => /^https?:/.test(a));
@@ -67,7 +71,7 @@ async function makePacks() {
     '__MACOSX/._manifest.json': enc('junk'),
   });
   const healthy = zipSync({
-    'pack.mcmeta': enc({ pack: { min_format: [97, 1], max_format: 97, description: 'All fine' } }),
+    'pack.mcmeta': enc({ pack: { ...VMETA, description: 'All fine' } }),
     'pack.png': await encodePng(64, 64, checkerArt([60, 160, 60, 255], [250, 250, 250, 255])),
     [`${J}block/stone.png`]: await encodePng(16, 16, solid(RED)),
     [`${J}item/apple.png`]: await encodePng(16, 16, checkerArt(RED, [250, 250, 250, 255])),
@@ -188,7 +192,7 @@ async function overflowAt390(page) {
     for (const c of ['nested-folder', 'junk', 'mcmeta-strict', 'old-folders', 'json-syntax']) check(`Java: ${c} reported`, found.includes(c), found.join());
     check('Java: capital letters reported (bad-names)', found.includes('bad-names') || found.includes('old-folders'), found.join());
     check('Java: the pack name and its version are shown', /My broken pack|Broken Pack/.test(await page.textContent('.dr-pack')) && /Java 1\./.test(await page.textContent('.dr-pack .cv-pack-badges')), (await page.textContent('.dr-pack')).trim().slice(0, 120));
-    check('Java: checked for Java 26.3', /Java 26\.3/.test(await page.textContent('.dr-result .cv-res-titles .cv-res-meta')));
+    check(`Java: checked for Java ${V}`, (await page.textContent('.dr-result .cv-res-titles .cv-res-meta')).includes(`Java ${V}`));
     const nested = await page.textContent('.dr-issue[data-code="nested-folder"]');
     check('Java: the extra folder is named, with severity and affected versions', /Broken Pack/.test(nested) && /Won’t load/.test(nested) && /Affects: Every version of Java/.test(nested), nested.replace(/\s+/g, ' ').slice(0, 200));
     await page.click('.dr-issue[data-code="json-syntax"] .dr-files > summary');
@@ -212,7 +216,8 @@ async function overflowAt390(page) {
     check('Java: pack.mcmeta at the top of the zip, no extra folder', !!j.zip['pack.mcmeta'] && !keys.some((k) => k.startsWith('Broken Pack/')), keys.slice(0, 6).join());
     check('Java: no junk files', !keys.some((k) => /__MACOSX|\.DS_Store/.test(k)), keys.join());
     const mcmeta = json(j.zip['pack.mcmeta']);
-    check('Java: pack.mcmeta for Java 26.3 keeps the description', mcmeta?.pack?.description === 'My broken pack' && (mcmeta.pack.max_format === 97 || JSON.stringify(mcmeta.pack.max_format).startsWith('[97') || mcmeta.pack.pack_format === 97), JSON.stringify(mcmeta?.pack));
+    const major = VMETA.max_format;
+    check(`Java: pack.mcmeta for Java ${V} keeps the description`, mcmeta?.pack?.description === 'My broken pack' && (mcmeta.pack.max_format === major || JSON.stringify(mcmeta.pack.max_format).startsWith(`[${major}`) || mcmeta.pack.pack_format === major), JSON.stringify(mcmeta?.pack));
     check('Java: textures moved to 1.13+ folders, lowercase', !!j.zip[`${J}block/stone.png`] && !!j.zip[`${J}block/dirt.png`] && !keys.some((k) => k.includes('/blocks/')), keys.filter((k) => k.includes('textures')).join());
     check('Java: the model follows the rename', /block\/stone/.test(json(j.zip['assets/minecraft/models/block/stone.json'])?.textures?.all ?? ''), JSON.stringify(json(j.zip['assets/minecraft/models/block/stone.json'])));
     const stone = await decodePng(j.zip[`${J}block/stone.png`]);

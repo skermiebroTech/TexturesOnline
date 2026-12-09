@@ -8,7 +8,7 @@ import { KNOWN_RELEASE_FORMATS, formatPackFormat } from '../../../editions/java/
 import { F, LATEST } from '../facts';
 import type { ToolIntroBody } from '../tools';
 
-const f263 = formatPackFormat(KNOWN_RELEASE_FORMATS['26.3']);
+const fLatest = formatPackFormat(KNOWN_RELEASE_FORMATS[LATEST]);
 
 export const INTRO: ToolIntroBody = {
   heading: 'Minecraft texture pack editor & resource pack creator',
@@ -16,7 +16,7 @@ export const INTRO: ToolIntroBody = {
   lead: [
     'Make a Minecraft texture pack online: repaint any block, item or mob on its in-game 3D model using the textures of the version you play, then download a resource pack Minecraft loads straight away. It works for ',
     strong('Java Edition'),
-    ' (26.3 and every version back to 1.6.1) and ',
+    ` (${LATEST} and every version back to 1.6.1) and `,
     strong('Bedrock Edition'),
     ', it is free and nothing is uploaded.',
   ],
@@ -67,7 +67,7 @@ export const INTRO: ToolIntroBody = {
   ],
   howTitle: 'How to make a texture pack here',
   steps: [
-    ['Choose ', strong('Java'), ' or ', strong('Bedrock'), ' and a version. Java 26.3 is selected by default.'],
+    ['Choose ', strong('Java'), ' or ', strong('Bedrock'), ` and a version. Java ${LATEST} is selected by default.`],
     'Your browser downloads that version’s textures straight from Mojang and keeps them on this device for next time.',
     'Pick a texture from the list and paint it, or upload your own image.',
     'Add effects, a pack icon and a description if you like.',
@@ -81,18 +81,18 @@ export const INTRO: ToolIntroBody = {
         el(
           'p',
           null,
-          'Java 26.3 is the default, and every Java release back to 1.6.1 (the first version with resource packs) works, plus snapshots if you switch them on. For Bedrock you can use the latest release, the latest preview and older versions.',
+          `Java ${LATEST} is the default, and every Java release back to 1.6.1 (the first version with resource packs) works, plus snapshots if you switch them on. For Bedrock you can use the latest release, the latest preview and older versions.`,
         ),
       ],
     },
     {
       id: 'format',
-      q: 'What pack format does Java 26.3 use?',
+      q: `What pack format does Java ${LATEST} use?`,
       a: [
         el(
           'p',
           null,
-          `Resource pack format ${f263}. Since 1.21.9 a pack declares `,
+          `Resource pack format ${fLatest}. Since 1.21.9 a pack declares `,
           code('min_format'),
           ' and ',
           code('max_format'),

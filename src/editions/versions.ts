@@ -6,14 +6,14 @@ import type { AssetIndex, Edition, GameVersion, ProgressFn } from '../core/types
 import { listJavaVersions, getDefaultJavaVersion } from './java/versions';
 import { listBedrockVersions, getDefaultBedrockVersion } from './bedrock/versions';
 
-export const DEFAULT_JAVA_VERSION = '26.3';
+export const DEFAULT_JAVA_VERSION = '26.4';
 
 /** Versions newest first. Java: releases (plus snapshots on request) since 1.6.1. Bedrock: latest + tagged versions. */
 export async function listVersions(edition: Edition, opts: { includeSnapshots?: boolean } = {}): Promise<GameVersion[]> {
   return edition === 'java' ? listJavaVersions(opts) : listBedrockVersions(opts);
 }
 
-/** Java: 26.3 when available, else the latest release. Bedrock: 'latest' (the current release). */
+/** Java: 26.4 when available, else the latest release. Bedrock: 'latest' (the current release). */
 export async function getDefaultVersion(edition: Edition): Promise<string> {
   return edition === 'java' ? getDefaultJavaVersion(DEFAULT_JAVA_VERSION) : getDefaultBedrockVersion();
 }

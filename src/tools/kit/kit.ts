@@ -135,12 +135,12 @@ export default function kit(root: HTMLElement, _ctx: RouteContext): () => void {
   // ---- Feedback
   const prog = progressBar();
   let p = 0;
-  prog.set({ label: 'Downloading Minecraft 26.3', fraction: 0, loaded: 0, total: 41_483_720 });
+  prog.set({ label: 'Downloading Minecraft 26.4', fraction: 0, loaded: 0, total: 42_626_456 });
   timers.push(
     setInterval(() => {
       p = (p + 0.013) % 1.05;
       const f = Math.min(1, p);
-      prog.set({ label: f >= 1 ? 'Extracting textures' : 'Downloading Minecraft 26.3', fraction: f, loaded: Math.round(f * 41_483_720), total: 41_483_720 });
+      prog.set({ label: f >= 1 ? 'Extracting textures' : 'Downloading Minecraft 26.4', fraction: f, loaded: Math.round(f * 42_626_456), total: 42_626_456 });
     }, 120),
   );
   const indet = progressBar();
@@ -171,10 +171,10 @@ export default function kit(root: HTMLElement, _ctx: RouteContext): () => void {
   const dz = dropzone({ accept: '.zip,.mcpack', label: 'Drop a pack here or click to browse', hint: '.zip (Java) or .mcpack (Bedrock)', onFiles: (f) => toast(`Got ${f.map((x) => x.name).join(', ')}`, { tone: 'success' }) });
   const dzCompact = dropzone({ accept: 'image/png', label: 'Upload PNG', hint: 'Replaces the current texture', compact: true, icon: 'image', onFiles: (f) => toast(`Got ${f[0].name}`) });
 
-  const vpJava = versionPicker({ edition: 'java', value: '26.3', allowEditionChange: true, label: 'Game version', onChange: (e, v) => toast(`Picked ${e} ${v}`) });
+  const vpJava = versionPicker({ edition: 'java', value: '26.4', allowEditionChange: true, label: 'Game version', onChange: (e, v) => toast(`Picked ${e} ${v}`) });
   const vpBedrock = versionPicker({ edition: 'bedrock', value: 'latest', onChange: (e, v) => toast(`Picked ${e} ${v}`) });
 
-  const assetPanel = assetLoadingPanel({ edition: 'java', version: '26.3', onPickJar: (f) => toast(`Using ${f.name}`), onCancel: () => toast('Cancelled') });
+  const assetPanel = assetLoadingPanel({ edition: 'java', version: '26.4', onPickJar: (f) => toast(`Using ${f.name}`), onCancel: () => toast('Cancelled') });
   let ap = 0;
   timers.push(
     setInterval(() => {
@@ -332,7 +332,7 @@ export default function kit(root: HTMLElement, _ctx: RouteContext): () => void {
               onClick: () =>
                 openModal({
                   title: 'Export texture pack',
-                  body: h('div', { class: 'stack' }, h('p', null, 'Your pack will be saved as a .zip file for Java 26.3.'), progressBar()),
+                  body: h('div', { class: 'stack' }, h('p', null, 'Your pack will be saved as a .zip file for Java 26.4.'), progressBar()),
                   actions: [
                     { label: 'Cancel' },
                     { label: 'Export', variant: 'primary', onClick: () => new Promise((r) => setTimeout(r, 1200)) },

@@ -105,7 +105,7 @@ export function editionOf(projects: Pick<TexturePackProject, 'edition'>[]): { ed
   return { edition: java.length && bedrock.length ? null : java.length ? 'java' : bedrock.length ? 'bedrock' : null, java, bedrock };
 }
 
-/** Java version to merge for by default: the newest pack's version (26.3 without Java packs). */
+/** Java version to merge for by default: the newest pack's version (26.4 without Java packs). */
 export function defaultMergeVersion(projects: Pick<TexturePackProject, 'edition' | 'version'>[]): string {
   let best: string | null = null;
   for (const p of projects) if (p.edition === 'java' && (!best || compareJavaVersions(p.version, best) > 0)) best = p.version;

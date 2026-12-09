@@ -11,7 +11,7 @@ export const SITE_ALT_NAME = 'TexturePackMaker';
 /** Home-screen label (web app manifest short_name, 12 characters at most). */
 export const SITE_SHORT_NAME = 'Pack Maker';
 export const SITE_SUMMARY =
-  'Free Minecraft texture pack, skin and shader maker that runs in the browser, for Java Edition (26.3 and every version back to 1.6.1) and Bedrock Edition.';
+  'Free Minecraft texture pack, skin and shader maker that runs in the browser, for Java Edition (26.4 and every version back to 1.6.1) and Bedrock Edition.';
 
 export const PUBLISHER = {
   name: 'Skermiebro Tech Tips',
@@ -45,7 +45,7 @@ export const GOOGLE_SITE_VERIFICATION = '';
 export const BING_SITE_VERIFICATION = '';
 
 /** When the guides and facts on the public pages were last checked. */
-export const CONTENT_UPDATED = '2026-12-02';
+export const CONTENT_UPDATED = '2026-12-09';
 
 /** Absolute URL of a site path: '/' -> SITE_URL, '/help' -> SITE_URL + 'help/', 'og-image.png' -> file URL. */
 export function absoluteUrl(path: string): string {

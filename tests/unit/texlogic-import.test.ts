@@ -206,7 +206,7 @@ test('packs without pack.mcmeta / manifest.json are recognised by their folders'
   const java = zipSync({ [`MyPack/${J}block/stone.png`]: encodePng(noisy(16, 16)) });
   const a = await importPack(fileOf(java, 'MyPack.zip'));
   assert.equal(a.project.edition, 'java');
-  assert.equal(a.project.version, '26.3');
+  assert.equal(a.project.version, '26.4');
   assert.deepEqual(Object.keys(a.project.overrides), [`${J}block/stone.png`]);
   assert.ok(a.warnings.some((w) => /pack\.mcmeta/.test(w)));
   const bed = zipSync({ 'textures/blocks/stone.png': encodePng(noisy(16, 16)) });

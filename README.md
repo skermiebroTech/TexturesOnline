@@ -1,7 +1,7 @@
 # Texture Pack Maker
 
 Make Minecraft **texture packs**, **skins** and **shaders** right in your browser — for **Java Edition**
-(26.3 by default, and every version back to 1.6.1) and **Bedrock Edition**. Free, no sign-up, and it works
+(26.4 by default, and every version back to 1.6.1) and **Bedrock Edition**. Free, no sign-up, and it works
 offline after the first visit.
 
 **Live site:** https://texturepackmaker.com (formerly https://skermiebrotech.github.io/TexturesOnline/ — the
@@ -224,7 +224,7 @@ npm test           # unit tests
 
 Some tests use real game files and a GLSL validator when they are available, and skip themselves otherwise:
 
-- `TO_FIXTURES` — a folder holding `client-26.3.jar`, `manifest.json` and `research-cache/jars/<version>.jar`
+- `TO_FIXTURES` — a folder holding `client-26.3.jar`, `client-26.4.jar`, `manifest.json` (or a newer dated copy such as `manifest-2026-12-09.json`) and `research-cache/jars/<version>.jar`
 - `GLSLANG_VALIDATOR` — path to `glslangValidator` (or have it on `PATH`)
 
 Browser end-to-end suites (need Playwright + Chromium):

@@ -7,7 +7,7 @@ import type { IconName } from '../../ui/icons';
 import { el, ic, type Child, type ElNode } from '../../app/markup';
 import { backupButtons, breadcrumbs, callout, code, ext, faqList, folderTable, link, steps, strong, tabbed, uiPath, type FaqItem } from '../../app/content/blocks';
 import { REPO_URL, SITE_NAME } from '../../app/site';
-import { F, LATEST, maxFormat, minFormat } from '../../app/content/facts';
+import { F, LATEST, maxFormat, minFormat, BLOOM_SINCE } from '../../app/content/facts';
 import { HELP_META, pageMeta } from '../../app/seo/meta';
 import type { Locale } from '../../i18n/locales';
 import { ui } from '../../i18n/ui';
@@ -451,7 +451,7 @@ export const FAQ: FaqItem[] = [
       el(
         'p',
         null,
-        'Yes. When you create a pack, pick ', strong('PvP / FPS pack'), ': the editor switches on low fire, clear glass and panes, no pumpkin blur, a smaller crosshair, smaller swords and a lower shield, as far as your version has them. The ', strong('PvP'), ' tab has a switch for each, with choices such as the fire height, five crosshair designs or your own drawing, and the sword size, plus FPS options: 8× textures and no animations. Every tweak writes normal pack files for your version (from Java 1.6.1 to 26.3, the 1.8.9 file names included) and can be switched off or undone. On Bedrock, clear glass, the pumpkin view, the crosshair and 8× textures work; low fire and held items can’t be changed by a pack there. Zoom, an FPS counter or no fog need mods. Step by step: ',
+        'Yes. When you create a pack, pick ', strong('PvP / FPS pack'), ': the editor switches on low fire, clear glass and panes, no pumpkin blur, a smaller crosshair, smaller swords and a lower shield, as far as your version has them. The ', strong('PvP'), ` tab has a switch for each, with choices such as the fire height, five crosshair designs or your own drawing, and the sword size, plus FPS options: 8× textures and no animations. Every tweak writes normal pack files for your version (from Java 1.6.1 to ${LATEST}, the 1.8.9 file names included) and can be switched off or undone. On Bedrock, clear glass, the pumpkin view, the crosshair and 8× textures work; low fire and held items can’t be changed by a pack there. Zoom, an FPS counter or no fog need mods. Step by step: `,
         link('/guides/make-a-pvp-texture-pack', 'How to make a PvP texture pack'),
         '.',
       ),
@@ -678,7 +678,7 @@ export const FAQ: FaqItem[] = [
       el(
         'p',
         null,
-        'Yes. On Java 1.17 and newer a resource pack can change Minecraft’s own shaders (colour, vignette, fog, and bloom on 26.3). On Bedrock a Vibrant Visuals pack changes the built-in lighting, sky, fog and water. Sun shadows and reflections on Java still need Iris or OptiFine. ',
+        `Yes. On Java 1.17 and newer a resource pack can change Minecraft’s own shaders (colour, vignette, fog, and bloom on ${BLOOM_SINCE} and newer). On Bedrock a Vibrant Visuals pack changes the built-in lighting, sky, fog and water. Sun shadows and reflections on Java still need Iris or OptiFine. `,
         link('/guides/make-shaders-without-mods', 'How it works'),
         '.',
       ),

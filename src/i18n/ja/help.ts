@@ -4,7 +4,7 @@
 import { el, type Child } from '../../app/markup';
 import { backupButtons, callout, code, ext, folderTable, link, steps, strong, tabbed, uiPath } from '../../app/content/blocks';
 import { REPO_URL } from '../../app/site';
-import { F, LATEST, maxFormat, minFormat } from '../../app/content/facts';
+import { BLOOM_SINCE, F, LATEST, maxFormat, minFormat } from '../../app/content/facts';
 import type { HelpText } from '../../tools/help/content';
 import { UI_JA } from './ui';
 
@@ -369,7 +369,7 @@ export const HELP: HelpText = {
       q: 'PvPパックやFPSパックは作れますか？',
       a: [
         p(
-          'はい。パックを作るときに', strong('PvP／FPSパック'), 'を選ぶと、低い炎、透明なガラスとガラス板、カボチャの視界なし、小さな照準、小さい剣、低い盾が、バージョンにあるぶんだけオンになります。', strong('PvP'), 'タブにはそれぞれのスイッチがあり、炎の高さ、5種類の照準や自分で描く照準、剣の大きさを選べます。FPS向けには8×テクスチャとアニメーションなしもあります。どの設定もバージョンに合ったふつうのパックファイル（Java版1.6.1〜26.3、1.8.9のファイル名にも対応）を書き込み、オフにしたり元に戻したりできます。統合版では透明なガラス、カボチャ、照準、8×テクスチャが使えますが、炎と手に持ったアイテムはパックでは変えられません。ズーム、FPS表示、霧を消すにはMODが必要です。手順はこちら：',
+          'はい。パックを作るときに', strong('PvP／FPSパック'), 'を選ぶと、低い炎、透明なガラスとガラス板、カボチャの視界なし、小さな照準、小さい剣、低い盾が、バージョンにあるぶんだけオンになります。', strong('PvP'), `タブにはそれぞれのスイッチがあり、炎の高さ、5種類の照準や自分で描く照準、剣の大きさを選べます。FPS向けには8×テクスチャとアニメーションなしもあります。どの設定もバージョンに合ったふつうのパックファイル（Java版1.6.1〜${LATEST}、1.8.9のファイル名にも対応）を書き込み、オフにしたり元に戻したりできます。統合版では透明なガラス、カボチャ、照準、8×テクスチャが使えますが、炎と手に持ったアイテムはパックでは変えられません。ズーム、FPS表示、霧を消すにはMODが必要です。手順はこちら：`,
           link('/guides/make-a-pvp-texture-pack', 'PvPテクスチャパックの作り方'),
           '。',
         ),
@@ -480,7 +480,7 @@ export const HELP: HelpText = {
       q: 'MODなしでシェーダーを作れますか？',
       a: [
         p(
-          `はい。Java版1.17以降では、リソースパックでMinecraft自身のシェーダーを変えられます（色、ビネット、霧、${LATEST}ではブルームも）。統合版では、バイブラントビジュアルズのパックで組み込みのライティング、空、霧、水を変えられます。Java版で太陽の影や反射を出すには、今もIrisかOptiFineが必要です。`,
+          `はい。Java版1.17以降では、リソースパックでMinecraft自身のシェーダーを変えられます（色、ビネット、霧、${BLOOM_SINCE}以降はブルームも）。統合版では、バイブラントビジュアルズのパックで組み込みのライティング、空、霧、水を変えられます。Java版で太陽の影や反射を出すには、今もIrisかOptiFineが必要です。`,
           link('/guides/make-shaders-without-mods', '仕組みを見る'),
           '。',
         ),

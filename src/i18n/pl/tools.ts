@@ -4,7 +4,7 @@
 
 import { el, type Child } from '../../app/markup';
 import { code, figure, link, strong, toolCallout } from '../../app/content/blocks';
-import { F, LATEST } from '../../app/content/facts';
+import { BLOOM_SINCE, F, IRIS_UP_TO, LATEST } from '../../app/content/facts';
 import type { IntroTool, ToolIntroText } from '../../app/content/tools';
 import { discLengths } from '../../app/content/discs';
 import { SHOTS } from './shots';
@@ -431,8 +431,8 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
           'div',
           { class: 'tool-intro-card' },
           el(sub, null, 'Jak długi może być utwór?'),
-          p('W Javie 1.21 i nowszych każda płyta ma stałą długość: szafa grająca zatrzymuje ją sekundę po tym, jak skończyłby się oryginalny utwór, nawet jeśli twój plik jest dłuższy. Wybierz płytę co najmniej tak długą jak twój utwór. Długości w Javie 26.3:'),
-          discLengths('Długości płyt w Javie 26.3'),
+          p(`W Javie 1.21 i nowszych każda płyta ma stałą długość: szafa grająca zatrzymuje ją sekundę po tym, jak skończyłby się oryginalny utwór, nawet jeśli twój plik jest dłuższy. Wybierz płytę co najmniej tak długą jak twój utwór. Długości w Javie ${LATEST}:`),
+          discLengths(`Długości płyt w Javie ${LATEST}`),
         ),
         el(
           'div',
@@ -520,7 +520,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
         el(sub, null, 'Jak działa połysk'),
         p('Gra nie maluje połysku na wierzchu: dodaje światło obrazka połysku do przedmiotu, pod kątem, w ruchu i powtórzone. Dlatego jasne kolory świecą, ciemne prawie nie widać, a czarny niczego nie dodaje. Jeden gładki kolor daje równy połysk, a smugi dają przesuwające się pasy.'),
         p(strong('Java, starsze wersje:'), ' jeden obrazek do wszystkiego, ', code('textures/misc/enchanted_item_glint.png'), '.'),
-        p(strong('Java, nowsze wersje:'), ' ', code('misc/enchanted_glint_item.png'), ' dla przedmiotów i drugi obrazek dla zbroi: ', code('misc/enchanted_glint_entity.png'), ' albo, w 26.3, ', code('misc/enchanted_glint_armor.png'), '.'),
+        p(strong('Java, nowsze wersje:'), ' ', code('misc/enchanted_glint_item.png'), ' dla przedmiotów i drugi obrazek dla zbroi: ', code('misc/enchanted_glint_entity.png'), ' albo, od 26.3, ', code('misc/enchanted_glint_armor.png'), '.'),
         p(strong('Bedrock:'), ' ', code('textures/misc/enchanted_item_glint.png'), ' dla przedmiotów i ', code('textures/misc/enchanted_actor_glint.png'), ' dla zbroi i mobów.'),
         p('Edytor otwiera to, co ma twoja wersja. W Javie 1.19 i nowszych gracze mogą też spowolnić albo osłabić połysk w ustawieniach dostępności.'),
       ),
@@ -1285,14 +1285,14 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     lead: ['Wybierz, gdzie grasz, weź preset, przesuń kilka suwaków i oglądaj podgląd 3D na żywo ze zmianą dnia i nocy. Potem eksportujesz paczkę, która od razu może trafić do gry.'],
     featureList: [
       'Paczki shaderów do Irisa i OptiFine dla Javy: cienie, falujące rośliny, woda, bloom, promienie światła, tone mapping i color grading',
-      `Shadery do czystej Javy bez modów: color grading, winieta, mgła, a od ${LATEST} także bloom`,
+      `Shadery do czystej Javy bez modów: color grading, winieta, mgła, a od ${BLOOM_SINCE} także bloom`,
       'Paczki Vibrant Visuals do Bedrocka: światło, niebo, mgła, woda i color grading',
       'Presety, pogrupowane suwaki i podgląd 3D na żywo ze zmianą dnia i nocy',
       'Każdy wygenerowany shader jest sprawdzany pod kątem błędów kompilacji',
     ],
     features: [
-      [strong('Paczki shaderów do Irisa i OptiFine'), ` (Java, wymaga moda): cienie od słońca, falujące rośliny, woda, bloom, promienie światła, tone mapping i color grading, wszystko do ustawienia także w grze. Iris obsługuje Javę od 1.16.5 do ${LATEST}; OptiFine sięga do 26.2.`],
-      [strong('Czysta Java, bez modów:'), ` paczka zasobów, która zmienia shadery twojej wersji – color grading, winieta, mgła, a od ${LATEST} także bloom na cały ekran. Wymaga Javy 1.17 albo nowszej.`],
+      [strong('Paczki shaderów do Irisa i OptiFine'), ` (Java, wymaga moda): cienie od słońca, falujące rośliny, woda, bloom, promienie światła, tone mapping i color grading, wszystko do ustawienia także w grze. Iris obsługuje Javę od 1.16.5 do ${IRIS_UP_TO}; OptiFine sięga do 26.2.`],
+      [strong('Czysta Java, bez modów:'), ` paczka zasobów, która zmienia shadery twojej wersji – color grading, winieta, mgła, a od ${BLOOM_SINCE} także bloom na cały ekran. Wymaga Javy 1.17 albo nowszej.`],
       [strong('Vibrant Visuals w Bedrocku:'), ' paczka ustawień światła słonecznego, nieba, mgły, wody i color gradingu na urządzeniach, które obsługują Vibrant Visuals.'],
       ['Presety, pogrupowane suwaki i podgląd 3D na żywo ze zmianą dnia i nocy. Każdy wygenerowany shader jest sprawdzany pod kątem błędów kompilacji.'],
     ],

@@ -354,7 +354,7 @@ test('packs for older Java versions get the target version’s texture names fir
     { [`${J}blocks/sea_lantern.png.mcmeta`]: anim, 'assets/minecraft/models/block/dirt.json': jsonBlob({ parent: 'block/cube_all', textures: { all: 'blocks/dirt' } }) },
   );
   assert.equal(defaultMergeVersion([old, modern]), '26.3');
-  assert.equal(defaultMergeVersion([]), '26.3');
+  assert.equal(defaultMergeVersion([]), '26.4');
   const { project, report } = await mergePacks([modern, old], { renames: RENAMES });
   assert.equal(project.version, '26.3');
   assert.ok(await same(project.overrides[`${J}block/stone.png`], RED), 'the top pack still wins after renaming');

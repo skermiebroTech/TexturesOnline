@@ -64,9 +64,9 @@ export const PVP_EXAMPLE_FILES: PvpExample[] = [
     },
   },
   {
-    label: 'Java 1.20.2 – 26.3',
+    label: 'Java 1.20.2 – 26.4',
     edition: 'java',
-    version: '26.3',
+    version: '26.4',
     files: {
       lowFire: 'assets/minecraft/textures/block/fire_1.png',
       glass: 'assets/minecraft/textures/block/glass.png',
@@ -113,7 +113,7 @@ export const PVP_SWORD_189 = `{
 `;
 
 /**
- * The same for Java 1.9 and newer (here 26.3): the sword takes its hand poses from item/handheld, so
+ * The same for Java 1.9 and newer (here 26.4): the sword takes its hand poses from item/handheld, so
  * the file gets both first-person slots, worked out from handheld's.
  */
 export const PVP_SWORD_LATEST = `{

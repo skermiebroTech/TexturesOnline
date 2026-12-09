@@ -1,6 +1,6 @@
 {
 "format": 1,
-"java": "26.3",
+"java": "26.4",
 "bedrock": "1.26.50.4",
 "pairs": [
 ["block/acacia_door_bottom","blocks/door_acacia_lower"],

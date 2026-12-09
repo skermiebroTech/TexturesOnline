@@ -136,6 +136,13 @@ export const META_PL: MetaTranslation = {
       label: 'Formaty paczek wszystkich wersji',
       blurb: `Format paczki każdej wersji Javy do ${LATEST} i generator pack.mcmeta.`,
     },
+    'minecraft-26-4-texture-pack-changes': {
+      title: 'Minecraft 26.4: co się zmienia w paczkach tekstur',
+      h1: 'Co się zmienia w paczkach tekstur w Minecraft 26.4',
+      description: 'Minecraft 26.4 używa formatu paczki 104 i dodaje 54 tekstury. Co namalować, które sprite’y i modele się psują i jak za darmo zaktualizować paczkę.',
+      label: 'Paczki tekstur w 26.4',
+      blurb: 'Format paczki 104, nowe tekstury i to, co psuje się w paczce dla 26.3.',
+    },
     'make-a-skin': {
       title: 'Jak zrobić własnego skina do Minecrafta (Java i Bedrock)',
       h1: 'Jak zrobić własnego skina do Minecrafta',
@@ -195,7 +202,7 @@ export const META_PL: MetaTranslation = {
     'make-a-pvp-texture-pack': {
       title: 'Jak zrobić paczkę tekstur PvP do Minecrafta (Java i Bedrock)',
       h1: 'Jak zrobić paczkę tekstur PvP do Minecrafta',
-      description: 'Zrób za darmo paczkę PvP do Minecrafta: niski ogień, czyste szkło, mniejsze miecze, własny celownik i tekstury 8× dla FPS, od 1.8.9 do 26.3.',
+      description: `Zrób za darmo paczkę PvP do Minecrafta: niski ogień, czyste szkło, mniejsze miecze, własny celownik i tekstury 8× dla FPS, od 1.8.9 do ${LATEST}.`,
       label: 'Paczka PvP',
       blurb: 'Niski ogień, czyste szkło, mniejsze miecze, celownik i tekstury dla FPS.',
     },

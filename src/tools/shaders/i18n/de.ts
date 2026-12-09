@@ -123,7 +123,7 @@ const DE: ShadersLanguage = {
           waving: 'Wehende Pflanzen in manchen Versionen',
         },
         limits: {
-          version: 'Für genau eine Version gemacht: wähle deine (26.3 ist voreingestellt)',
+          version: 'Für genau eine Version gemacht: wähle deine (26.4 ist voreingestellt)',
           shadows: 'Keine Sonnenschatten oder Spiegelungen (dafür braucht es Iris)',
           min: 'Braucht Java 1.17 oder neuer',
         },

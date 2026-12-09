@@ -125,7 +125,7 @@ const FR: ShadersLanguage = {
           waving: 'Des plantes qui ondulent dans certaines versions',
         },
         limits: {
-          version: 'Fait pour une seule version exacte : choisis la tienne (26.3 par défaut)',
+          version: 'Fait pour une seule version exacte : choisis la tienne (26.4 par défaut)',
           shadows: 'Pas d’ombres du soleil ni de reflets (il faut Iris pour ça)',
           min: 'Il faut Java 1.17 ou plus récent',
         },

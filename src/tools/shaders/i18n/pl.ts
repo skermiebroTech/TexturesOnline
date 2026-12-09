@@ -126,7 +126,7 @@ const PL: ShadersLanguage = {
           waving: 'Falujące rośliny w niektórych wersjach',
         },
         limits: {
-          version: 'Do jednej konkretnej wersji: wybierz swoją (domyślnie 26.3)',
+          version: 'Do jednej konkretnej wersji: wybierz swoją (domyślnie 26.4)',
           shadows: 'Bez cieni od słońca i odbić (do tego potrzebny jest Iris)',
           min: 'Wymaga Javy 1.17 albo nowszej',
         },

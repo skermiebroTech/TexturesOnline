@@ -123,7 +123,7 @@ const PT_BR: ShadersLanguage = {
           waving: 'Plantas balançando em algumas versões',
         },
         limits: {
-          version: 'Feito para uma versão exata: escolha a sua (26.3 por padrão)',
+          version: 'Feito para uma versão exata: escolha a sua (26.4 por padrão)',
           shadows: 'Sem sombras do sol ou reflexos (isso precisa do Iris)',
           min: 'Precisa do Java 1.17 ou mais novo',
         },

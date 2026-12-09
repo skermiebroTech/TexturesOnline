@@ -1545,7 +1545,7 @@
   "item/filled_map_markings",
   "item/light"
 ]},
-{"version": "26.4-pre-1", "renames": {
+{"version": "26.4", "renames": {
   "gui/sprites/friends/button": "gui/sprites/friends/tab",
   "gui/sprites/friends/button_highlighted": "gui/sprites/friends/tab_highlighted",
   "gui/sprites/friends/loading": "gui/sprites/widget/loading",

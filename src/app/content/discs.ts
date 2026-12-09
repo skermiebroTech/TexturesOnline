@@ -4,13 +4,13 @@
 import { el, type ElNode } from '../markup';
 
 /**
- * How long the jukebox plays each disc in Java 26.3 (length_in_seconds of the game's
+ * How long the jukebox plays each disc in Java 26.4 (length_in_seconds of the game's
  * data/minecraft/jukebox_song files), longest first. The names are the songs' titles as the game
  * shows them, the same in every language.
  */
 export const DISC_LENGTHS: readonly (readonly [string, number])[] = [
   ['blocks', 345], ['Precipice', 299], ['ward', 251], ['wait', 238], ['Bounce', 234], ['Relic', 218], ['mall', 197], ['otherside', 195],
-  ['strad', 188], ['cat', 185], ['chirp', 185], ['13', 178], ['5', 178], ['Creator', 176], ['Tears', 175], ['far', 174], ['stal', 150],
+  ['strad', 188], ['cat', 185], ['chirp', 185], ['13', 178], ['5', 178], ['Creator', 176], ['Tears', 175], ['far', 174], ['Flurry', 154], ['stal', 150],
   ['Pigstep', 149], ['Lava Chicken', 134], ['mellohi', 96], ['Creator (Music Box)', 73], ['11', 71],
 ];
 

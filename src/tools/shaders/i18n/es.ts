@@ -123,7 +123,7 @@ const ES: ShadersLanguage = {
           waving: 'Plantas que se mecen en algunas versiones',
         },
         limits: {
-          version: 'Hecho para una versión exacta: elige la tuya (26.3 por defecto)',
+          version: 'Hecho para una versión exacta: elige la tuya (26.4 por defecto)',
           shadows: 'Sin sombras del sol ni reflejos (para eso hace falta Iris)',
           min: 'Necesita Java 1.17 o posterior',
         },

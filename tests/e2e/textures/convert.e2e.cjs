@@ -1,12 +1,16 @@
 // End-to-end test of the texture pack converter in Chromium.
 // Usage: NODE_PATH=$(npm root -g) TO_FIXTURES=<dir> node tests/e2e/textures/convert.e2e.cjs [baseUrl] [--shots <dir>]
 // Builds tiny packs on the fly (original pixel art, no game files): a Java 1.12.2 pack, a Bedrock
-// pack and a zip of loose PNGs. Java 26.3 game files come from TO_FIXTURES (client jar, routed
+// pack and a zip of loose PNGs. The default Java version's game files come from TO_FIXTURES (client jar, routed
 // locally) or the real network; Bedrock game files come from GitHub (network needed).
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { ROOT, startVite, launch, routeMojang, fixturesDir, unzip, decodePng } = require('./lib.cjs');
+const { ROOT, startVite, launch, routeMojang, fixturesDir, unzip, decodePng, defaultJava, mcmetaFor } = require('./lib.cjs');
+
+/** The default Java version (the converter's target) and the pack.mcmeta fields of a pack for it alone. */
+const V = defaultJava(fixturesDir());
+const VMETA = fixturesDir() ? mcmetaFor(fixturesDir(), V) : { min_format: 104, max_format: 104 };
 
 const argv = process.argv.slice(2);
 const baseArg = argv.find((a) => /^https?:/.test(a));
@@ -142,7 +146,7 @@ async function shot(page, name) {
     check('nothing to convert before a pack is chosen', await page.isDisabled('.cv-go'));
     await shot(page, 'convert-1-start');
 
-    // ---------------------------------------------------------------- Java 1.12.2 -> Java 26.3
+    // ---------------------------------------------------------------- Java 1.12.2 -> the default Java version
     await openSource(page, packs.java);
     const badgeText = await page.textContent('.cv-pack-badges');
     check('detected a Java 1.12.2 pack', /Java 1\.12\.2/.test(badgeText), badgeText);
@@ -150,16 +154,16 @@ async function shot(page, name) {
     check('Bedrock is the default target for a Java pack', (await page.getAttribute('.cv-ed[data-value="bedrock"]', 'aria-checked')) === 'true');
     await shot(page, 'convert-2-pack');
     await page.click('.cv-ed[data-value="java"]');
-    await page.waitForFunction(() => /26\.3/.test(document.querySelector('.cv-version .vp-trigger')?.textContent ?? ''));
-    check('Java 26.3 is the default Java version', true);
-    await convertTo(page, 'java', '26.3');
+    await page.waitForFunction((v) => (document.querySelector('.cv-version .vp-trigger')?.textContent ?? '').includes(v), V);
+    check(`Java ${V} is the default Java version`, true);
+    await convertTo(page, 'java', V);
     await shot(page, 'convert-3-result-java');
     const head = await page.textContent('.cv-res-titles h2');
-    check('result: all 3 textures converted to Java 26.3', /All 3 textures converted/.test(head), head.trim());
+    check(`result: all 3 textures converted to Java ${V}`, /All 3 textures converted/.test(head), head.trim());
     const j = await download(page);
     check('Java download is a .zip', j.name.endsWith('.zip'), j.name);
     const mcmeta = json(j.zip['pack.mcmeta']);
-    check('pack.mcmeta targets 26.3', JSON.stringify(mcmeta?.pack?.min_format) === '[97,1]' && mcmeta.pack.max_format === 97, JSON.stringify(mcmeta?.pack));
+    check(`pack.mcmeta targets ${V}`, JSON.stringify(mcmeta?.pack?.min_format) === JSON.stringify(VMETA.min_format) && mcmeta.pack.max_format === VMETA.max_format, JSON.stringify(mcmeta?.pack));
     check('description carried over', mcmeta?.pack?.description === 'Old school pack');
     check('blocks/stone.png renamed to block/stone.png', !!j.zip[`${J}block/stone.png`] && !j.zip[`${J}blocks/stone.png`]);
     check('blocks/grass_top.png renamed to block/grass_block_top.png', !!j.zip[`${J}block/grass_block_top.png`]);
@@ -175,11 +179,11 @@ async function shot(page, name) {
     await page.waitForURL(/textures\/[0-9a-f-]+\/?$/, { timeout: 15000 });
     await page.waitForFunction(() => !!window.__tx && document.querySelector('.tx-main'), null, { timeout: 120000 });
     const opened = await page.evaluate(() => ({ name: window.__tx.store.project.name, version: window.__tx.store.project.version, edited: window.__tx.store.isEdited('assets/minecraft/textures/block/stone.png') }));
-    check('"Open in editor" opens the converted project', opened.name === 'Old School (Java 26.3)' && opened.version === '26.3' && opened.edited, JSON.stringify(opened));
+    check('"Open in editor" opens the converted project', opened.name === `Old School (Java ${V})` && opened.version === V && opened.edited, JSON.stringify(opened));
     await page.goto(base + 'textures');
     await page.waitForSelector('.tx-rc');
     const names = await page.$$eval('.tx-rc-name', (els) => els.map((e) => e.textContent.trim()));
-    check('converted pack is listed with the texture projects', names.includes('Old School (Java 26.3)'), names.join(', '));
+    check('converted pack is listed with the texture projects', names.includes(`Old School (Java ${V})`), names.join(', '));
 
     // ---------------------------------------------------------------- Java -> Bedrock
     await page.goto(base + 'texture-pack-converter');
@@ -206,12 +210,12 @@ async function shot(page, name) {
     check('detected a Bedrock pack', /Bedrock/.test(await page.textContent('.cv-pack-badges')));
     check('Bedrock target is disabled for a Bedrock pack', await page.isDisabled('.cv-ed[data-value="bedrock"]'));
     check('Java is selected for a Bedrock pack', (await page.getAttribute('.cv-ed[data-value="java"]', 'aria-checked')) === 'true');
-    await convertTo(page, 'java', '26.3');
+    await convertTo(page, 'java', V);
     await shot(page, 'convert-6-result-b2j');
     const bj = await download(page);
     check('Bedrock -> Java: stone at block/stone.png', !!bj.zip[`${J}block/stone.png`]);
     const bm = json(bj.zip['pack.mcmeta']);
-    check('Bedrock -> Java: pack.mcmeta for 26.3 with the manifest description', bm?.pack?.max_format === 97 && bm.pack.description === 'Made on a phone', JSON.stringify(bm?.pack));
+    check(`Bedrock -> Java: pack.mcmeta for ${V} with the manifest description`, bm?.pack?.max_format === VMETA.max_format && bm.pack.description === 'Made on a phone', JSON.stringify(bm?.pack));
     check('Bedrock -> Java: flipbook became .mcmeta', json(bj.zip[`${J}block/sea_lantern.png.mcmeta`])?.animation?.frametime === 3);
     check('Bedrock -> Java: pack.png from pack_icon.png', !!bj.zip['pack.png']);
 

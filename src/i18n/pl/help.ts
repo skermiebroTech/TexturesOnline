@@ -4,7 +4,7 @@
 import { el, type Child } from '../../app/markup';
 import { backupButtons, callout, code, ext, folderTable, link, steps, strong, tabbed, uiPath } from '../../app/content/blocks';
 import { REPO_URL } from '../../app/site';
-import { F, LATEST, maxFormat, minFormat } from '../../app/content/facts';
+import { BLOOM_SINCE, F, LATEST, maxFormat, minFormat } from '../../app/content/facts';
 import type { HelpText } from '../../tools/help/content';
 import { UI_PL } from './ui';
 import { BEDROCK, IRIS, JAVA, LAUNCHER, OPTIFINE } from './game-ui';
@@ -388,7 +388,7 @@ export const HELP: HelpText = {
       q: 'Mogę zrobić paczkę PvP albo FPS?',
       a: [
         p(
-          'Tak. Przy tworzeniu paczki wybierz ', strong('Paczka PvP / FPS'), ': edytor włączy niski ogień, czyste szkło i szyby, brak ramki dyni, mniejszy celownik, mniejsze miecze i niżej trzymaną tarczę, o ile twoja wersja je ma. W zakładce ', strong('PvP'), ' każde z nich ma przełącznik, z opcjami takimi jak wysokość ognia, pięć celowników albo własnoręcznie narysowany i rozmiar miecza, do tego opcje FPS: tekstury 8× i brak animacji. Każda opcja zapisuje zwykłe pliki paczki dla twojej wersji (od Javy 1.6.1 do 26.3, z nazwami plików z 1.8.9) i można ją wyłączyć albo cofnąć. W Bedrocku działają czyste szkło, ramka dyni, celownik i tekstury 8×; ognia i trzymanych przedmiotów paczka nie może tam zmienić. Przybliżenie, licznik FPS albo brak mgły wymagają modów. Krok po kroku: ',
+          'Tak. Przy tworzeniu paczki wybierz ', strong('Paczka PvP / FPS'), ': edytor włączy niski ogień, czyste szkło i szyby, brak ramki dyni, mniejszy celownik, mniejsze miecze i niżej trzymaną tarczę, o ile twoja wersja je ma. W zakładce ', strong('PvP'), ` każde z nich ma przełącznik, z opcjami takimi jak wysokość ognia, pięć celowników albo własnoręcznie narysowany i rozmiar miecza, do tego opcje FPS: tekstury 8× i brak animacji. Każda opcja zapisuje zwykłe pliki paczki dla twojej wersji (od Javy 1.6.1 do ${LATEST}, z nazwami plików z 1.8.9) i można ją wyłączyć albo cofnąć. W Bedrocku działają czyste szkło, ramka dyni, celownik i tekstury 8×; ognia i trzymanych przedmiotów paczka nie może tam zmienić. Przybliżenie, licznik FPS albo brak mgły wymagają modów. Krok po kroku: `,
           link('/guides/make-a-pvp-texture-pack', 'Jak zrobić paczkę PvP'),
           '.',
         ),
@@ -507,7 +507,7 @@ export const HELP: HelpText = {
       q: 'Mogę zrobić shadery bez modów?',
       a: [
         p(
-          `Tak. Od Javy 1.17 paczka zasobów może zmieniać własne shadery Minecrafta (kolor, winieta, mgła, a w ${LATEST} także bloom). W Bedrocku paczka Vibrant Visuals zmienia wbudowane światło, niebo, mgłę i wodę. Cienie od słońca i odbicia w Javie dalej wymagają Irisa albo OptiFine. `,
+          `Tak. Od Javy 1.17 paczka zasobów może zmieniać własne shadery Minecrafta (kolor, winieta, mgła, a od ${BLOOM_SINCE} także bloom). W Bedrocku paczka Vibrant Visuals zmienia wbudowane światło, niebo, mgłę i wodę. Cienie od słońca i odbicia w Javie dalej wymagają Irisa albo OptiFine. `,
           link('/guides/make-shaders-without-mods', 'Jak to działa'),
           '.',
         ),

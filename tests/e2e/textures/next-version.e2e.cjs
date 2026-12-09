@@ -1,5 +1,6 @@
-// End-to-end checks of every tool on the newest Java development version (lib.cjs NEXT_VERSION, e.g.
-// 26.4-pre-1), with its real client jar from the fixtures (client-<version>.jar next to client-26.3.jar).
+// End-to-end checks of every tool on the newest Java version the fixtures have a jar for (lib.cjs
+// NEXT_VERSION: the 26.4 release, first written for 26.4-pre-1), with its real client jar from the fixtures
+// (client-<version>.jar next to client-26.3.jar).
 // Skips when that jar isn't there. Texture editor: the version is picked with the snapshots switch,
 // its new textures are listed with categories, new blocks and items show in 3D, animated textures
 // play, the zip has the version's pack format; a 26.3 pack switched to it is told which textures the
