@@ -124,7 +124,7 @@ function fmtLabel(f: PackFormat): string {
 }
 
 /**
- * Validates the `pack` section exactly as Minecraft 1.21.9 – 26.3 does and returns the declared
+ * Validates the `pack` section exactly as Minecraft 1.21.9 – 26.4 does and returns the declared
  * range. Throws with the game's reason when the pack would show as "(Broken or incompatible)".
  */
 export function validatePackSection(pack: unknown): PackRange {

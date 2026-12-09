@@ -23,7 +23,7 @@ export const PACK_ACCEPT = '.zip,.mcpack,.mcaddon';
 
 const STORE_FORMAT = 1;
 
-/** Game version whose vanilla textures the preview uses: Iris 26.3, vanilla shaders their version, Bedrock the latest. */
+/** Game version whose vanilla textures the preview uses: Iris the default Java version, vanilla shaders their version, Bedrock the latest. */
 export function previewVersionFor(target: Pick<ShaderTargetInfo, 'id' | 'edition'>, projectVersion: string): string {
   if (target.edition === 'bedrock') return 'latest';
   if (target.id === 'java-vanilla' && projectVersion) return projectVersion;

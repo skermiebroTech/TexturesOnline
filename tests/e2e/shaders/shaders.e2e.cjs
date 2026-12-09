@@ -4,7 +4,8 @@
 //
 // Usage: NODE_PATH=$(npm root -g) node tests/e2e/shaders/shaders.e2e.cjs [baseUrl] [targets]
 //   Without a baseUrl the app is built into a temp folder and served with `vite preview`.
-//   Java files come from Mojang's servers (the vanilla export downloads the 26.3 shader files).
+//   Java files come from Mojang's servers (the vanilla export downloads the shader files of the
+//   default version, 26.4).
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -170,18 +171,21 @@ async function runTarget(browser, base, target) {
     const min = pf(meta.pack.min_format, 0);
     const max = pf(meta.pack.max_format, Infinity);
     const inRange = (major, minor) => (major > min.major || (major === min.major && minor >= min.minor)) && (major < max.major || (major === max.major && minor <= max.minor));
-    assert.ok(inRange(97, 1), `26.3 (97.1) accepted by ${JSON.stringify(meta.pack)}`);
-    assert.ok(!inRange(96, 0) && !inRange(98, 0), 'range is 26.3 only');
-    assert.ok(!('supported_formats' in meta.pack), 'no supported_formats on a 26.3-only pack');
-    assert.match(meta.pack.description, /26\.3/);
+    // the default version: 26.4, resource pack format 104 (26.3 was 97.1)
+    assert.ok(inRange(104, 0), `26.4 (104) accepted by ${JSON.stringify(meta.pack)}`);
+    assert.ok(!inRange(97, 1) && !inRange(105, 0), 'range is 26.4 only');
+    assert.ok(!('supported_formats' in meta.pack), 'no supported_formats on a 26.4-only pack');
+    assert.match(meta.pack.description, /26\.4/);
     assert.ok(names.includes('pack.png'));
     assert.ok(names.includes('assets/minecraft/post_effect/end_of_frame.json'), 'end_of_frame post effect');
-    JSON.parse(text('assets/minecraft/post_effect/end_of_frame.json'));
+    const eof = JSON.parse(text('assets/minecraft/post_effect/end_of_frame.json'));
+    // 26.4 has no core/screenquad any more: its post effects draw with core/screentriangle
+    assert.ok(eof.passes.every((p) => p.vertex_shader === 'minecraft:core/screentriangle'), 'end_of_frame passes use core/screentriangle');
     const shaders = names.filter((n) => /^assets\/minecraft\/shaders\/.+\.(fsh|vsh|glsl)$/.test(n));
     assert.ok(shaders.length > 0, 'patched shader files');
     const all = shaders.map(text).join('\n');
     assert.match(all, /1\.37/, 'contrast value baked into the shaders');
-    step(`vanilla pack: pack.mcmeta 97.1, end_of_frame + ${shaders.length} shader files`);
+    step(`vanilla pack: pack.mcmeta 104, end_of_frame + ${shaders.length} shader files`);
   } else {
     const manifest = JSON.parse(text('manifest.json'));
     assert.ok(manifest.capabilities.includes('pbr'), 'pbr capability');

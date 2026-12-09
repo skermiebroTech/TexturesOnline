@@ -224,18 +224,18 @@ test('java renames: every 1.12.2 texture reaches a 26.3 path or is listed as rem
   assert.ok(artReached > art.length * 0.9, `only ${artReached} of ${art.length} non-GUI textures reach 26.3 (${reached} reached, ${removed} removed overall)`);
 });
 
-const PRE = '26.4-pre-1';
+const PRE = '26.4';
 test(`java renames: the ${PRE} step matches its jars (keys gone, targets new)`, { skip: javaJarPath('26.3') && javaJarPath(PRE) ? false : NO_JAR(`26.3 and ${PRE}`) }, async () => {
   const r = await renames();
-  const step = r.steps.find((s) => s.version === PRE);
-  if (!step) return; // replaced by the 26.4 release step
+  const step = r.steps.find((s) => s.version === PRE)!;
+  assert.ok(step, `a ${PRE} step`);
   const before = jarTextures('26.3')!;
   const after = jarTextures(PRE)!;
   for (const [from, to] of Object.entries(step.renames)) {
     assert.ok(before.has(from) && !after.has(from), `${from} should exist in 26.3 only`);
     for (const t of Array.isArray(to) ? to : [to]) assert.ok(after.has(t), `${t} should exist in ${PRE}`);
   }
-  // Every texture that left with 26.4-pre-1 is renamed or listed as removed
+  // Every texture that left with 26.4 is renamed or listed as removed
   const gone = [...before].filter((p) => !after.has(p));
   assert.deepEqual(gone.filter((p) => !(p in step.renames) && !step.removed?.includes(p)), []);
   for (const p of step.removed ?? []) assert.ok(before.has(p) && !after.has(p));

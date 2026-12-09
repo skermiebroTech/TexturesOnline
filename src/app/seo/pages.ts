@@ -8,6 +8,7 @@ import { footer, type NavTool } from '../content/chrome';
 import type { Crumb } from '../content/blocks';
 import { INTRO_MODULES, toolIntro, toolIntroIn, type IntroTool } from '../content/tools';
 import { absoluteUrl, SITE_NAME } from '../site';
+import { LATEST } from '../content/facts';
 import { ABOUT_META, ALL_META, GUIDES, GUIDES_META, HELP_META, HOME_META, PRIVACY_META, TOOL_META, guidesIn, metaLocale, metaRoute, pageLocales, pageMeta, pagePath, type PageMeta } from './meta';
 import {
   APP_ID,
@@ -71,7 +72,7 @@ export interface PrerenderPage {
 
 export const SCREENSHOTS: Record<IntroTool | 'home', Screenshot> = {
   home: DEFAULT_SCREENSHOT,
-  textures: { path: 'screenshots/textures.jpg', width: 1280, height: 800, caption: 'Texture Pack Maker texture tool: one-click styles and a new pack for Java 26.3 or Bedrock' },
+  textures: { path: 'screenshots/textures.jpg', width: 1280, height: 800, caption: `Texture Pack Maker texture tool: one-click styles and a new pack for Java ${LATEST} or Bedrock` },
   painting: { path: 'screenshots/textures.jpg', width: 1280, height: 800, caption: 'Texture Pack Maker painting maker: a new pack that opens on the game’s paintings, for Java or Bedrock' },
   gui: { path: 'screenshots/textures.jpg', width: 1280, height: 800, caption: 'Texture Pack Maker GUI maker: a new pack that opens on the hotbar, hearts and menus with a live preview' },
   disc: { path: 'screenshots/textures.jpg', width: 1280, height: 800, caption: 'Texture Pack Maker music disc maker: a new pack that opens on the music discs, ready for your own song' },

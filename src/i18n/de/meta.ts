@@ -136,6 +136,13 @@ export const META_DE: MetaTranslation = {
       label: 'Pack-Formate aller Versionen',
       blurb: `Das Pack-Format jeder Java-Version bis ${LATEST}, plus pack.mcmeta-Generator.`,
     },
+    'minecraft-26-4-texture-pack-changes': {
+      title: 'Minecraft 26.4: Was sich für Texture Packs ändert',
+      h1: 'Was sich in Minecraft 26.4 für Texture Packs ändert',
+      description: 'Minecraft 26.4 nutzt Pack-Format 104 und bringt 54 Texturen. Was du malen kannst, welche GUI-Sprites und Modelle kaputtgehen und wie du dein Pack updatest.',
+      label: 'Texture Packs in 26.4',
+      blurb: 'Pack-Format 104, die neuen Texturen und was in einem Pack für 26.3 kaputtgeht.',
+    },
     'make-a-skin': {
       title: 'Eigenen Minecraft Skin erstellen (Java & Bedrock)',
       h1: 'Eigenen Minecraft Skin erstellen',
@@ -195,7 +202,7 @@ export const META_DE: MetaTranslation = {
     'make-a-pvp-texture-pack': {
       title: 'PvP-Texture-Pack für Minecraft erstellen (Java & Bedrock)',
       h1: 'PvP-Texture-Pack für Minecraft erstellen',
-      description: 'Minecraft-PvP-Texture-Pack gratis erstellen: niedriges Feuer, klares Glas, kleinere Schwerter, eigenes Fadenkreuz und 8×-FPS-Texturen, für 1.8.9 bis 26.3.',
+      description: `Minecraft-PvP-Texture-Pack gratis erstellen: niedriges Feuer, klares Glas, kleinere Schwerter, eigenes Fadenkreuz und 8×-FPS-Texturen, für 1.8.9 bis ${LATEST}.`,
       label: 'PvP-Pack erstellen',
       blurb: 'Niedriges Feuer, klares Glas, kleinere Schwerter, Fadenkreuz und FPS-Texturen.',
     },

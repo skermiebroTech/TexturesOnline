@@ -3,7 +3,7 @@
 
 import { el, type Child } from '../../app/markup';
 import { code, figure, link, strong, toolCallout } from '../../app/content/blocks';
-import { F, LATEST } from '../../app/content/facts';
+import { BLOOM_SINCE, F, IRIS_UP_TO, LATEST } from '../../app/content/facts';
 import type { IntroTool, ToolIntroText } from '../../app/content/tools';
 import { discLengths } from '../../app/content/discs';
 import { SHOTS } from './shots';
@@ -428,8 +428,8 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
           'div',
           { class: 'tool-intro-card' },
           el(sub, null, 'Combien de temps peut durer la chanson ?'),
-          p('Sur Java 1.21 et plus récent, chaque disque a une durée fixe : le juke-box l’arrête une seconde après la fin de la chanson d’origine, même si ton fichier est plus long. Choisis un disque qui dure au moins autant que ta chanson. Les durées dans Java 26.3 :'),
-          discLengths('Durée des disques dans Java 26.3'),
+          p(`Sur Java 1.21 et plus récent, chaque disque a une durée fixe : le juke-box l’arrête une seconde après la fin de la chanson d’origine, même si ton fichier est plus long. Choisis un disque qui dure au moins autant que ta chanson. Les durées dans Java ${LATEST} :`),
+          discLengths(`Durée des disques dans Java ${LATEST}`),
         ),
         el(
           'div',
@@ -517,7 +517,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
         el(sub, null, 'Comment marche l’éclat'),
         p('Le jeu ne peint pas l’éclat par-dessus : il ajoute la lumière de l’image de l’éclat à l’objet, inclinée, en mouvement et répétée. C’est pour ça que les couleurs claires brillent, que les sombres se voient à peine et que le noir n’ajoute rien. Une seule couleur unie donne un reflet régulier ; des traînées donnent les bandes qui défilent.'),
         p(strong('Java, anciennes versions :'), ' une image pour tout, ', code('textures/misc/enchanted_item_glint.png'), '.'),
-        p(strong('Java, versions récentes :'), ' ', code('misc/enchanted_glint_item.png'), ' pour les objets et une deuxième image pour les armures : ', code('misc/enchanted_glint_entity.png'), ' ou, en 26.3, ', code('misc/enchanted_glint_armor.png'), '.'),
+        p(strong('Java, versions récentes :'), ' ', code('misc/enchanted_glint_item.png'), ' pour les objets et une deuxième image pour les armures : ', code('misc/enchanted_glint_entity.png'), ' ou, à partir de la 26.3, ', code('misc/enchanted_glint_armor.png'), '.'),
         p(strong('Bedrock :'), ' ', code('textures/misc/enchanted_item_glint.png'), ' pour les objets et ', code('textures/misc/enchanted_actor_glint.png'), ' pour les armures et les créatures.'),
         p('L’éditeur ouvre ce que ta version a. Sur Java 1.19 et plus récent, les joueurs peuvent aussi ralentir ou atténuer l’éclat dans les paramètres d’accessibilité.'),
       ),
@@ -853,7 +853,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
       'Contour doré et ailes en option, pris du totem vanilla de la version choisie',
       'Aperçu en direct de la texture, de l’animation du totem qui se déclenche et de la barre d’action',
       'Éditeur de pixels pour les retouches',
-      'Pack de ressources Java (.zip) avec le bon pack.mcmeta de 1.11 à 26.3, ou un .mcpack Bedrock',
+      `Pack de ressources Java (.zip) avec le bon pack.mcmeta de 1.11 à ${LATEST}, ou un .mcpack Bedrock`,
       'Télécharge le PNG seul ou ouvre le totem dans le Texture Pack Maker',
     ],
     features: [
@@ -993,7 +993,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
       'Ouvre un pack de police existant (.zip ou .mcpack) ou pars de la police du jeu de n’importe quelle version Java',
       'Aperçu en direct dans le tchat, sur une pancarte, dans un livre, dans le message d’accueil de l’écran titre et dans l’infobulle d’un objet, avec les largeurs et l’ombre des caractères comme le jeu les dessine',
       'Les caractères que la police n’a pas sont signalés, puisque le jeu les affiche dans sa propre police',
-      'Pack de ressources Java (.zip) avec le bon pack.mcmeta et les bons fichiers de police de 1.6.1 à 26.3, ou un .mcpack Bedrock',
+      `Pack de ressources Java (.zip) avec le bon pack.mcmeta et les bons fichiers de police de 1.6.1 à ${LATEST}, ou un .mcpack Bedrock`,
       'Ajoute la police à un pack de textures que tu fais dans le Texture Pack Maker',
     ],
     features: [
@@ -1041,7 +1041,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
         q: 'Avec quelles versions ça marche ?',
         a: [
           p(
-            'Toutes les versions Java de 1.6.1 à 26.3, et Bedrock. Choisis ta version et le pack reçoit les fichiers que cette version lit : ',
+            `Toutes les versions Java de 1.6.1 à ${LATEST}, et Bedrock. Choisis ta version et le pack reçoit les fichiers que cette version lit : `,
             code('font/default.json'),
             ' pour la 1.13 et plus récent, ',
             code('textures/font/ascii.png'),
@@ -1386,8 +1386,8 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
       'Chaque shader généré est vérifié à la compilation',
     ],
     features: [
-      [strong('Packs de shaders Iris / OptiFine'), ` (Java, avec le mod) : des ombres du soleil, des plantes qui ondulent, de l’eau, du bloom, des rayons de lumière, du tone mapping et de l’étalonnage des couleurs, tout réglable aussi dans le jeu. Iris couvre Java de 1.16.5 à ${LATEST} ; OptiFine va jusqu’à la 26.2.`],
-      [strong('Java vanilla, sans mods :'), ` un pack de ressources qui modifie les shaders de ta version pour l’étalonnage des couleurs, la vignette, le brouillard et, en ${LATEST} et plus récent, le bloom plein écran. Il faut Java 1.17 ou plus récent.`],
+      [strong('Packs de shaders Iris / OptiFine'), ` (Java, avec le mod) : des ombres du soleil, des plantes qui ondulent, de l’eau, du bloom, des rayons de lumière, du tone mapping et de l’étalonnage des couleurs, tout réglable aussi dans le jeu. Iris couvre Java de 1.16.5 à ${IRIS_UP_TO} ; OptiFine va jusqu’à la 26.2.`],
+      [strong('Java vanilla, sans mods :'), ` un pack de ressources qui modifie les shaders de ta version pour l’étalonnage des couleurs, la vignette, le brouillard et, en ${BLOOM_SINCE} et plus récent, le bloom plein écran. Il faut Java 1.17 ou plus récent.`],
       [strong('Graphismes éclatants de Bedrock :'), ' un pack de réglages pour la lumière du soleil, le ciel, le brouillard, l’eau et l’étalonnage des couleurs sur les appareils compatibles avec les Graphismes éclatants.'],
       ['Préréglages, curseurs regroupés et aperçu 3D en direct avec un cycle jour-nuit. Chaque shader généré est vérifié à la compilation.'],
     ],

@@ -3,12 +3,13 @@
 
 import { el, type Child, type ElNode } from '../../app/markup';
 import { anchor, callout, code, ext, figure, folderTable, gameMessage, link, steps, strong, tabbed, toolCallout, uiPath } from '../../app/content/blocks';
-import { F, LATEST, MIN_ENGINE, NEXT_SNAPSHOT, formatGroups, formatParts, maxFormat, mcmetaFor, mcmetaLegacy, mcmetaRange, minFormat } from '../../app/content/facts';
+import { BLOOM_SINCE, F, formatGroups, formatParts, IRIS_UP_TO, LATEST, maxFormat, mcmetaFor, mcmetaLegacy, mcmetaRange, mcmetaSpan, MIN_ENGINE, minFormat, MINOR_EXAMPLE } from '../../app/content/facts';
 import type { GuideText, GuidesIndexText } from '../../tools/guides/content';
 import { SHOTS } from './shots';
 import { UI_JA } from './ui';
 import { SKIN_PACK_LANG, SKIN_PACK_MANIFEST, SKIN_PACK_SKINS_JSON, SKIN_PACK_TREE } from '../../tools/guides/skin-pack-files';
 import { MODEL_BLOCK_EXAMPLE, MODEL_FILES, MODEL_FLAT_DEFINITION, MODEL_SPRITE_CUBE, MODEL_STONE_BLOCKSTATE } from '../../tools/guides/model-files';
+import { CUBE_TOP_FIX } from '../../tools/guides/release-files';
 import { PVP_EXAMPLE_FILES, PVP_SWORD_189, PVP_SWORD_LATEST } from '../../tools/guides/pvp-files';
 import { PBR_MANIFEST, PBR_TEXTURE_SET, PBR_UNIFORM_SET } from '../../tools/guides/pbr-files';
 import { NAMES_CIT, NAMES_DEFINITION, NAMES_ITEM_MODEL, NAMES_ITEM_MODEL_GIVE, NAMES_MODEL } from '../../tools/guides/names-files';
@@ -44,6 +45,14 @@ export const GUIDES_INDEX: GuidesIndexText = {
 };
 
 // ---------------------------------------------------------------- shared steps
+
+const UPDATE_264_STEPS: Child[] = [
+  [link('/pack-doctor', 'パックドクター'), 'を開き、パックの', code('.zip'), 'を選びます。'],
+  [strong('Java版26.4'), '向けにチェックします（別のバージョンが選ばれていたら、バージョンの一覧から選び直してください）。パックドクターは、古いパックフォーマット、名前が変わったGUIのスプライト、26.4にないモデルを指しているモデルを知らせてくれます。'],
+  'すべての問題を修復するボタンを押します。パックフォーマットが上がり、名前が変わったスプライトは新しい名前になります。そのあと、修復したパックをダウンロードします。',
+  ['親モデルが', code('block/cube_top'), 'だったモデルは、親を', code('block/cube_bottom_top'), 'に変え、', code('bottom'), 'のテクスチャを追加します。'],
+  ['新しいテクスチャを描くには、パックを', link('/textures', 'Texture Pack Maker'), 'で開き、', strong('Pack'), 'タブで26.4に切り替えます。書き出すときに、26.4では別の名前で読まれる編集済みのテクスチャが一覧で表示されます。'],
+];
 
 const MAKE_PACK_STEPS: Child[] = [
   [link('/textures', 'Texture Pack Maker'), 'を開き、パックに名前をつけて、Java版か統合版、遊んでいるバージョン、解像度を選び、', strong('パックを作る'), 'をクリックします。'],
@@ -917,8 +926,8 @@ const packFormats: GuideText = {
         ),
         p(
           '1.21.9の開発サイクル以降、フォーマットにはマイナー番号もつきます。',
-          F(LATEST),
-          `はメジャー${formatParts(LATEST).major}、マイナー${formatParts(LATEST).minor}という意味です。Mojangは、古いパックを壊さない追加のときにマイナー番号を上げます。この記事の執筆時点で、${NEXT_SNAPSHOT.version}の最初のスナップショットは${NEXT_SNAPSHOT.format}を使っています。`,
+          F(MINOR_EXAMPLE),
+          `（${MINOR_EXAMPLE}）はメジャー${formatParts(MINOR_EXAMPLE).major}、マイナー${formatParts(MINOR_EXAMPLE).minor}という意味です。Mojangは、古いパックを壊さない追加のときにマイナー番号を上げます。マイナー番号が0のときは、${LATEST}の${F(LATEST)}のように省略して書きます。`,
         ),
       ],
     },
@@ -943,7 +952,7 @@ const packFormats: GuideText = {
       body: [
         h3(`Java版${LATEST}専用`),
         pre(mcmetaFor(LATEST, `Minecraft ${LATEST}用のパック`)),
-        p(code('max_format'), `に数字だけを書くと「マイナー番号は問わない」という意味になり、${maxFormat(LATEST)}なら${maxFormat(LATEST)}.0と${F(LATEST)}の両方が含まれます。ここに`, code(`[${maxFormat(LATEST)}, 0]`), `と書くと、${LATEST}には古すぎるパックになります。`),
+        p(code('max_format'), `に数字だけを書くと「マイナー番号は問わない」という意味になり、${maxFormat(LATEST)}なら${maxFormat(LATEST)}.xもすべて含まれます。マイナー番号のあるフォーマットでは特に大事で、${maxFormat(MINOR_EXAMPLE)}なら${MINOR_EXAMPLE}の${F(MINOR_EXAMPLE)}も含まれますが、`, code(`[${maxFormat(MINOR_EXAMPLE)}, 0]`), `と書くと${MINOR_EXAMPLE}には古すぎるパックになります。`),
         h3(`1.20.1から${LATEST}まで`),
         pre(mcmetaRange('1.20.1', LATEST, `Minecraft 1.20.1 - ${LATEST}用のパック`)),
         p('1.20.1は', code('pack_format'), 'を、1.20.2〜1.21.8は', code('supported_formats'), 'を、1.21.9以降は', code('min_format'), 'と', code('max_format'), 'を読みます。'),
@@ -1212,7 +1221,7 @@ const shadersWithoutMods: GuideText = {
   intro: [
     p(
       strong('はい、ある程度までは。'),
-      `基本的なシェーダー効果なら、OptiFineやIrisなどのMODは必要ありません。Java版1.17以降では、普通のリソースパックでMinecraft自身のシェーダーファイルの一部を差し替えられるので、何もインストールせずにカラーグレーディング、ビネット、霧の変更、${LATEST}ではブルームも使えます。統合版では独自のシェーダーコードは使えませんが、バイブラントビジュアルズのパックで組み込みのライティング、空、霧、水を調整できます。Java版で太陽の影や反射を出すには、今もIrisかOptiFineが必要です。`,
+      `基本的なシェーダー効果なら、OptiFineやIrisなどのMODは必要ありません。Java版1.17以降では、普通のリソースパックでMinecraft自身のシェーダーファイルの一部を差し替えられるので、何もインストールせずにカラーグレーディング、ビネット、霧の変更、${BLOOM_SINCE}以降はブルームも使えます。統合版では独自のシェーダーコードは使えませんが、バイブラントビジュアルズのパックで組み込みのライティング、空、霧、水を調整できます。Java版で太陽の影や反射を出すには、今もIrisかOptiFineが必要です。`,
     ),
   ],
   howto: { name: 'MODなしでMinecraft Java版のシェーダーパックを作る方法', steps: VANILLA_SHADER_STEPS },
@@ -1228,12 +1237,12 @@ const shadersWithoutMods: GuideText = {
             ['カラーグレーディング（明るさ、コントラスト、彩度、色温度、白黒、セピア）', 'Java版1.17以降'],
             ['ビネット', 'Java版1.17以降'],
             ['霧の距離と色', 'Java版1.17以降'],
-            ['ブルーム（画面全体の光のにじみ）', `Java版${LATEST}以降`],
+            ['ブルーム（画面全体の光のにじみ）', `Java版${BLOOM_SINCE}以降`],
             ['揺れる植物', '1.17〜1.21.4と1.21.6〜1.21.10のみ'],
             ['太陽の影、反射、光の筋', 'IrisかOptiFineなしでは不可能'],
           ],
         ),
-        p(`Java版${LATEST}で常に有効な画面全体のエフェクトが追加されたため、ブルームやきれいなカラーグレーディングが使えるようになりました。1.16.5以前には差し替えられるワールドのシェーダーがありません。`),
+        p(`Java版${BLOOM_SINCE}で常に有効な画面全体のエフェクトが追加されたため、ブルームやきれいなカラーグレーディングが使えるようになりました。1.16.5以前には差し替えられるワールドのシェーダーがありません。`),
         callout('warn', '特定のバージョン専用', 'Mojangはこれらのシェーダーファイルをよく変更するので、バニラのシェーダーパックは作ったバージョンでしか動きません。壊れたシェーダーがあるとMinecraftがすべてのリソースパックをオフにすることがあるため、シェーダー作成ツールが書き出すシェーダーはすべて事前にコンパイルチェックされています。'),
         h3('作ってみる'),
         steps(VANILLA_SHADER_STEPS),
@@ -1259,7 +1268,7 @@ const shadersWithoutMods: GuideText = {
       title: 'OptiFineなしでシェーダー：Irisを使う',
       body: [
         p(
-          `「MODなし」が「OptiFineなし」という意味なら、答えはIrisです。同じシェーダーパック（太陽による影、揺れる葉、反射する水、光の筋）を読み込め、軽量化MODのSodiumと一緒に動き、Java版1.16.5〜${LATEST}に対応しています。この記事の執筆時点で、OptiFineは26.2までの対応です。`,
+          `「MODなし」が「OptiFineなし」という意味なら、答えはIrisです。同じシェーダーパック（太陽による影、揺れる葉、反射する水、光の筋）を読み込め、軽量化MODのSodiumと一緒に動き、Java版1.16.5〜${IRIS_UP_TO}に対応しています。この記事の執筆時点で、OptiFineは26.2までの対応です。`,
         ),
         steps([
           [ext('https://www.irisshaders.dev/', 'irisshaders.dev'), 'からIrisのインストーラーをダウンロードして実行します。選んだバージョン用にIrisとSodiumが入ります。'],
@@ -2617,7 +2626,7 @@ const renameItems: GuideText = {
         table(
           ['', 'バニラのアイテム定義', 'OptiFineのCIT'],
           [
-            ['Java版のバージョン', '1.21.5以降（26.3も）', 'OptiFineかCIT Resewnが動くバージョン'],
+            ['Java版のバージョン', `1.21.5以降（${LATEST}も）`, 'OptiFineかCIT Resewnが動くバージョン'],
             ['プレイヤーに必要なもの', 'パックだけ', 'パックとOptiFineかCIT Resewn'],
             ['パック内のファイル', code('items/<item>.json'), code('optifine/cit/…/<name>.properties')],
             ['名前の一致', '大文字と小文字まで完全一致', '完全一致、またはパターンや正規表現'],
@@ -3148,11 +3157,233 @@ const customTotem: GuideText = {
   ctaLabel: 'トーテム作成を開く',
 };
 
+const changes264: GuideText = {
+  intro: [
+    p(
+      'Minecraft Java Edition 26.4は2026年12月8日に公開されました。テクスチャパックにとっては、リソースパックのフォーマット',
+      strong(F('26.4')),
+      '、氷と方解石の新しいブロック、フロストバイトという新しいモブ、そして26.3向けのパックを壊すことがある、名前が変わったファイルや消えたファイルがいくつかあります。このページでは、26.3と26.4のあいだでゲームの',
+      code('assets'),
+      'フォルダーに起きた変更を1つずつ取り上げ、それぞれどうすればいいか、どの無料ツールで作業を済ませられるかを説明します。',
+    ),
+  ],
+  quick: {
+    title: '26.4に向けて変えること',
+    items: [
+      ['パックフォーマットを上げます。', code('pack.mcmeta'), 'に', code(`"max_format": ${maxFormat('26.4')}`), 'と書きます（26.3は', F('26.3'), 'でした）。'],
+      ['名前が変わったGUIのスプライト4つを移します。たとえば', code('friends/button.png'), 'は', code('friends/tab.png'), 'になりました。'],
+      [code('block/cube_top'), 'を親にしているモデルは、別の親に変えます。26.4でこのモデルが削除されたためです。'],
+      '新しいブロックやアイテム、フロストバイトもパック全体と雰囲気をそろえたいなら、新しいテクスチャを描きます。',
+    ],
+  },
+  howto: { name: 'テクスチャパックをMinecraft 26.4向けに更新する方法', steps: UPDATE_264_STEPS },
+  sections: [
+    {
+      id: 'pack-format',
+      title: 'パックフォーマット104',
+      body: [
+        p(
+          'Minecraft 26.4のリソースパックのフォーマットは',
+          strong(F('26.4')),
+          'です。26.3は',
+          F('26.3'),
+          'でした。',
+          code('max_format'),
+          `が${maxFormat('26.3')}のパックは、26.4では「旧バージョン向けに制作」と表示されます。それでも有効にはできますが、ゲームが警告を出すので、数字を上げておきましょう。それ以外の`,
+          code('pack.mcmeta'),
+          'の決まりは26.3と同じで、項目も確認のしかたも変わっていません。',
+        ),
+        h3('26.4専用のパック'),
+        pre(mcmetaFor('26.4', 'Minecraft 26.4用のパック')),
+        h3('26.3と26.4に対応するパック'),
+        pre(mcmetaSpan('26.3', '26.4', 'Minecraft 26.3 - 26.4用のパック')),
+        p('もっと古いバージョンにも対応させたいときは、', link('/guides/minecraft-pack-format-versions', 'pack.mcmeta作成ツール'), 'でいちばん古いバージョンを選んでください。そのバージョンが読む項目が追加されます。'),
+      ],
+    },
+    {
+      id: 'new-textures',
+      title: '新しいブロック、アイテム、テクスチャ',
+      body: [
+        p('26.4では25個のブロックと28個のアイテム（ブロックに加えて、氷玉、フロストバイトのスポーンエッグ、レコード「Flurry」）が加わり、新しいPNGのテクスチャが54枚、新しいモデルが76個あります。どれも新しいファイルなので、古いパックはそのまま動きます。新しいものは、描くまではバニラの見た目のままです。'),
+        table(
+          ['対象', '新しいテクスチャ（textures/内）'],
+          [
+            ['つらら', [code('block/icicle_base'), '、', code('icicle_frustum'), '、', code('icicle_middle'), '、', code('icicle_side'), '、', code('icicle_tip'), '、', code('icicle_tip_merge'), '、', code('icicle_top')]],
+            ['氷晶', [code('block/ice_crystal')]],
+            ['脆い氷', [code('block/brittle_ice_0'), '〜', code('brittle_ice_3'), '（段階ごとに1枚）']],
+            ['氷と雪のレンガ', [code('block/chiseled_packed_ice'), '、', code('packed_ice_bricks'), '、', code('snow_bricks')]],
+            ['方解石', [code('block/calcite_pillar_side'), '、', code('calcite_pillar_top'), '、', code('polished_calcite'), '、', code('polished_calcite_bricks'), '、', code('polished_calcite_slab_side')]],
+            ['模様入りのソウルシェール', [code('block/chiseled_soulshale')]],
+            ['ジュークボックス', [code('block/jukebox_bottom')]],
+            ['アイテム', [code('item/ice_ball'), '、', code('icicle'), '、', code('ice_crystal'), '、', code('frostbite_spawn_egg'), '、', code('music_disc_flurry')]],
+            ['フロストバイト', [code('entity/zombie/frostbite'), '、', code('frostbite_baby'), '、', code('frostbite_outer_layer'), '（どれもゾンビと同じ64×64）']],
+            ['凍結の効果', [code('mob_effect/freezing'), '（18×18）と、パーティクルの', code('particle/freezing_0'), '〜', code('freezing_5'), '（8×8）']],
+            ['GUIのスプライト', [code('gui/sprites/friends/'), 'に「フレンド」画面用が12枚。ほかに', code('pause_menu/feedback'), '、', code('pause_menu/other_players'), '、', code('widget/loading'), '、', code('recipe_book/slot_highlight_back'), '、', code('slot_highlight_front')]],
+          ],
+        ),
+        p('新しいブロックのいくつかは、ブロックの状態によってモデルが決まります。'),
+        ul([
+          ['つらら：', code('thickness'), '（base、frustum、middle、tip、tip_merge）、', code('vertical_direction'), '（upかdown）、', code('attached'), '（trueかfalse）。10個のモデル', code('icicle_*'), 'と', code('icicle_base_*'), 'は、新しいテンプレート', code('template_icicle'), 'と', code('template_icicle_base'), 'をもとにしています。'],
+          ['脆い氷：', code('age'), 'が0〜3で、段階ごとにモデルとテクスチャが1つずつあります。'],
+          ['氷晶：', code('facing'), 'で6方向のどれか。方解石の柱：原木と同じように', code('axis'), 'で向きが決まります。'],
+          '方解石、磨かれた方解石、磨かれた方解石レンガ、氷塊レンガ、雪レンガには、ハーフブロック、階段、塀があり、いつものモデルを使います。',
+        ]),
+        callout('tip', '3Dで確認する', [link('/textures', 'Texture Pack Maker'), 'でJava版26.4を選ぶと、新しいテクスチャがカテゴリーごとに一覧に並びます。プレビューでは、描いている新しいブロックを3Dモデルの上で確認できます。']),
+      ],
+    },
+    {
+      id: 'breaks',
+      title: '26.3向けのパックで動かなくなるもの',
+      body: [
+        h3('名前が変わったGUIのスプライト'),
+        p(code('textures/gui/sprites/'), 'にある次のスプライトは名前が変わりました。古い名前のファイルはゲームに無視され、バニラのスプライトが表示されます。'),
+        table(
+          ['26.3での名前', '26.4での名前'],
+          [
+            [code('friends/button.png'), code('friends/tab.png')],
+            [code('friends/button_highlighted.png'), code('friends/tab_highlighted.png')],
+            [code('friends/loading.png'), code('widget/loading.png')],
+            [code('pause_menu/social_interactions.png'), code('pause_menu/feedback.png')],
+          ],
+        ),
+        p('次の4つは削除され、もう読み込まれません：', code('friends/button_disabled'), '、', code('friends/remove'), '、', code('pause_menu/player_reporting'), '、', code('toast/social_interactions'), '。'),
+        h3('block/cube_topのモデルがなくなった'),
+        p(
+          '26.4で',
+          code('models/block/cube_top.json'),
+          'が削除されました。26.3でこれを使っていたのはジュークボックスだけです。パックの中に',
+          code('parent'),
+          'が',
+          code('block/cube_top'),
+          'のモデルがあると、存在しないモデルを指すことになり、そのブロックは紫と黒の立方体になります。親を',
+          code('block/cube_bottom_top'),
+          'に変えて、',
+          code('bottom'),
+          'のテクスチャを追加してください。見た目を変えたくないなら、下の面にも側面のテクスチャを使います。ジュークボックスのモデルなら次のとおりです。',
+        ),
+        pre(CUBE_TOP_FIX),
+        h3('ジュークボックス'),
+        p(
+          'ジュークボックスに下の面専用のテクスチャ',
+          code('block/jukebox_bottom'),
+          'ができ、モデルは',
+          code('block/cube_bottom_top'),
+          'を使うようになりました。',
+          code('jukebox_side'),
+          'と',
+          code('jukebox_top'),
+          'は描き直されています。パックでジュークボックスを変えているなら、',
+          code('jukebox_bottom.png'),
+          'も追加しましょう。追加しないと、下の面には新しいバニラのテクスチャが表示されます。',
+        ),
+        h3('ほかに変わったファイル'),
+        p(
+          '次のテクスチャは名前はそのままで、26.4では絵が新しくなっています。自分で描いたものはそのまま読み込まれますが、新しいものと見比べてもいいでしょう：',
+          code('item/desert_pyramid_map'),
+          '、',
+          code('gui/realms/minigames'),
+          '、GUIのスプライト',
+          code('friends/friends'),
+          '、',
+          code('friends/background'),
+          '、',
+          code('spectator/close'),
+          '、',
+          code('spectator/teleport_to_player'),
+          '、',
+          code('spectator/teleport_to_team'),
+          '。また、高さ2ピクセルの雪のモデル',
+          code('block/snow_height2'),
+          'から、下の面を描く2つ目の要素がなくなりました。',
+        ),
+      ],
+    },
+    {
+      id: 'sounds',
+      title: 'サウンド',
+      body: [
+        p(code('sounds.json'), 'に58個のサウンドイベントが加わり、新しいサウンドファイルは270個あります。フロストバイト、氷玉、つらら、氷晶、脆い氷、模様入りのソウルシェール、凍結の効果、レコード「Flurry」の音です。'),
+        p(
+          '氷、氷塊、青氷、薄氷は、専用の音を持つようになりました：',
+          code('block.ice.*'),
+          '、',
+          code('block.packed_ice.*'),
+          '、',
+          code('block.blue_ice.*'),
+          '、',
+          code('block.frosted_ice.*'),
+          '。26.3まではガラスの音を使っていたので、ガラスの音を差し替えるパックは氷の音も変えていました。26.4ではそうならないので、新しいイベントも差し替える必要があります。',
+        ),
+        p('「Flurry」の長さは2:34です。自分の曲を入れるなら', link('/music-disc-maker', 'レコード作成'), 'を使いましょう。'),
+      ],
+    },
+    {
+      id: 'shaders',
+      title: 'コアシェーダーとポストエフェクト',
+      body: [
+        p('ここは、', code('shaders/'), 'や', code('post_effect/'), 'にあるMinecraft自身のシェーダーファイルを変えるパックだけに関係します。'),
+        ul([
+          ['削除：', code('core/screenquad.vsh'), 'と', code('core/blit_depth.fsh'), '。'],
+          ['追加：', code('core/screentriangle.vsh'), '、', code('include/fullscreen_triangle.glsl'), '、', code('core/blit_clouds.fsh'), '、', code('core/blit_depth_bounds.fsh'), '、', code('core/sky_occluder.vsh'), 'と', code('core/sky_occluder.fsh'), '。'],
+          '変更：コアシェーダー21個とインクルードファイル7個。地形、エンティティ、アイテム、パーティクル、GUI、文字、雲のシェーダーも含まれます。',
+        ]),
+        p(
+          'ゲームのポストエフェクトは',
+          code('minecraft:core/screentriangle'),
+          'で描くようになりました。パックのポストエフェクトがまだ',
+          code('minecraft:core/screenquad'),
+          'を指していると、もうないシェーダーを指すことになり、26.4では読み込まれません。26.3のファイルを使い続けずに、26.4のファイルに変更を移してください。',
+        ),
+        p(link('/shaders', 'シェーダー作成ツール'), 'のバニラシェーダーは、選んだバージョンに合った頂点シェーダーで書き出されます。26.4も同じです。'),
+      ],
+    },
+    {
+      id: 'update',
+      title: 'パックを26.4向けに更新する',
+      body: [
+        steps(UPDATE_264_STEPS),
+        p(
+          link('/texture-pack-converter', 'テクスチャパック変換ツール'),
+          'と',
+          link('/merge-texture-packs', 'テクスチャパックを結合'),
+          'でも、バージョンに26.4を選べば、移ったスプライトの名前が変わります。それでもゲームで何かおかしく見えるときは、',
+          link('/guides/texture-pack-not-working', 'テクスチャパックが反映されないとき'),
+          'を見てください。',
+        ),
+      ],
+    },
+  ],
+  faq: [
+    {
+      id: 'works',
+      q: '26.3向けのテクスチャパックは26.4で使えますか？',
+      a: [p(`ほとんどそのまま使えます。パックフォーマットが${F('26.4')}より低いので、Minecraftは旧バージョン向けのパックだと表示しますが、有効にはできます。動かなくなるのは、名前が変わったGUIのスプライト、block/cube_topをもとにしたモデル、core/screenquadを使うポストエフェクトだけです。`)],
+    },
+    {
+      id: 'format',
+      q: 'Minecraft 26.4のパックフォーマットは？',
+      a: [p(`${F('26.4')}です。26.4専用のパックなら、pack.mcmetaに"min_format": ${minFormat('26.4')}と"max_format": ${maxFormat('26.4')}を書きます。26.3は${F('26.3')}でした。`)],
+    },
+    {
+      id: 'new',
+      q: '26.4で増えたテクスチャは？',
+      a: [p('つらら、氷晶、脆い氷、模様入りの氷塊、氷塊レンガ、雪レンガ、方解石の柱、磨かれた方解石とそのレンガ、模様入りのソウルシェール、ジュークボックスの下の面のテクスチャです。ほかに、氷玉、フロストバイト、凍結の効果とそのパーティクル、レコード「Flurry」のテクスチャと、「フレンド」画面のGUIのスプライトも増えました。')],
+    },
+    {
+      id: 'ice-sounds',
+      q: 'サウンドパックで氷の音が変わらなくなったのはなぜ？',
+      a: [p('26.3までは、氷はガラスの音を使っていました。26.4では氷、氷塊、青氷、薄氷にblock.ice.breakのような専用のサウンドイベントがあるので、ガラスの音だけを差し替えるパックでは変わりません。')],
+    },
+  ],
+  ctaLabel: '26.4向けにパックをチェック',
+};
+
 export const GUIDES: Record<string, GuideText> = {
   'make-a-texture-pack': makeATexturePack,
   'texture-pack-not-working': notWorking,
   'install-resource-packs': install,
   'minecraft-pack-format-versions': packFormats,
+  'minecraft-26-4-texture-pack-changes': changes264,
   'make-a-skin': makeASkin,
   'make-shaders-without-mods': shadersWithoutMods,
   'java-vs-bedrock-packs': javaVsBedrock,

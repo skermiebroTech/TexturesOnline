@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import {
   KNOWN_RELEASE_FORMATS,
+  KNOWN_RELEASES,
   legacyRpFormatForRelease,
   legacyRpFormatForSnapshot,
   bundledPackFormat,
@@ -12,10 +13,10 @@ import {
 } from '../../src/editions/java/packformats';
 import { filterResourcePackVersions, toGameVersions, type VersionManifest, type MisodeVersion } from '../../src/editions/java/versions';
 import { buildJavaTextureList, javaTextureCategory, javaGroupOf } from '../../src/editions/java/textures';
-import { fixturesDir } from '../tools/data/fixtures';
+import { fixturesDir, newestManifest } from '../tools/data/fixtures';
 
 const SCRATCH = fixturesDir();
-const MANIFEST = `${SCRATCH}/manifest.json`;
+const MANIFEST = newestManifest();
 const MISODE = `${SCRATCH}/versions.json`;
 
 test('legacy release table (research §2.1 / §2.3)', () => {
@@ -40,6 +41,7 @@ test('bundled modern releases', () => {
     ['1.19.3', 12, 0], ['1.19.4', 13, 0], ['1.20', 15, 0], ['1.20.1', 15, 0], ['1.20.2', 18, 0], ['1.20.4', 22, 0], ['1.20.6', 32, 0],
     ['1.21.1', 34, 0], ['1.21.3', 42, 0], ['1.21.4', 46, 0], ['1.21.5', 55, 0], ['1.21.6', 63, 0], ['1.21.8', 64, 0],
     ['1.21.9', 69, 0], ['1.21.10', 69, 0], ['1.21.11', 75, 0], ['26.1', 84, 0], ['26.1.2', 84, 0], ['26.2', 88, 0], ['26.3', 97, 1],
+    ['26.4', 104, 0],
   ];
   for (const [id, major, minor] of expect) assert.deepEqual(bundledPackFormat(id), { major, minor }, id);
 });
@@ -60,12 +62,14 @@ test('version.json pack_version shapes (research §3)', () => {
   assert.deepEqual(packFormatFromVersionJson({ id: '1.17.1', pack_version: { resource: 7, data: 7 } }), { major: 7, minor: 0 });
   assert.deepEqual(packFormatFromVersionJson({ id: '1.21.10', pack_version: { resource_major: 69, resource_minor: 0, data_major: 88, data_minor: 0 } }), { major: 69, minor: 0 });
   assert.deepEqual(packFormatFromVersionJson({ id: '26.3', pack_version: { resource_major: 97, resource_minor: 1, data_major: 121, data_minor: 0 } }), { major: 97, minor: 1 });
+  assert.deepEqual(packFormatFromVersionJson({ id: '26.4', pack_version: { resource_major: 104, resource_minor: 0, data_major: 129, data_minor: 0 } }), { major: 104, minor: 0 });
   assert.equal(packFormatFromVersionJson({ id: '1.13.2' }), null);
 });
 
 test('guess a release for a format', () => {
   assert.equal(guessReleaseForFormat({ major: 15, minor: 0 }), '1.20.1');
   assert.equal(guessReleaseForFormat({ major: 97, minor: 1 }), '26.3');
+  assert.equal(guessReleaseForFormat({ major: 104, minor: 0 }), '26.4');
   assert.equal(guessReleaseForFormat({ major: 16, minor: 0 }), '1.20.1');
   assert.deepEqual(releasesForFormat(3), ['1.11', '1.11.1', '1.11.2', '1.12', '1.12.1', '1.12.2']);
 });
@@ -73,7 +77,9 @@ test('guess a release for a format', () => {
 test('bundled table covers every manifest release since 1.6.1', { skip: !existsSync(MANIFEST) && 'manifest fixture missing' }, () => {
   const manifest = JSON.parse(readFileSync(MANIFEST, 'utf8')) as VersionManifest;
   const releases = filterResourcePackVersions(manifest, false);
-  assert.equal(releases.length, 87);
+  // every release from 1.6.1 to the manifest's latest, which the table ends with (26.4 in the 2026-12-09 manifest)
+  assert.ok(KNOWN_RELEASES.includes(manifest.latest.release), `the table has ${manifest.latest.release}`);
+  assert.equal(releases.length, KNOWN_RELEASES.indexOf(manifest.latest.release) + 1);
   for (const v of releases) assert.ok(bundledPackFormat(v.id, v.releaseTime, v.type), `missing ${v.id}`);
   const all = filterResourcePackVersions(manifest, true);
   assert.ok(all.length > 800);
@@ -100,8 +106,8 @@ test('GameVersion list from manifest + misode', { skip: (!existsSync(MANIFEST) |
   const manifest = JSON.parse(readFileSync(MANIFEST, 'utf8')) as VersionManifest;
   const misode = new Map((JSON.parse(readFileSync(MISODE, 'utf8')) as MisodeVersion[]).map((v) => [v.id, v]));
   const releases = toGameVersions(filterResourcePackVersions(manifest, false), misode);
-  assert.equal(releases[0].id, '26.3');
-  assert.deepEqual(releases[0].packFormat, { major: 97, minor: 1 });
+  assert.equal(releases[0].id, manifest.latest.release);
+  assert.deepEqual(releases[0].packFormat, KNOWN_RELEASE_FORMATS[manifest.latest.release]);
   assert.equal(releases[0].edition, 'java');
   assert.equal(releases[0].type, 'release');
   assert.ok(releases.every((v) => v.packFormat), 'every release has a format');

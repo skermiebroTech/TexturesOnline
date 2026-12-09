@@ -137,6 +137,13 @@ export const META_JA: MetaTranslation = {
       label: 'バージョン別パックフォーマット',
       blurb: `${LATEST}までのJava版全バージョンのパックフォーマットと、pack.mcmeta作成ツール。`,
     },
+    'minecraft-26-4-texture-pack-changes': {
+      title: 'Minecraft 26.4でテクスチャパックはどう変わる？',
+      h1: 'Minecraft 26.4でテクスチャパックに関わる変更点',
+      description: 'Minecraft 26.4はパックフォーマット104で、テクスチャが54枚増えました。描くもの、動かなくなるGUIのスプライトやモデル、無料でパックを更新する方法。',
+      label: '26.4のテクスチャパック',
+      blurb: 'パックフォーマット104、新しいテクスチャ、26.3向けのパックで動かなくなるもの。',
+    },
     'make-a-skin': {
       title: 'マイクラ スキンの作り方（Java版・統合版）',
       h1: 'Minecraftのオリジナルスキンの作り方',
@@ -196,7 +203,7 @@ export const META_JA: MetaTranslation = {
     'make-a-pvp-texture-pack': {
       title: 'PvPテクスチャパックの作り方（Java版・統合版）',
       h1: 'Minecraft PvPテクスチャパックの作り方',
-      description: 'MinecraftのPvPテクスチャパックを無料で作る方法。低い炎、透明なガラス、小さい剣、好きな照準、FPS向けの8×テクスチャ。1.8.9〜26.3のファイルに対応。',
+      description: `MinecraftのPvPテクスチャパックを無料で作る方法。低い炎、透明なガラス、小さい剣、好きな照準、FPS向けの8×テクスチャ。1.8.9〜${LATEST}のファイルに対応。`,
       label: 'PvPパックを作る',
       blurb: '低い炎、透明なガラス、小さい剣、照準、FPS向けテクスチャ。',
     },

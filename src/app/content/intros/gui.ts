@@ -3,6 +3,7 @@
 
 import { el } from '../../markup';
 import { code, link, strong } from '../blocks';
+import { LATEST } from '../facts';
 import type { ToolIntroBody } from '../tools';
 
 export const INTRO: ToolIntroBody = {
@@ -12,7 +13,7 @@ export const INTRO: ToolIntroBody = {
   lead: [
     'Make a custom Minecraft GUI: repaint the hotbar, hearts, hunger, crosshair, inventory, buttons and menu backgrounds while a live preview shows them in place, as in the game. For ',
     strong('Java Edition'),
-    ' (1.6.1 to 26.3) and ',
+    ` (1.6.1 to ${LATEST}) and `,
     strong('Bedrock Edition'),
     ', free and in your browser.',
   ],

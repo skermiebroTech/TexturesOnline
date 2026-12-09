@@ -5,7 +5,7 @@
 import { el, type Child } from '../../app/markup';
 import { backupButtons, callout, code, ext, folderTable, link, steps, strong, tabbed, uiPath } from '../../app/content/blocks';
 import { REPO_URL } from '../../app/site';
-import { F, LATEST, maxFormat, minFormat } from '../../app/content/facts';
+import { BLOOM_SINCE, F, LATEST, maxFormat, minFormat } from '../../app/content/facts';
 import type { HelpText } from '../../tools/help/content';
 import { UI_FR } from './ui';
 import { BEDROCK, IRIS, JAVA, LAUNCHER, OPTIFINE } from './game-ui';
@@ -591,7 +591,7 @@ export const HELP: HelpText = {
       q: 'Je peux faire des shaders sans mods ?',
       a: [
         p(
-          `Oui. Sur Java 1.17 et plus récent, un pack de ressources peut changer les shaders de Minecraft lui-même (couleurs, vignette, brouillard, et bloom en ${LATEST}). Sur Bedrock, un pack Graphismes éclatants change la lumière, le ciel, le brouillard et l’eau intégrés. Les ombres du soleil et les reflets sur Java ont toujours besoin d’Iris ou d’OptiFine. `,
+          `Oui. Sur Java 1.17 et plus récent, un pack de ressources peut changer les shaders de Minecraft lui-même (couleurs, vignette, brouillard, et bloom à partir de la ${BLOOM_SINCE}). Sur Bedrock, un pack Graphismes éclatants change la lumière, le ciel, le brouillard et l’eau intégrés. Les ombres du soleil et les reflets sur Java ont toujours besoin d’Iris ou d’OptiFine. `,
           link('/guides/make-shaders-without-mods', 'Comment ça marche'),
           '.',
         ),

@@ -137,6 +137,13 @@ export const META_PT_BR: MetaTranslation = {
       label: 'Pack format de cada versão',
       blurb: `O pack format de cada versão do Java até ${LATEST}, com gerador de pack.mcmeta.`,
     },
+    'minecraft-26-4-texture-pack-changes': {
+      title: 'Minecraft 26.4: o que muda para os texture packs',
+      h1: 'O que muda para os texture packs no Minecraft 26.4',
+      description: 'O Minecraft 26.4 usa o pack format 104 e traz 54 texturas. O que pintar, quais sprites e modelos quebram e como atualizar o seu pack de graça.',
+      label: 'Texture packs na 26.4',
+      blurb: 'Pack format 104, as texturas novas e o que quebra num pack para a 26.3.',
+    },
     'make-a-skin': {
       title: 'Como fazer uma skin de Minecraft (Java e Bedrock)',
       h1: 'Como fazer sua própria skin de Minecraft',
@@ -196,7 +203,7 @@ export const META_PT_BR: MetaTranslation = {
     'make-a-pvp-texture-pack': {
       title: 'Como fazer um texture pack de PvP (Java e Bedrock)',
       h1: 'Como fazer um texture pack de PvP para Minecraft',
-      description: 'Faça grátis um texture pack de PvP do Minecraft: fogo baixo, vidro transparente, espadas menores, mira própria e texturas 8× para FPS, do 1.8.9 ao 26.3.',
+      description: `Faça grátis um texture pack de PvP do Minecraft: fogo baixo, vidro transparente, espadas menores, mira própria e texturas 8× para FPS, do 1.8.9 ao ${LATEST}.`,
       label: 'Fazer um pack de PvP',
       blurb: 'Fogo baixo, vidro transparente, espadas menores, mira e texturas para FPS.',
     },

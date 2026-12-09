@@ -1,11 +1,12 @@
 // End-to-end test of the texture pack maker in Chromium.
 // Usage: NODE_PATH=$(npm root -g) node tests/e2e/textures/e2e.cjs [baseUrl] [--no-bedrock] [--shots <dir>]
-// Java assets come from the real 26.3 client jar (routed locally when found, else the real network);
+// Java assets come from the real client jar of the default version (routed locally when found, else
+// the real network);
 // Bedrock assets come from GitHub (network needed).
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { startVite, launch, routeMojang, fixturesDir, unzip, decodePng, jarEntry } = require('./lib.cjs');
+const { startVite, launch, routeMojang, fixturesDir, unzip, decodePng, jarEntry, defaultJava, mcmetaFor } = require('./lib.cjs');
 
 const argv = process.argv.slice(2);
 const baseArg = argv.find((a) => /^https?:/.test(a));
@@ -126,7 +127,8 @@ async function meanLuma(bytes) {
   const browser = await launch();
   const errors = [];
   try {
-    // ------------------------------------------------------------------ Java 26.3
+    // ------------------------------------------------------------------ Java, the default version
+    const V = defaultJava(fx);
     const ctx = await browser.newContext({ acceptDownloads: true, viewport: { width: 1440, height: 900 } });
     await routeMojang(ctx, fx);
     const page = await ctx.newPage();
@@ -139,7 +141,7 @@ async function meanLuma(bytes) {
     await page.waitForSelector('.tx-new');
     check('start screen shows the new pack form and open dropzone', await page.isVisible('.tx-open-dz'));
     const pickerText = await page.textContent('.tx-new .vp-trigger');
-    check('Java 26.3 is the default version', /Java 26\.3/.test(pickerText ?? ''), pickerText?.trim());
+    check(`Java ${V} is the default version`, (pickerText ?? '').includes(`Java ${V}`), pickerText?.trim());
     await page.fill('.tx-name-field input', 'E2E Java');
     await page.click('.tx-create-btn');
     await page.waitForURL(/(#\/|\/)textures\/[0-9a-f-]+\/?$/, { timeout: 15000 });
@@ -148,7 +150,7 @@ async function meanLuma(bytes) {
     await page.waitForSelector('.tx-tile.loaded', { timeout: 120000 });
     check('Java assets loaded and thumbnails decoded', true, `${((Date.now() - t0) / 1000).toFixed(1)} s`);
     const count = await page.evaluate(() => window.__tx.store.entries.length);
-    check('texture list has the whole 26.3 set', count > 3500, `${count} textures`);
+    check(`texture list has the whole ${V} set`, count > 3500, `${count} textures`);
 
     await openBySearch(page, 'stone', 'block/stone.png');
     const title = await page.textContent('.tx-head-title');
@@ -184,9 +186,10 @@ async function meanLuma(bytes) {
     check('Java export downloads a .zip', javaZip.name.endsWith('.zip'), javaZip.name);
     const zip = unzip(javaZip.file);
     const mcmeta = JSON.parse(Buffer.from(zip['pack.mcmeta']).toString('utf8'));
+    const want = fx ? mcmetaFor(fx, V) : null;
     check(
-      'pack.mcmeta targets 26.3 (min_format [97,1], max_format 97)',
-      JSON.stringify(mcmeta.pack.min_format) === '[97,1]' && mcmeta.pack.max_format === 97 && !('pack_format' in mcmeta.pack),
+      `pack.mcmeta targets ${V} alone (${JSON.stringify(want)})`,
+      (!want || (JSON.stringify(mcmeta.pack.min_format) === JSON.stringify(want.min_format) && mcmeta.pack.max_format === want.max_format)) && 'min_format' in mcmeta.pack && !('pack_format' in mcmeta.pack),
       JSON.stringify(mcmeta.pack),
     );
     check('pack.png is included', !!zip['pack.png']);
@@ -198,7 +201,7 @@ async function meanLuma(bytes) {
     const dirtPath = 'assets/minecraft/textures/block/dirt.png';
     check('effect-processed vanilla textures are included', !!zip[dirtPath] && Object.keys(zip).filter((k) => k.endsWith('.png')).length > 1000, `${Object.keys(zip).length} files`);
     if (zip[dirtPath] && fx) {
-      const vanilla = jarEntry(fx, dirtPath);
+      const vanilla = jarEntry(fx, dirtPath, V);
       const [a, b] = [await meanLuma(zip[dirtPath]), await meanLuma(vanilla)];
       check('Dark Mode made dirt darker than vanilla', a < b - 5, `${a.toFixed(1)} < ${b.toFixed(1)}`);
     }
@@ -216,13 +219,13 @@ async function meanLuma(bytes) {
     if (warnModal) await warnModal.click();
     await waitEditor(page);
     const imported = await page.evaluate((p) => ({ edited: window.__tx.store.isEdited(p), name: window.__tx.store.project.name, version: window.__tx.store.project.version }), JAVA_STONE);
-    check('import: pack reopened as Java 26.3', imported.version === '26.3', JSON.stringify(imported));
+    check(`import: pack reopened as Java ${V}`, imported.version === V, JSON.stringify(imported));
     check('import: stone is an edited texture', imported.edited);
     await page.evaluate((p) => window.__tx.open(p), JAVA_STONE);
     const ip = await page.evaluate(() => window.__tx.pixel(3, 4));
     check('import: painted pixel survived the round trip', ip && ip[0] > ip[1] + 80, JSON.stringify(ip));
 
-    // ------------------------------------------------------------------ Java 26.3: Blocks mode (model-aware editing)
+    // ------------------------------------------------------------------ Java: Blocks mode (model-aware editing)
     await page.goto(base + '#/textures');
     await page.waitForSelector('.tx-new');
     await page.fill('.tx-name-field input', 'E2E Blocks');
@@ -233,7 +236,7 @@ async function meanLuma(bytes) {
     await page.waitForSelector('.tx-mb .tx-search-input', { state: 'visible' });
     await page.waitForFunction(() => window.__tx.models.lib, null, { timeout: 120000 });
     const blockCount = await page.evaluate(() => window.__tx.models.lib.blocks().length);
-    check('Blocks mode lists every 26.3 block', blockCount > 1200, `${blockCount} blocks`);
+    check(`Blocks mode lists every ${V} block`, blockCount > 1200, `${blockCount} blocks`);
     await page.fill('.tx-mb .tx-search-input', 'furnace');
     await page.waitForSelector('.tx-mb .tx-tile[data-id="furnace"]', { timeout: 30000 });
     await page.waitForSelector('.tx-mb .tx-tile[data-id="furnace"].loaded', { timeout: 30000 });

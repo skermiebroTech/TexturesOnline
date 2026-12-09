@@ -7,7 +7,7 @@
  *
  * Inputs (never stored in the repository):
  *   TO_FIXTURES   folder holding the research fixtures:
- *                   research-cache/jars/<version>.jar   Java client jars (client-26.3.jar also accepted)
+ *                   research-cache/jars/<version>.jar   Java client jars (client-26.4.jar also accepted)
  *                   research-cache/convert-jars/        release jars this script downloads when needed
  *                   manifest.json                       Mojang version manifest (to download missing jars)
  *   BEDROCK_SAMPLES (optional) a Mojang/bedrock-samples checkout (its resource_pack/ folder is read).
@@ -59,7 +59,7 @@ import { DIRS, type Dir } from '../src/shared/models/geometry';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = join(ROOT, 'src/editions/convert');
-const JAVA_LATEST = '26.3';
+const JAVA_LATEST = '26.4';
 const JAVA_TEX = 'assets/minecraft/textures/';
 
 // ---------------------------------------------------------------------------------------------
@@ -391,6 +391,8 @@ const OVERRIDES: [string, string][] = [
   ['block/grass_block_top', 'blocks/grass_top'],
   // The compass icon is the frame pointing north (identical pixels; frame numbers don't name it)
   ['item/compass_19', 'items/compass_item'],
+  // Since 26.4 the spectator menu's close sprite has the barrier's pixels too, so the pixels no longer settle it
+  ['item/barrier', 'blocks/barrier'],
   ['block/grass_block_snow', 'blocks/grass_block_snow'],
   ['block/water_still', 'blocks/water_still_grey'],
   ['block/water_flow', 'blocks/water_flow_grey'],
@@ -896,6 +898,10 @@ const RENAME_OVERRIDES: Record<string, Record<string, string | string[]>> = {
   },
   '1.21.5': {
     'entity/sheep/sheep_fur': 'entity/sheep/sheep_wool',
+  },
+  '26.4': {
+    'gui/sprites/friends/loading': 'gui/sprites/widget/loading',
+    'gui/sprites/pause_menu/social_interactions': 'gui/sprites/pause_menu/feedback',
   },
 };
 

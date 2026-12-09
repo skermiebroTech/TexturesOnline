@@ -3,12 +3,13 @@
 
 import { el, type Child, type ElNode } from '../../app/markup';
 import { anchor, callout, code, ext, figure, folderTable, gameMessage, link, steps, strong, tabbed, toolCallout, uiPath } from '../../app/content/blocks';
-import { F, LATEST, MIN_ENGINE, NEXT_SNAPSHOT, formatGroups, formatParts, maxFormat, mcmetaFor, mcmetaLegacy, mcmetaRange, minFormat } from '../../app/content/facts';
+import { BLOOM_SINCE, F, formatGroups, formatParts, IRIS_UP_TO, LATEST, maxFormat, mcmetaFor, mcmetaLegacy, mcmetaRange, mcmetaSpan, MIN_ENGINE, minFormat, MINOR_EXAMPLE } from '../../app/content/facts';
 import type { GuideText, GuidesIndexText } from '../../tools/guides/content';
 import { SHOTS } from './shots';
 import { UI_PT_BR } from './ui';
 import { SKIN_PACK_LANG, SKIN_PACK_MANIFEST, SKIN_PACK_SKINS_JSON, SKIN_PACK_TREE } from '../../tools/guides/skin-pack-files';
 import { MODEL_BLOCK_EXAMPLE, MODEL_FILES, MODEL_FLAT_DEFINITION, MODEL_SPRITE_CUBE, MODEL_STONE_BLOCKSTATE } from '../../tools/guides/model-files';
+import { CUBE_TOP_FIX } from '../../tools/guides/release-files';
 import { PVP_EXAMPLE_FILES, PVP_SWORD_189, PVP_SWORD_LATEST } from '../../tools/guides/pvp-files';
 import { PBR_MANIFEST, PBR_TEXTURE_SET, PBR_UNIFORM_SET } from '../../tools/guides/pbr-files';
 import { NAMES_CIT, NAMES_DEFINITION, NAMES_ITEM_MODEL, NAMES_ITEM_MODEL_GIVE, NAMES_MODEL } from '../../tools/guides/names-files';
@@ -44,6 +45,14 @@ export const GUIDES_INDEX: GuidesIndexText = {
 };
 
 // ---------------------------------------------------------------- shared steps
+
+const UPDATE_264_STEPS: Child[] = [
+  ['Abra o ', link('/pack-doctor', 'Pack Doctor'), ' e escolha o ', code('.zip'), ' do seu pack.'],
+  ['Verifique o pack para o ', strong('Java 26.4'), ' (escolha essa versão na lista se outra estiver selecionada). O Pack Doctor aponta o pack format antigo, os sprites da interface que mudaram de nome e qualquer modelo que aponte para um modelo que a 26.4 não tem.'],
+  'Aperte o botão que conserta todos os problemas. Ele aumenta o pack format e dá aos sprites renomeados o nome novo. Depois baixe o pack consertado.',
+  ['Em todo modelo cujo pai era ', code('block/cube_top'), ', coloque ', code('block/cube_bottom_top'), ' como pai e adicione uma textura ', code('bottom'), '.'],
+  ['Para pintar as texturas novas, abra o pack no ', link('/textures', 'Texture Pack Maker'), ' e mude para a 26.4 na aba ', strong('Pack'), '. Na exportação, ele lista as texturas editadas que a 26.4 lê com outro nome.'],
+];
 
 const MAKE_PACK_STEPS: Child[] = [
   ['Abra o ', link('/textures', 'Texture Pack Maker'), ', dê um nome ao pack e escolha Java ou Bedrock, a versão que você joga e uma resolução, depois clique em ', strong('Criar pack'), '.'],
@@ -926,8 +935,8 @@ const packFormats: GuideText = {
         ),
         p(
           'Desde o ciclo da 1.21.9, um formato também pode ter um número secundário: ',
-          F(LATEST),
-          ` quer dizer principal ${formatParts(LATEST).major}, secundário ${formatParts(LATEST).minor}. A Mojang aumenta o número secundário em adições que não quebram packs mais antigos. No momento em que este guia foi escrito, a primeira snapshot da ${NEXT_SNAPSHOT.version} usa ${NEXT_SNAPSHOT.format}.`,
+          F(MINOR_EXAMPLE),
+          ` (${MINOR_EXAMPLE}) quer dizer principal ${formatParts(MINOR_EXAMPLE).major}, secundário ${formatParts(MINOR_EXAMPLE).minor}. A Mojang aumenta o número secundário em adições que não quebram packs mais antigos. Quando o número secundário é 0, ele não é escrito, como no ${F(LATEST)} da ${LATEST}.`,
         ),
       ],
     },
@@ -952,7 +961,7 @@ const packFormats: GuideText = {
       body: [
         h3(`Só Java ${LATEST}`),
         pre(mcmetaFor(LATEST, `Meu pack para Minecraft ${LATEST}`)),
-        p('Um número sozinho em ', code('max_format'), ` quer dizer “qualquer versão secundária”, então ${maxFormat(LATEST)} cobre ${maxFormat(LATEST)}.0 e ${F(LATEST)}. Escrever `, code(`[${maxFormat(LATEST)}, 0]`), ` ali deixaria o pack antigo demais para a ${LATEST}.`),
+        p('Um número sozinho em ', code('max_format'), ` quer dizer “qualquer versão secundária”, então ${maxFormat(LATEST)} também cobre qualquer ${maxFormat(LATEST)}.x. Num formato com número secundário isso faz diferença: ${maxFormat(MINOR_EXAMPLE)} cobre o ${F(MINOR_EXAMPLE)} da ${MINOR_EXAMPLE}, mas escrever `, code(`[${maxFormat(MINOR_EXAMPLE)}, 0]`), ` ali deixaria o pack antigo demais para a ${MINOR_EXAMPLE}.`),
         h3(`Da 1.20.1 à ${LATEST}`),
         pre(mcmetaRange('1.20.1', LATEST, `Meu pack para Minecraft 1.20.1 - ${LATEST}`)),
         p('A 1.20.1 lê ', code('pack_format'), ', da 1.20.2 à 1.21.8 leem ', code('supported_formats'), ' e a 1.21.9 e as mais novas leem ', code('min_format'), ' e ', code('max_format'), '.'),
@@ -1221,7 +1230,7 @@ const shadersWithoutMods: GuideText = {
   intro: [
     p(
       strong('Sim, com limites.'),
-      ` Você não precisa de OptiFine, Iris nem de nenhum outro mod para efeitos de shader básicos. No Java 1.17 e mais novos, um pacote de recursos comum pode substituir alguns dos arquivos de shader do próprio Minecraft, então você ganha correção de cor, vinheta, mudanças na neblina e, na ${LATEST}, bloom sem instalar nada. No Bedrock não é permitido código de shader próprio, mas um pacote de Visuais Vibrantes ajusta a iluminação, o céu, a neblina e a água do jogo. Sombras do sol e reflexos no Java ainda precisam de Iris ou OptiFine.`,
+      ` Você não precisa de OptiFine, Iris nem de nenhum outro mod para efeitos de shader básicos. No Java 1.17 e mais novos, um pacote de recursos comum pode substituir alguns dos arquivos de shader do próprio Minecraft, então você ganha correção de cor, vinheta, mudanças na neblina e, a partir da ${BLOOM_SINCE}, bloom sem instalar nada. No Bedrock não é permitido código de shader próprio, mas um pacote de Visuais Vibrantes ajusta a iluminação, o céu, a neblina e a água do jogo. Sombras do sol e reflexos no Java ainda precisam de Iris ou OptiFine.`,
     ),
   ],
   howto: { name: 'Como fazer um shader pack para Minecraft Java sem mods', steps: VANILLA_SHADER_STEPS },
@@ -1237,12 +1246,12 @@ const shadersWithoutMods: GuideText = {
             ['Correção de cor (brilho, contraste, saturação, temperatura, preto e branco, sépia)', 'Java 1.17 e mais novos'],
             ['Vinheta', 'Java 1.17 e mais novos'],
             ['Distância e cor da neblina', 'Java 1.17 e mais novos'],
-            ['Bloom (brilho em tela cheia)', `Java ${LATEST} e mais novos`],
+            ['Bloom (brilho em tela cheia)', `Java ${BLOOM_SINCE} e mais novos`],
             ['Plantas balançando', 'Só 1.17 – 1.21.4 e 1.21.6 – 1.21.10'],
             ['Sombras do sol, reflexos, raios de luz', 'Impossível sem Iris ou OptiFine'],
           ],
         ),
-        p(`O Java ${LATEST} trouxe um efeito de tela cheia sempre ativo, por isso o bloom e uma correção de cor mais limpa funcionam nele. As versões 1.16.5 e anteriores não têm shaders do mundo substituíveis.`),
+        p(`O Java ${BLOOM_SINCE} trouxe um efeito de tela cheia sempre ativo, por isso o bloom e uma correção de cor mais limpa funcionam nele. As versões 1.16.5 e anteriores não têm shaders do mundo substituíveis.`),
         callout('warn', 'Uma versão exata', 'A Mojang muda esses arquivos de shader com frequência, então um shader pack vanilla só funciona na versão para a qual foi feito. Um shader quebrado pode fazer o Minecraft desativar todos os seus pacotes de recursos; por isso cada shader que o Shader Maker escreve é verificado na compilação antes.'),
         h3('Faça um'),
         steps(VANILLA_SHADER_STEPS),
@@ -1268,7 +1277,7 @@ const shadersWithoutMods: GuideText = {
       title: 'Shaders sem OptiFine: use o Iris',
       body: [
         p(
-          `Se “sem mods” quer dizer “sem OptiFine”, a resposta é o Iris. Ele carrega os mesmos shader packs (sombras do sol, folhas balançando, água com reflexo, raios de luz), roda junto com o mod de desempenho Sodium e está disponível do Java 1.16.5 ao ${LATEST}. No momento em que este guia foi escrito, o OptiFine vai até a 26.2.`,
+          `Se “sem mods” quer dizer “sem OptiFine”, a resposta é o Iris. Ele carrega os mesmos shader packs (sombras do sol, folhas balançando, água com reflexo, raios de luz), roda junto com o mod de desempenho Sodium e está disponível do Java 1.16.5 ao ${IRIS_UP_TO}. No momento em que este guia foi escrito, o OptiFine vai até a 26.2.`,
         ),
         steps([
           ['Baixe o instalador do Iris em ', ext('https://www.irisshaders.dev/', 'irisshaders.dev'), ' e execute. Ele instala o Iris e o Sodium para a versão que você escolher.'],
@@ -2634,7 +2643,7 @@ const renameItems: GuideText = {
         table(
           ['', 'Definição de item vanilla', 'CIT do OptiFine'],
           [
-            ['Versões do Java', '1.21.5 e mais novas, incluindo a 26.3', 'Qualquer versão em que o OptiFine ou o CIT Resewn rode'],
+            ['Versões do Java', `1.21.5 e mais novas, incluindo a ${LATEST}`, 'Qualquer versão em que o OptiFine ou o CIT Resewn rode'],
             ['O que os jogadores precisam', 'Só o pacote', 'O pacote e o OptiFine ou o CIT Resewn'],
             ['Arquivo no pacote', code('items/<item>.json'), code('optifine/cit/…/<name>.properties')],
             ['Como os nomes batem', 'Exatamente, maiúsculas também', 'Exatamente, ou com um padrão ou regex'],
@@ -3165,11 +3174,234 @@ const customTotem: GuideText = {
   ctaLabel: 'Abrir o Criador de totens',
 };
 
+const changes264: GuideText = {
+  intro: [
+    p(
+      'O Minecraft Java Edition 26.4 saiu em 8 de dezembro de 2026. Para os texture packs, ele traz o formato de pacote de recursos ',
+      strong(F('26.4')),
+      ', blocos novos de gelo e de calcita, um mob novo chamado Gélido e alguns arquivos renomeados ou removidos que podem quebrar um pack feito para a 26.3. Esta página passa por cada mudança na pasta ',
+      code('assets'),
+      ' do jogo entre a 26.3 e a 26.4, diz o que fazer em cada caso e mostra quais ferramentas grátis fazem o trabalho por você.',
+    ),
+  ],
+  quick: {
+    title: 'O que mudar para a 26.4',
+    items: [
+      ['Aumente o pack format: escreva ', code(`"max_format": ${maxFormat('26.4')}`), ' no ', code('pack.mcmeta'), ' (a 26.3 usava ', F('26.3'), ').'],
+      ['Mova os quatro sprites da interface que mudaram de nome, por exemplo ', code('friends/button.png'), ', que agora é ', code('friends/tab.png'), '.'],
+      ['Troque o pai de qualquer modelo baseado em ', code('block/cube_top'), ', porque a 26.4 removeu esse modelo.'],
+      'Pinte as texturas novas se quiser que os blocos e itens novos e o Gélido combinem com o resto do seu pack.',
+    ],
+  },
+  howto: { name: 'Como atualizar um texture pack para o Minecraft 26.4', steps: UPDATE_264_STEPS },
+  sections: [
+    {
+      id: 'pack-format',
+      title: 'Pack format 104',
+      body: [
+        p(
+          'O Minecraft 26.4 usa o formato de pacote de recursos ',
+          strong(F('26.4')),
+          '; a 26.3 usava ',
+          F('26.3'),
+          '. Um pack cujo ',
+          code('max_format'),
+          ` é ${maxFormat('26.3')} aparece na 26.4 como “Feito para uma versão mais antiga do Minecraft”. Você ainda pode ativá-lo, mas o jogo avisa, então aumente o número. Todo o resto do `,
+          code('pack.mcmeta'),
+          ' funciona como na 26.3: os mesmos campos, verificados do mesmo jeito.',
+        ),
+        h3('Um pack só para a 26.4'),
+        pre(mcmetaFor('26.4', 'Meu pack para o Minecraft 26.4')),
+        h3('Um pack para a 26.3 e a 26.4'),
+        pre(mcmetaSpan('26.3', '26.4', 'Meu pack para o Minecraft 26.3 - 26.4')),
+        p('Se o pack também deve funcionar em versões mais antigas, escolha a mais antiga no ', link('/guides/minecraft-pack-format-versions', 'gerador de pack.mcmeta'), '. Ele acrescenta os campos que essas versões leem.'),
+      ],
+    },
+    {
+      id: 'new-textures',
+      title: 'Blocos, itens e texturas novos',
+      body: [
+        p('A 26.4 traz 25 blocos e 28 itens (os blocos, mais a bola de gelo, o ovo gerador de Gélido e o disco musical “Flurry”), com 54 texturas PNG novas e 76 modelos novos. São arquivos novos, então um pack mais antigo continua funcionando. As novidades ficam com a cara do jogo original até você pintá-las.'),
+        table(
+          ['O quê', 'Texturas novas (em textures/)'],
+          [
+            ['Pingente de gelo', [code('block/icicle_base'), ', ', code('icicle_frustum'), ', ', code('icicle_middle'), ', ', code('icicle_side'), ', ', code('icicle_tip'), ', ', code('icicle_tip_merge'), ', ', code('icicle_top')]],
+            ['Cristal de gelo', [code('block/ice_crystal')]],
+            ['Gelo quebradiço', [code('block/brittle_ice_0'), ' a ', code('brittle_ice_3'), ', uma para cada estágio']],
+            ['Tijolos de gelo e de neve', [code('block/chiseled_packed_ice'), ', ', code('packed_ice_bricks'), ', ', code('snow_bricks')]],
+            ['Calcita', [code('block/calcite_pillar_side'), ', ', code('calcite_pillar_top'), ', ', code('polished_calcite'), ', ', code('polished_calcite_bricks'), ', ', code('polished_calcite_slab_side')]],
+            ['Folhelho das almas cinzelado', [code('block/chiseled_soulshale')]],
+            ['Jukebox', [code('block/jukebox_bottom')]],
+            ['Itens', [code('item/ice_ball'), ', ', code('icicle'), ', ', code('ice_crystal'), ', ', code('frostbite_spawn_egg'), ', ', code('music_disc_flurry')]],
+            ['Gélido', [code('entity/zombie/frostbite'), ', ', code('frostbite_baby'), ', ', code('frostbite_outer_layer'), ', cada uma com 64×64 como a do zumbi']],
+            ['Efeito de congelamento', [code('mob_effect/freezing'), ' (18×18) e as partículas ', code('particle/freezing_0'), ' a ', code('freezing_5'), ' (8×8)']],
+            ['Sprites da interface', ['12 para a tela “Amigos” em ', code('gui/sprites/friends/'), ', mais ', code('pause_menu/feedback'), ', ', code('pause_menu/other_players'), ', ', code('widget/loading'), ', ', code('recipe_book/slot_highlight_back'), ' e ', code('slot_highlight_front')]],
+          ],
+        ),
+        p('Alguns dos blocos novos escolhem o modelo pelos estados do bloco:'),
+        ul([
+          ['Pingente de gelo: ', code('thickness'), ' (base, frustum, middle, tip, tip_merge), ', code('vertical_direction'), ' (up ou down) e ', code('attached'), ' (true ou false). Os dez modelos dele, ', code('icicle_*'), ' e ', code('icicle_base_*'), ', usam dois modelos-base novos: ', code('template_icicle'), ' e ', code('template_icicle_base'), '.'],
+          ['Gelo quebradiço: ', code('age'), ' de 0 a 3, com um modelo e uma textura para cada estágio.'],
+          ['Cristal de gelo: ', code('facing'), ', uma de seis direções. Pilar de calcita: ', code('axis'), ', como um tronco.'],
+          'A calcita, a calcita polida, os tijolos de calcita polida, os tijolos de gelo compactado e os tijolos de neve ganham lajes, escadas e muros com os modelos de sempre.',
+        ]),
+        callout('tip', 'Veja em 3D', ['Escolha o Java 26.4 no ', link('/textures', 'Texture Pack Maker'), ' e as texturas novas aparecem na lista, nas categorias delas. A pré-visualização mostra cada bloco novo no modelo 3D enquanto você pinta.']),
+      ],
+    },
+    {
+      id: 'breaks',
+      title: 'O que quebra num pack para a 26.3',
+      body: [
+        h3('Sprites da interface renomeados'),
+        p('Estes sprites de ', code('textures/gui/sprites/'), ' têm nomes novos. O jogo ignora um arquivo com o nome antigo, então aparece o sprite original.'),
+        table(
+          ['Nome na 26.3', 'Nome na 26.4'],
+          [
+            [code('friends/button.png'), code('friends/tab.png')],
+            [code('friends/button_highlighted.png'), code('friends/tab_highlighted.png')],
+            [code('friends/loading.png'), code('widget/loading.png')],
+            [code('pause_menu/social_interactions.png'), code('pause_menu/feedback.png')],
+          ],
+        ),
+        p('Estes quatro foram removidos e o jogo não os lê mais: ', code('friends/button_disabled'), ', ', code('friends/remove'), ', ', code('pause_menu/player_reporting'), ' e ', code('toast/social_interactions'), '.'),
+        h3('O modelo block/cube_top não existe mais'),
+        p(
+          'A 26.4 removeu ',
+          code('models/block/cube_top.json'),
+          '. Na 26.3 só a jukebox usava esse modelo. Um modelo do seu pack cujo ',
+          code('parent'),
+          ' seja ',
+          code('block/cube_top'),
+          ' agora aponta para um modelo que não existe, e o bloco vira um cubo roxo e preto. Troque o pai para ',
+          code('block/cube_bottom_top'),
+          ' e adicione uma textura ',
+          code('bottom'),
+          '. Para manter o visual de antes, use a textura da lateral também para a parte de baixo, como neste modelo da jukebox:',
+        ),
+        pre(CUBE_TOP_FIX),
+        h3('A jukebox'),
+        p(
+          'A jukebox agora tem uma textura própria para a parte de baixo, ',
+          code('block/jukebox_bottom'),
+          ', e o modelo dela usa ',
+          code('block/cube_bottom_top'),
+          '. ',
+          code('jukebox_side'),
+          ' e ',
+          code('jukebox_top'),
+          ' foram redesenhadas. Se o seu pack muda a jukebox, adicione também um ',
+          code('jukebox_bottom.png'),
+          ', senão a parte de baixo mostra a textura original nova.',
+        ),
+        h3('Outros arquivos alterados'),
+        p(
+          'Estas texturas mantêm o nome, mas têm desenhos novos na 26.4. As suas versões continuam carregando, mas talvez você queira compará-las com as novas: ',
+          code('item/desert_pyramid_map'),
+          ', ',
+          code('gui/realms/minigames'),
+          ' e os sprites da interface ',
+          code('friends/friends'),
+          ', ',
+          code('friends/background'),
+          ', ',
+          code('spectator/close'),
+          ', ',
+          code('spectator/teleport_to_player'),
+          ' e ',
+          code('spectator/teleport_to_team'),
+          '. O modelo de uma camada de neve de dois pixels, ',
+          code('block/snow_height2'),
+          ', perdeu o segundo elemento, a face extra da parte de baixo.',
+        ),
+      ],
+    },
+    {
+      id: 'sounds',
+      title: 'Sons',
+      body: [
+        p('O ', code('sounds.json'), ' tem 58 eventos de som novos e o jogo tem 270 arquivos de som novos, para o Gélido, a bola de gelo, o pingente de gelo, o cristal de gelo, o gelo quebradiço, o folhelho das almas cinzelado, o efeito de congelamento e o disco musical “Flurry”.'),
+        p(
+          'O gelo, o gelo compactado, o gelo azul e o gelo fosco agora têm sons próprios: ',
+          code('block.ice.*'),
+          ', ',
+          code('block.packed_ice.*'),
+          ', ',
+          code('block.blue_ice.*'),
+          ' e ',
+          code('block.frosted_ice.*'),
+          '. Até a 26.3 eles tocavam os sons do vidro, então um pack que trocava os sons do vidro mudava o gelo também. Na 26.4 isso não acontece mais, e você precisa substituir os eventos novos também.',
+        ),
+        p('“Flurry” toca por 2:34. Para colocar a sua própria música nele, use o ', link('/music-disc-maker', 'criador de discos de música'), '.'),
+      ],
+    },
+    {
+      id: 'shaders',
+      title: 'Shaders do núcleo e efeitos de pós-processamento',
+      body: [
+        p('Esta parte só importa para packs que mudam os arquivos de shader do próprio Minecraft em ', code('shaders/'), ' ou ', code('post_effect/'), '.'),
+        ul([
+          ['Removidos: ', code('core/screenquad.vsh'), ' e ', code('core/blit_depth.fsh'), '.'],
+          ['Novos: ', code('core/screentriangle.vsh'), ', ', code('include/fullscreen_triangle.glsl'), ', ', code('core/blit_clouds.fsh'), ', ', code('core/blit_depth_bounds.fsh'), ' e ', code('core/sky_occluder.vsh'), ' com ', code('core/sky_occluder.fsh'), '.'],
+          'Alterados: 21 shaders do núcleo e 7 arquivos de inclusão, entre eles os do terreno, das entidades, dos itens, das partículas, da interface, do texto e das nuvens.',
+        ]),
+        p(
+          'Os efeitos de pós-processamento do jogo agora desenham com ',
+          code('minecraft:core/screentriangle'),
+          '. Um efeito do seu pack que ainda cite ',
+          code('minecraft:core/screenquad'),
+          ' aponta para um shader que não existe mais, então ele não carrega na 26.4. Passe as suas mudanças para os arquivos da 26.4 em vez de manter os da 26.3.',
+        ),
+        p('O ', link('/shaders', 'Shader Maker'), ' escreve os shaders vanilla com o vertex shader certo para a versão que você escolher, inclusive a 26.4.'),
+      ],
+    },
+    {
+      id: 'update',
+      title: 'Atualize o seu pack para a 26.4',
+      body: [
+        steps(UPDATE_264_STEPS),
+        p(
+          'O ',
+          link('/texture-pack-converter', 'conversor de texture pack'),
+          ' e o ',
+          link('/merge-texture-packs', 'Juntar texture packs'),
+          ' também renomeiam os sprites movidos quando você escolhe a 26.4 como versão. Se algo ainda parecer errado no jogo, veja ',
+          link('/guides/texture-pack-not-working', 'Texture pack não funciona'),
+          '.',
+        ),
+      ],
+    },
+  ],
+  faq: [
+    {
+      id: 'works',
+      q: 'Um texture pack para a 26.3 funciona na 26.4?',
+      a: [p(`Quase tudo funciona. O Minecraft diz que o pack foi feito para uma versão mais antiga, porque o pack format dele é menor que ${F('26.4')}, mas você ainda pode ativá-lo. Só param de funcionar os sprites da interface renomeados, os modelos baseados em block/cube_top e os efeitos de pós-processamento que usam core/screenquad.`)],
+    },
+    {
+      id: 'format',
+      q: 'Qual é o pack format do Minecraft 26.4?',
+      a: [p(`${F('26.4')}. Para um pack só para a 26.4, escreva "min_format": ${minFormat('26.4')} e "max_format": ${maxFormat('26.4')} no pack.mcmeta. A 26.3 usava ${F('26.3')}.`)],
+    },
+    {
+      id: 'new',
+      q: 'Quais texturas são novas na 26.4?',
+      a: [p('Texturas para o pingente de gelo, o cristal de gelo, o gelo quebradiço, o gelo compactado cinzelado, os tijolos de gelo compactado, os tijolos de neve, o pilar de calcita, a calcita polida e seus tijolos, o folhelho das almas cinzelado e a parte de baixo da jukebox. Também há novas para a bola de gelo, o Gélido, o efeito de congelamento e suas partículas e o disco musical “Flurry”, além de sprites da interface para a tela “Amigos”.')],
+    },
+    {
+      id: 'ice-sounds',
+      q: 'Por que o meu pack de sons não muda mais o gelo?',
+      a: [p('Até a 26.3, o gelo tocava os sons do vidro. Na 26.4, o gelo, o gelo compactado, o gelo azul e o gelo fosco têm eventos de som próprios, como block.ice.break, então um pack que só troca os sons do vidro não chega mais a eles.')],
+    },
+  ],
+  ctaLabel: 'Verificar meu pack para a 26.4',
+};
+
 export const GUIDES: Record<string, GuideText> = {
   'make-a-texture-pack': makeATexturePack,
   'texture-pack-not-working': notWorking,
   'install-resource-packs': install,
   'minecraft-pack-format-versions': packFormats,
+  'minecraft-26-4-texture-pack-changes': changes264,
   'make-a-skin': makeASkin,
   'make-shaders-without-mods': shadersWithoutMods,
   'java-vs-bedrock-packs': javaVsBedrock,

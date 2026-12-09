@@ -3,7 +3,7 @@
 
 import { el, type Child } from '../../app/markup';
 import { code, figure, link, strong, toolCallout } from '../../app/content/blocks';
-import { F, LATEST } from '../../app/content/facts';
+import { BLOOM_SINCE, F, IRIS_UP_TO, LATEST } from '../../app/content/facts';
 import type { IntroTool, ToolIntroText } from '../../app/content/tools';
 import { discLengths } from '../../app/content/discs';
 import { SHOTS } from './shots';
@@ -425,8 +425,8 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
           'div',
           { class: 'tool-intro-card' },
           el(sub, null, '曲はどのくらいの長さまで入れられますか？'),
-          p('Java版1.21以降はレコードごとに長さが決まっていて、ファイルが長くても、ジュークボックスは元の曲が終わる1秒後に止めます。自分の曲と同じかそれより長いレコードを選んでください。Java版26.3での長さ：'),
-          discLengths('Java版26.3のレコードの長さ'),
+          p(`Java版1.21以降はレコードごとに長さが決まっていて、ファイルが長くても、ジュークボックスは元の曲が終わる1秒後に止めます。自分の曲と同じかそれより長いレコードを選んでください。Java版${LATEST}での長さ：`),
+          discLengths(`Java版${LATEST}のレコードの長さ`),
         ),
         el(
           'div',
@@ -514,7 +514,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
         el(sub, null, '輝きのしくみ'),
         p('ゲームは輝きを上から塗るのではなく、輝きの画像の光をアイテムに足しています。斜めに傾け、流しながら、繰り返して重ねます。そのため明るい色は輝き、暗い色はほとんど見えず、黒は何も足しません。単色なら均一な輝きに、筋があれば流れる縞になります。'),
         p(strong('Java版の古いバージョン：'), 'すべてに1枚の画像', code('textures/misc/enchanted_item_glint.png'), 'を使います。'),
-        p(strong('Java版の新しいバージョン：'), 'アイテム用が', code('misc/enchanted_glint_item.png'), 'で、防具用に2枚目の画像があります。', code('misc/enchanted_glint_entity.png'), '、26.3では', code('misc/enchanted_glint_armor.png'), 'です。'),
+        p(strong('Java版の新しいバージョン：'), 'アイテム用が', code('misc/enchanted_glint_item.png'), 'で、防具用に2枚目の画像があります。', code('misc/enchanted_glint_entity.png'), '、26.3以降では', code('misc/enchanted_glint_armor.png'), 'です。'),
         p(strong('統合版：'), 'アイテム用が', code('textures/misc/enchanted_item_glint.png'), '、防具とモブ用が', code('textures/misc/enchanted_actor_glint.png'), 'です。'),
         p('エディターはお使いのバージョンにあるものを開きます。Java版1.19以降では、プレイヤーがアクセシビリティ設定で輝きを遅くしたり弱くしたりすることもできます。'),
       ),
@@ -1276,14 +1276,14 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     lead: ['遊ぶ環境を選び、プリセットを選んで、いくつかのスライダーを動かすだけ。昼と夜が巡る3Dプレビューで確認しながら作り、そのままゲームに入れられるパックを書き出せます。'],
     featureList: [
       'Java版用Iris / OptiFineシェーダーパック：影、揺れる植物、水、ブルーム、光の筋、トーンマッピング、カラーグレーディング',
-      `MODなしのJava版バニラシェーダー：カラーグレーディング、ビネット、霧、${LATEST}以降はブルームも`,
+      `MODなしのJava版バニラシェーダー：カラーグレーディング、ビネット、霧、${BLOOM_SINCE}以降はブルームも`,
       '統合版のバイブラントビジュアルズ用パック：ライティング、空、霧、水、カラーグレーディング',
       'プリセット、グループ分けしたスライダー、昼夜サイクルつきの3Dプレビュー',
       '生成したシェーダーはすべてコンパイルチェック済み',
     ],
     features: [
-      [strong('Iris / OptiFineのシェーダーパック'), `（Java版、MODが必要）：太陽の影、揺れる植物、水、ブルーム、光の筋、トーンマッピング、カラーグレーディング。ゲーム内でも調整できます。IrisはJava版1.16.5〜${LATEST}、OptiFineは26.2まで対応。`],
-      [strong('Java版バニラ（MODなし）：'), `遊んでいるバージョンのシェーダーを書き換えるリソースパックで、カラーグレーディング、ビネット、霧、${LATEST}以降は画面全体のブルームも使えます。Java版1.17以降が必要です。`],
+      [strong('Iris / OptiFineのシェーダーパック'), `（Java版、MODが必要）：太陽の影、揺れる植物、水、ブルーム、光の筋、トーンマッピング、カラーグレーディング。ゲーム内でも調整できます。IrisはJava版1.16.5〜${IRIS_UP_TO}、OptiFineは26.2まで対応。`],
+      [strong('Java版バニラ（MODなし）：'), `遊んでいるバージョンのシェーダーを書き換えるリソースパックで、カラーグレーディング、ビネット、霧、${BLOOM_SINCE}以降は画面全体のブルームも使えます。Java版1.17以降が必要です。`],
       [strong('統合版のバイブラントビジュアルズ：'), '対応端末で、太陽の光、空、霧、水、カラーグレーディングを調整する設定パック。'],
       ['プリセット、グループ分けしたスライダー、昼夜サイクルつきの3Dプレビュー。生成したシェーダーはすべてコンパイルチェックされます。'],
     ],

@@ -3,6 +3,7 @@
 
 import { el } from '../../markup';
 import { code, link, strong } from '../blocks';
+import { LATEST } from '../facts';
 import type { ToolIntroBody } from '../tools';
 
 export const INTRO: ToolIntroBody = {
@@ -23,7 +24,7 @@ export const INTRO: ToolIntroBody = {
     'Optional gold outline and wings taken from the vanilla totem of the chosen version',
     'Live preview of the texture, the totem pop animation and the hotbar',
     'Pixel editor for touch-ups',
-    'Java resource pack (.zip) with the correct pack.mcmeta for 1.11 to 26.3, or a Bedrock .mcpack',
+    `Java resource pack (.zip) with the correct pack.mcmeta for 1.11 to ${LATEST}, or a Bedrock .mcpack`,
     'Download the PNG on its own or open the totem in the Texture Pack Maker',
   ],
   features: [

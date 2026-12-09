@@ -4,13 +4,14 @@
 
 import { el, type Child, type ElNode } from '../../app/markup';
 import { anchor, callout, code, ext, figure, folderTable, gameMessage, link, steps, strong, tabbed, toolCallout, uiPath } from '../../app/content/blocks';
-import { F, LATEST, MIN_ENGINE, NEXT_SNAPSHOT, formatGroups, formatParts, maxFormat, mcmetaFor, mcmetaLegacy, mcmetaRange, minFormat } from '../../app/content/facts';
+import { F, LATEST, MIN_ENGINE, MINOR_EXAMPLE, formatGroups, formatParts, maxFormat, mcmetaFor, mcmetaLegacy, mcmetaRange, mcmetaSpan, minFormat, BLOOM_SINCE, IRIS_UP_TO } from '../../app/content/facts';
 import type { GuideText, GuidesIndexText } from '../../tools/guides/content';
 import { SHOTS } from './shots';
 import { UI_RU } from './ui';
 import { BEDROCK, IRIS, JAVA, LAUNCHER, OPTIFINE } from './game-ui';
 import { SKIN_PACK_LANG, SKIN_PACK_MANIFEST, SKIN_PACK_SKINS_JSON, SKIN_PACK_TREE } from '../../tools/guides/skin-pack-files';
 import { MODEL_BLOCK_EXAMPLE, MODEL_FILES, MODEL_FLAT_DEFINITION, MODEL_SPRITE_CUBE, MODEL_STONE_BLOCKSTATE } from '../../tools/guides/model-files';
+import { CUBE_TOP_FIX } from '../../tools/guides/release-files';
 import { PVP_EXAMPLE_FILES, PVP_SWORD_189, PVP_SWORD_LATEST } from '../../tools/guides/pvp-files';
 import { PBR_MANIFEST, PBR_TEXTURE_SET, PBR_UNIFORM_SET } from '../../tools/guides/pbr-files';
 import { NAMES_CIT, NAMES_DEFINITION, NAMES_ITEM_MODEL, NAMES_ITEM_MODEL_GIVE, NAMES_MODEL } from '../../tools/guides/names-files';
@@ -41,6 +42,14 @@ export const GUIDES_INDEX: GuidesIndexText = {
 };
 
 // ---------------------------------------------------------------- shared steps
+
+const UPDATE_264_STEPS: Child[] = [
+  ['Открой ', link('/pack-doctor', 'Доктор паков'), ' и выбери ', code('.zip'), ' своего пака.'],
+  ['Проверь его для ', strong('Java 26.4'), ' (выбери эту версию в списке, если выбрана другая). Доктор паков сообщит о старом формате пака, о переименованных спрайтах интерфейса и о моделях, которые ссылаются на модель, которой нет в 26.4.'],
+  'Нажми кнопку, которая исправляет все проблемы. Она поднимает формат пака и даёт переименованным спрайтам новые имена. Потом скачай исправленный пак.',
+  ['Каждой модели, у которой родителем была ', code('block/cube_top'), ', поставь родителя ', code('block/cube_bottom_top'), ' и добавь текстуру ', code('bottom'), '.'],
+  ['Чтобы нарисовать новые текстуры, открой пак в ', link('/textures', 'Texture Pack Maker'), ' и переключи его на 26.4 на вкладке ', strong('Pack'), '. При экспорте он покажет изменённые текстуры, которые 26.4 читает под другим именем.'],
+];
 
 const MAKE_PACK_STEPS: Child[] = [
   ['Открой ', link('/textures', 'редактор текстурпаков'), ', дай паку название, выбери Java или Bedrock, свою версию игры и разрешение, затем нажми ', strong('Создать пак'), '.'],
@@ -300,7 +309,7 @@ const makeATexturePack: GuideText = {
           link('/guides/minecraft-pack-format-versions', 'формат пака каждой версии'),
           '.',
         ),
-        callout('warn', 'Нет описания?', `В Java 26.3 пак, в pack.mcmeta которого нет описания или который не является корректным JSON, вообще не появляется в списке. Держи pack.mcmeta в корне zip, а не внутри папки.`),
+        callout('warn', 'Нет описания?', `В Java ${LATEST} пак, в pack.mcmeta которого нет описания или который не является корректным JSON, вообще не появляется в списке. Держи pack.mcmeta в корне zip, а не внутри папки.`),
       ],
     },
     {
@@ -419,7 +428,7 @@ const notWorking: GuideText = {
         p('Java показывает пак, только если находит корректный ', code('pack.mcmeta'), ' в корне zip-архива или папки.'),
         ul([
           [strong('Лишняя папка: '), 'если заархивировать саму папку пака, всё окажется на уровень глубже (', code('MyPack.zip/MyPack/pack.mcmeta'), '). Архивируй содержимое папки.'],
-          [strong('Сломанный pack.mcmeta: '), 'пропущенная запятая или кавычка делает JSON некорректным. В Java 26.3 пак без описания тоже не появляется в списке.'],
+          [strong('Сломанный pack.mcmeta: '), `пропущенная запятая или кавычка делает JSON некорректным. В Java ${LATEST} пак без описания тоже не появляется в списке.`],
           [strong('Не та папка: '), 'zip должен лежать в ', code('resourcepacks'), ', а не в ', code('shaderpacks'), ' или ', code('mods'), '. Открой нужную через ', uiPath(JAVA.options, JAVA.packs, JAVA.openFolder), '.'],
           [strong('Файл не докачан или заблокирован: '), 'браузеры иногда сохраняют недокачанный файл как ', code('.crdownload'), ' или ', code('.part'), '. Скачай пак ещё раз.'],
         ]),
@@ -980,8 +989,8 @@ const packFormats: GuideText = {
         ),
         p(
           'Начиная с цикла 1.21.9 у формата может быть и дополнительный номер: ',
-          F(LATEST),
-          ` означает основной номер ${formatParts(LATEST).major} и дополнительный ${formatParts(LATEST).minor}. Mojang повышает дополнительный номер для добавлений, которые не ломают старые паки. На момент написания первый снапшот ${NEXT_SNAPSHOT.version} использует ${NEXT_SNAPSHOT.format}.`,
+          F(MINOR_EXAMPLE),
+          ` (${MINOR_EXAMPLE}) означает основной номер ${formatParts(MINOR_EXAMPLE).major} и дополнительный ${formatParts(MINOR_EXAMPLE).minor}. Mojang повышает дополнительный номер для добавлений, которые не ломают старые паки. Если дополнительный номер равен 0, его не пишут: например, ${F(LATEST)} у ${LATEST}.`,
         ),
       ],
     },
@@ -1006,7 +1015,7 @@ const packFormats: GuideText = {
       body: [
         h3(`Только Java ${LATEST}`),
         pre(mcmetaFor(LATEST, `Мой пак для Minecraft ${LATEST}`)),
-        p('Одно число в ', code('max_format'), ` означает «любая дополнительная версия», поэтому ${maxFormat(LATEST)} покрывает ${maxFormat(LATEST)}.0 и ${F(LATEST)}. Если написать там `, code(`[${maxFormat(LATEST)}, 0]`), `, пак окажется слишком старым для ${LATEST}.`),
+        p('Одно число в ', code('max_format'), ` означает «любая дополнительная версия», поэтому ${maxFormat(LATEST)} покрывает и любой ${maxFormat(LATEST)}.x. Для формата с дополнительным номером это важно: ${maxFormat(MINOR_EXAMPLE)} покрывает ${F(MINOR_EXAMPLE)} у ${MINOR_EXAMPLE}, а если написать там `, code(`[${maxFormat(MINOR_EXAMPLE)}, 0]`), `, пак окажется слишком старым для ${MINOR_EXAMPLE}.`),
         h3(`От 1.20.1 до ${LATEST}`),
         pre(mcmetaRange('1.20.1', LATEST, `Мой пак для Minecraft 1.20.1 - ${LATEST}`)),
         p('1.20.1 читает ', code('pack_format'), ', 1.20.2 – 1.21.8 читают ', code('supported_formats'), ', а 1.21.9 и новее — ', code('min_format'), ' и ', code('max_format'), '.'),
@@ -1509,7 +1518,7 @@ const shadersWithoutMods: GuideText = {
   intro: [
     p(
       strong('Да, но с ограничениями.'),
-      ' Для простых шейдерных эффектов не нужны ни OptiFine, ни Iris, ни другие моды. В Java 1.17 и новее обычный ресурспак может заменить часть собственных файлов шейдеров Minecraft, так что цветокоррекция, виньетка, изменённый туман, а в 26.3 ещё и bloom работают без установки чего-либо. В Bedrock свой код шейдеров запрещён, но набор Vibrant Visuals настраивает встроенные свет, небо, туман и воду. Настоящим теням и отражениям в Java по-прежнему нужен Iris или OptiFine.',
+      ` Для простых шейдерных эффектов не нужны ни OptiFine, ни Iris, ни другие моды. В Java 1.17 и новее обычный ресурспак может заменить часть собственных файлов шейдеров Minecraft, так что цветокоррекция, виньетка, изменённый туман, а начиная с ${BLOOM_SINCE} ещё и bloom работают без установки чего-либо. В Bedrock свой код шейдеров запрещён, но набор Vibrant Visuals настраивает встроенные свет, небо, туман и воду. Настоящим теням и отражениям в Java по-прежнему нужен Iris или OptiFine.`,
     ),
   ],
   howto: { name: 'Как сделать шейдерпак для Minecraft Java без модов', steps: VANILLA_SHADER_STEPS },
@@ -1525,12 +1534,12 @@ const shadersWithoutMods: GuideText = {
             ['Цветокоррекция (яркость, контраст, насыщенность, теплота, чёрно-белый, сепия)', 'Java 1.17 и новее'],
             ['Виньетка', 'Java 1.17 и новее'],
             ['Дальность и цвет тумана', 'Java 1.17 и новее'],
-            ['Bloom (свечение на весь экран)', 'Java 26.3 и новее'],
+            ['Bloom (свечение на весь экран)', `Java ${BLOOM_SINCE} и новее`],
             ['Колышущиеся растения', 'Только 1.17 – 1.21.4 и 1.21.6 – 1.21.10'],
             ['Настоящие тени, отражения, божественные лучи', 'Невозможно без Iris или OptiFine'],
           ],
         ),
-        p('В Java 26.3 появилась точка подключения для постоянного полноэкранного эффекта, поэтому там работают bloom и более чистая цветокоррекция. В версиях 1.16.5 и старше нет заменяемых шейдеров мира.'),
+        p(`В Java ${BLOOM_SINCE} появилась точка подключения для постоянного полноэкранного эффекта, поэтому там работают bloom и более чистая цветокоррекция. В версиях 1.16.5 и старше нет заменяемых шейдеров мира.`),
         callout('warn', 'Одна конкретная версия', 'Mojang часто меняет эти файлы шейдеров, поэтому ванильный шейдерпак работает только в той версии, для которой сделан. Сломанный шейдер может заставить Minecraft отключить все твои ресурспаки — поэтому каждый шейдер, который пишет конструктор шейдеров, сначала проверяется на компиляцию.'),
         h3('Как его сделать'),
         steps(VANILLA_SHADER_STEPS),
@@ -1558,7 +1567,7 @@ const shadersWithoutMods: GuideText = {
       title: 'Шейдеры без OptiFine: используй Iris',
       body: [
         p(
-          'Если «без модов» значит «без OptiFine», ответ — Iris. Он загружает те же шейдерпаки (тени от солнца, колышущаяся листва, отражающая вода, божественные лучи), работает вместе с модом оптимизации Sodium и доступен для Java от 1.16.5 до 26.3. На момент написания OptiFine доступен до 26.2.',
+          `Если «без модов» значит «без OptiFine», ответ — Iris. Он загружает те же шейдерпаки (тени от солнца, колышущаяся листва, отражающая вода, божественные лучи), работает вместе с модом оптимизации Sodium и доступен для Java от 1.16.5 до ${IRIS_UP_TO}. На момент написания OptiFine доступен до 26.2.`,
         ),
         steps([
           ['Скачай установщик Iris с ', ext('https://www.irisshaders.dev/', 'irisshaders.dev'), ' и запусти его. Он поставит Iris и Sodium для выбранной версии.'],
@@ -1853,7 +1862,7 @@ const convertJavaToBedrock: GuideText = {
           strong('Java'),
           ' и свою версию, и каждая переименованная текстура перейдёт под новое имя. Имена текстур внутри собственных моделей пака тоже обновляются.',
         ),
-        p('Это работает и в обратную сторону, например чтобы сделать из пака для 26.3 пак для 1.8.9.'),
+        p(`Это работает и в обратную сторону, например чтобы сделать из пака для ${LATEST} пак для 1.8.9.`),
       ],
     },
     {
@@ -1918,7 +1927,7 @@ const mergePacks: GuideText = {
         p(
           'Паки Java для разных версий можно объединять: выбери версию, в которую играешь, и старые паки сначала переименуются под её имена текстур (так же, как в ',
           link('/texture-pack-converter', 'конвертере'),
-          '), так что пак для 1.12 и пак для 26.3 подойдут друг к другу. Паки Java и Bedrock напрямую объединить нельзя: сначала сконвертируй один из них.',
+          `), так что пак для 1.12 и пак для ${LATEST} подойдут друг к другу. Паки Java и Bedrock напрямую объединить нельзя: сначала сконвертируй один из них.`,
         ),
       ],
     },
@@ -2692,7 +2701,7 @@ const renameItems: GuideText = {
         table(
           ['', 'Определение предмета (ванилла)', 'OptiFine CIT'],
           [
-            ['Версии Java', '1.21.5 и новее, включая 26.3', 'Любая версия, где работает OptiFine или CIT Resewn'],
+            ['Версии Java', `1.21.5 и новее, включая ${LATEST}`, 'Любая версия, где работает OptiFine или CIT Resewn'],
             ['Что нужно игрокам', 'Только пак', 'Пак и OptiFine или CIT Resewn'],
             ['Файл в паке', code('items/<item>.json'), code('optifine/cit/…/<name>.properties')],
             ['Как сравниваются имена', 'Точно, вплоть до заглавных букв', 'Точно или по шаблону и регулярному выражению'],
@@ -3223,11 +3232,233 @@ const customTotem: GuideText = {
   ctaLabel: 'Открыть «Свой тотем»',
 };
 
+const changes264: GuideText = {
+  intro: [
+    p(
+      'Minecraft Java Edition 26.4 вышла 8 декабря 2026 года. Для текстурпаков она приносит формат ресурспака ',
+      strong(F('26.4')),
+      ', новые ледяные и кальцитовые блоки, нового моба по имени мерзляк и несколько переименованных или удалённых файлов, из-за которых пак для 26.3 может сломаться. На этой странице разобрано каждое изменение в папке ',
+      code('assets'),
+      ' между 26.3 и 26.4: что с ним делать и какие бесплатные инструменты сделают эту работу за тебя.',
+    ),
+  ],
+  quick: {
+    title: 'Что поменять для 26.4',
+    items: [
+      ['Подними формат пака: напиши ', code(`"max_format": ${maxFormat('26.4')}`), ' в ', code('pack.mcmeta'), ' (у 26.3 был ', F('26.3'), ').'],
+      ['Перенеси четыре переименованных спрайта интерфейса, например ', code('friends/button.png'), ', который теперь называется ', code('friends/tab.png'), '.'],
+      ['Смени родителя у каждой модели, построенной на ', code('block/cube_top'), ': в 26.4 этой модели больше нет.'],
+      'Нарисуй новые текстуры, если хочешь, чтобы новые блоки, предметы и мерзляк подходили к остальному паку.',
+    ],
+  },
+  howto: { name: 'Как обновить текстурпак до Minecraft 26.4', steps: UPDATE_264_STEPS },
+  sections: [
+    {
+      id: 'pack-format',
+      title: 'Формат пака 104',
+      body: [
+        p(
+          'Minecraft 26.4 использует формат ресурспака ',
+          strong(F('26.4')),
+          ', а 26.3 использовала ',
+          F('26.3'),
+          '. Пак, у которого ',
+          code('max_format'),
+          ` равен ${maxFormat('26.3')}, в 26.4 помечен как «Предназначен для более старой версии Minecraft». Включить его всё равно можно, но игра предупреждает, так что лучше поднять число. Всё остальное в `,
+          code('pack.mcmeta'),
+          ' работает как в 26.3: те же поля, и проверяются они так же.',
+        ),
+        h3('Пак только для 26.4'),
+        pre(mcmetaFor('26.4', 'Мой пак для Minecraft 26.4')),
+        h3('Пак для 26.3 и 26.4'),
+        pre(mcmetaSpan('26.3', '26.4', 'Мой пак для Minecraft 26.3 - 26.4')),
+        p('Если пак должен работать и в более старых версиях, выбери самую старую в ', link('/guides/minecraft-pack-format-versions', 'генераторе pack.mcmeta'), '. Он добавит поля, которые читают эти версии.'),
+      ],
+    },
+    {
+      id: 'new-textures',
+      title: 'Новые блоки, предметы и текстуры',
+      body: [
+        p('В 26.4 появились 25 блоков и 28 предметов (сами блоки, а ещё ледышка, яйцо призыва мерзляка и пластинка «Flurry»), а с ними 54 новые текстуры PNG и 76 новых моделей. Это новые файлы, поэтому старый пак продолжает работать. Пока ты их не нарисуешь, новинки выглядят как в обычной игре.'),
+        table(
+          ['Что', 'Новые текстуры (в textures/)'],
+          [
+            ['Сосулька', [code('block/icicle_base'), ', ', code('icicle_frustum'), ', ', code('icicle_middle'), ', ', code('icicle_side'), ', ', code('icicle_tip'), ', ', code('icicle_tip_merge'), ', ', code('icicle_top')]],
+            ['Ледяной кристалл', [code('block/ice_crystal')]],
+            ['Хрупкий лёд', [code('block/brittle_ice_0'), '–', code('brittle_ice_3'), ', по одной на каждую стадию']],
+            ['Ледяные и снежные кирпичи', [code('block/chiseled_packed_ice'), ', ', code('packed_ice_bricks'), ', ', code('snow_bricks')]],
+            ['Кальцит', [code('block/calcite_pillar_side'), ', ', code('calcite_pillar_top'), ', ', code('polished_calcite'), ', ', code('polished_calcite_bricks'), ', ', code('polished_calcite_slab_side')]],
+            ['Резной сланец душ', [code('block/chiseled_soulshale')]],
+            ['Проигрыватель', [code('block/jukebox_bottom')]],
+            ['Предметы', [code('item/ice_ball'), ', ', code('icicle'), ', ', code('ice_crystal'), ', ', code('frostbite_spawn_egg'), ', ', code('music_disc_flurry')]],
+            ['Мерзляк', [code('entity/zombie/frostbite'), ', ', code('frostbite_baby'), ', ', code('frostbite_outer_layer'), ', каждая 64×64, как у зомби']],
+            ['Эффект замерзания', [code('mob_effect/freezing'), ' (18×18) и частицы ', code('particle/freezing_0'), '–', code('freezing_5'), ' (8×8)']],
+            ['Спрайты интерфейса', ['12 для экрана «Друзья» в ', code('gui/sprites/friends/'), ', а также ', code('pause_menu/feedback'), ', ', code('pause_menu/other_players'), ', ', code('widget/loading'), ', ', code('recipe_book/slot_highlight_back'), ' и ', code('slot_highlight_front')]],
+          ],
+        ),
+        p('Некоторые новые блоки выбирают модель по состояниям блока:'),
+        ul([
+          ['Сосулька: ', code('thickness'), ' (base, frustum, middle, tip, tip_merge), ', code('vertical_direction'), ' (up или down) и ', code('attached'), ' (true или false). Её десять моделей, ', code('icicle_*'), ' и ', code('icicle_base_*'), ', построены на двух новых шаблонах: ', code('template_icicle'), ' и ', code('template_icicle_base'), '.'],
+          ['Хрупкий лёд: ', code('age'), ' от 0 до 3, по одной модели и текстуре на каждую стадию.'],
+          ['Ледяной кристалл: ', code('facing'), ', одно из шести направлений. Кальцитовая колонна: ', code('axis'), ', как у бревна.'],
+          'У кальцита, полированного кальцита, полированно-кальцитовых кирпичей, плотных ледяных кирпичей и снежных кирпичей есть плиты, ступени и стены с обычными моделями для них.',
+        ]),
+        callout('tip', 'Посмотри на них в 3D', ['Выбери Java 26.4 в ', link('/textures', 'Texture Pack Maker'), ', и новые текстуры появятся в списке в своих категориях. Пока ты рисуешь, предпросмотр показывает каждый новый блок на его 3D-модели.']),
+      ],
+    },
+    {
+      id: 'breaks',
+      title: 'Что ломается в паке для 26.3',
+      body: [
+        h3('Переименованные спрайты интерфейса'),
+        p('У этих спрайтов в ', code('textures/gui/sprites/'), ' новые имена. Файл со старым именем игра пропускает, и вместо него виден обычный спрайт.'),
+        table(
+          ['Имя в 26.3', 'Имя в 26.4'],
+          [
+            [code('friends/button.png'), code('friends/tab.png')],
+            [code('friends/button_highlighted.png'), code('friends/tab_highlighted.png')],
+            [code('friends/loading.png'), code('widget/loading.png')],
+            [code('pause_menu/social_interactions.png'), code('pause_menu/feedback.png')],
+          ],
+        ),
+        p('Эти четыре удалены, и игра их больше не читает: ', code('friends/button_disabled'), ', ', code('friends/remove'), ', ', code('pause_menu/player_reporting'), ' и ', code('toast/social_interactions'), '.'),
+        h3('Модели block/cube_top больше нет'),
+        p(
+          'В 26.4 удалён файл ',
+          code('models/block/cube_top.json'),
+          '. В 26.3 его использовал только проигрыватель. Модель в твоём паке, у которой ',
+          code('parent'),
+          ' равен ',
+          code('block/cube_top'),
+          ', теперь ссылается на несуществующую модель, и блок превращается в фиолетово-чёрный куб. Поменяй родителя на ',
+          code('block/cube_bottom_top'),
+          ' и добавь текстуру ',
+          code('bottom'),
+          '. Чтобы блок выглядел как раньше, возьми для низа ту же текстуру, что и для боков, как в этой модели проигрывателя:',
+        ),
+        pre(CUBE_TOP_FIX),
+        h3('Проигрыватель'),
+        p(
+          'У проигрывателя теперь своя текстура для нижней стороны, ',
+          code('block/jukebox_bottom'),
+          ', а его модель использует ',
+          code('block/cube_bottom_top'),
+          '. ',
+          code('jukebox_side'),
+          ' и ',
+          code('jukebox_top'),
+          ' перерисованы. Если твой пак меняет проигрыватель, добавь и ',
+          code('jukebox_bottom.png'),
+          ', иначе снизу будет видна новая обычная текстура.',
+        ),
+        h3('Другие изменённые файлы'),
+        p(
+          'Эти текстуры сохранили имена, но в 26.4 у них новые картинки. Твои версии по-прежнему загружаются, но их стоит сравнить с новыми: ',
+          code('item/desert_pyramid_map'),
+          ', ',
+          code('gui/realms/minigames'),
+          ' и спрайты интерфейса ',
+          code('friends/friends'),
+          ', ',
+          code('friends/background'),
+          ', ',
+          code('spectator/close'),
+          ', ',
+          code('spectator/teleport_to_player'),
+          ' и ',
+          code('spectator/teleport_to_team'),
+          '. Модель слоя снега высотой два пикселя, ',
+          code('block/snow_height2'),
+          ', потеряла второй элемент, отдельную грань для нижней стороны.',
+        ),
+      ],
+    },
+    {
+      id: 'sounds',
+      title: 'Звуки',
+      body: [
+        p('В ', code('sounds.json'), ' 58 новых звуковых событий, а в игре 270 новых звуковых файлов: для мерзляка, ледышки, сосульки, ледяного кристалла, хрупкого льда, резного сланца душ, эффекта замерзания и пластинки «Flurry».'),
+        p(
+          'У льда, плотного льда, синего льда и талого льда теперь свои звуки: ',
+          code('block.ice.*'),
+          ', ',
+          code('block.packed_ice.*'),
+          ', ',
+          code('block.blue_ice.*'),
+          ' и ',
+          code('block.frosted_ice.*'),
+          '. До 26.3 они звучали как стекло, поэтому пак, заменявший звуки стекла, менял и лёд. В 26.4 это уже не так, и новые события тоже нужно заменить.',
+        ),
+        p('«Flurry» играет 2:34. Чтобы записать на неё свою песню, открой ', link('/music-disc-maker', 'редактор пластинок'), '.'),
+      ],
+    },
+    {
+      id: 'shaders',
+      title: 'Основные шейдеры и эффекты постобработки',
+      body: [
+        p('Этот раздел нужен только пакам, которые меняют собственные файлы шейдеров Minecraft в ', code('shaders/'), ' или ', code('post_effect/'), '.'),
+        ul([
+          ['Удалены: ', code('core/screenquad.vsh'), ' и ', code('core/blit_depth.fsh'), '.'],
+          ['Добавлены: ', code('core/screentriangle.vsh'), ', ', code('include/fullscreen_triangle.glsl'), ', ', code('core/blit_clouds.fsh'), ', ', code('core/blit_depth_bounds.fsh'), ' и ', code('core/sky_occluder.vsh'), ' вместе с ', code('core/sky_occluder.fsh'), '.'],
+          'Изменены: 21 основной шейдер и 7 подключаемых файлов, среди них шейдеры ландшафта, сущностей, предметов, частиц, интерфейса, текста и облаков.',
+        ]),
+        p(
+          'Эффекты постобработки игры теперь рисуют через ',
+          code('minecraft:core/screentriangle'),
+          '. Эффект в твоём паке, где всё ещё указан ',
+          code('minecraft:core/screenquad'),
+          ', ссылается на шейдер, которого больше нет, и в 26.4 не загружается. Перенеси свои правки в файлы из 26.4, а не оставляй файлы из 26.3.',
+        ),
+        p(link('/shaders', 'Конструктор шейдеров'), ' пишет ванильные шейдеры с подходящим вершинным шейдером для выбранной версии, в том числе для 26.4.'),
+      ],
+    },
+    {
+      id: 'update',
+      title: 'Обнови свой пак до 26.4',
+      body: [
+        steps(UPDATE_264_STEPS),
+        p(
+          link('/texture-pack-converter', 'Конвертер текстурпаков'),
+          ' и ',
+          link('/merge-texture-packs', 'объединение текстурпаков'),
+          ' тоже переименовывают перенесённые спрайты, если выбрать версию 26.4. Если в игре что-то всё ещё выглядит не так, загляни в ',
+          link('/guides/texture-pack-not-working', 'Текстурпак не работает'),
+          '.',
+        ),
+      ],
+    },
+  ],
+  faq: [
+    {
+      id: 'works',
+      q: 'Работает ли текстурпак для 26.3 в 26.4?',
+      a: [p(`Почти полностью. Minecraft пишет, что пак предназначен для более старой версии, потому что его формат ниже ${F('26.4')}, но включить его можно. Перестают работать только переименованные спрайты интерфейса, модели на основе block/cube_top и эффекты постобработки с core/screenquad.`)],
+    },
+    {
+      id: 'format',
+      q: 'Какой формат пака у Minecraft 26.4?',
+      a: [p(`${F('26.4')}. Для пака только под 26.4 напиши в pack.mcmeta "min_format": ${minFormat('26.4')} и "max_format": ${maxFormat('26.4')}. У 26.3 был ${F('26.3')}.`)],
+    },
+    {
+      id: 'new',
+      q: 'Какие текстуры появились в 26.4?',
+      a: [p('Текстуры сосульки, ледяного кристалла, хрупкого льда, резного плотного льда, плотных ледяных кирпичей, снежных кирпичей, кальцитовой колонны, полированного кальцита и его кирпичей, резного сланца душ и нижней стороны проигрывателя. Ещё есть новые текстуры для ледышки, мерзляка, эффекта замерзания и его частиц, пластинки «Flurry» и спрайты интерфейса для экрана «Друзья».')],
+    },
+    {
+      id: 'ice-sounds',
+      q: 'Почему мой звуковой пак больше не меняет лёд?',
+      a: [p('До 26.3 лёд звучал как стекло. В 26.4 у льда, плотного льда, синего льда и талого льда свои звуковые события, например block.ice.break, поэтому пак, который заменяет только звуки стекла, до них не доходит.')],
+    },
+  ],
+  ctaLabel: 'Проверить пак для 26.4',
+};
+
 export const GUIDES: Record<string, GuideText> = {
   'make-a-texture-pack': makeATexturePack,
   'texture-pack-not-working': notWorking,
   'install-resource-packs': install,
   'minecraft-pack-format-versions': packFormats,
+  'minecraft-26-4-texture-pack-changes': changes264,
   'make-a-skin': makeASkin,
   'make-shaders-without-mods': shadersWithoutMods,
   'java-vs-bedrock-packs': javaVsBedrock,

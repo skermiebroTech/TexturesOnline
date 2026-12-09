@@ -4,7 +4,7 @@
 import { el, type Child } from '../../app/markup';
 import { backupButtons, callout, code, ext, folderTable, link, steps, strong, tabbed, uiPath } from '../../app/content/blocks';
 import { REPO_URL } from '../../app/site';
-import { F, LATEST, maxFormat, minFormat } from '../../app/content/facts';
+import { BLOOM_SINCE, F, LATEST, maxFormat, minFormat } from '../../app/content/facts';
 import type { HelpText } from '../../tools/help/content';
 import { UI_ES } from './ui';
 
@@ -379,7 +379,7 @@ export const HELP: HelpText = {
       q: '¿Puedo hacer un pack PvP o de FPS?',
       a: [
         p(
-          'Sí. Al crear un pack, elige ', strong('Pack PvP / FPS'), ': el editor activa el fuego bajo, el cristal y los paneles transparentes, sin borde de calabaza, una mira más pequeña, espadas más pequeñas y un escudo más bajo, según lo que tenga tu versión. La pestaña ', strong('PvP'), ' tiene un interruptor para cada cosa, con opciones como la altura del fuego, cinco miras o una dibujada por ti y el tamaño de la espada, además de opciones de FPS: texturas 8× y sin animaciones. Cada ajuste escribe archivos normales del pack para tu versión (de Java 1.6.1 a 26.3, con los nombres de archivo de 1.8.9) y se puede desactivar o deshacer. En Bedrock funcionan el cristal transparente, la calabaza, la mira y las texturas 8×; allí un pack no puede cambiar el fuego ni los objetos en la mano. El zoom, un contador de FPS o quitar la niebla necesitan mods. Paso a paso: ',
+          'Sí. Al crear un pack, elige ', strong('Pack PvP / FPS'), ': el editor activa el fuego bajo, el cristal y los paneles transparentes, sin borde de calabaza, una mira más pequeña, espadas más pequeñas y un escudo más bajo, según lo que tenga tu versión. La pestaña ', strong('PvP'), ` tiene un interruptor para cada cosa, con opciones como la altura del fuego, cinco miras o una dibujada por ti y el tamaño de la espada, además de opciones de FPS: texturas 8× y sin animaciones. Cada ajuste escribe archivos normales del pack para tu versión (de Java 1.6.1 a ${LATEST}, con los nombres de archivo de 1.8.9) y se puede desactivar o deshacer. En Bedrock funcionan el cristal transparente, la calabaza, la mira y las texturas 8×; allí un pack no puede cambiar el fuego ni los objetos en la mano. El zoom, un contador de FPS o quitar la niebla necesitan mods. Paso a paso: `,
           link('/guides/make-a-pvp-texture-pack', 'Cómo hacer un texture pack PvP'),
           '.',
         ),
@@ -490,7 +490,7 @@ export const HELP: HelpText = {
       q: '¿Puedo crear shaders sin mods?',
       a: [
         p(
-          `Sí. En Java 1.17 y posteriores, un paquete de recursos puede cambiar los shaders del propio Minecraft (color, viñeta, niebla y bloom en ${LATEST}). En Bedrock, un pack de Visuales vibrantes cambia la iluminación, el cielo, la niebla y el agua integrados. Las sombras del sol y los reflejos en Java siguen necesitando Iris u OptiFine. `,
+          `Sí. En Java 1.17 y posteriores, un paquete de recursos puede cambiar los shaders del propio Minecraft (color, viñeta, niebla y bloom desde la ${BLOOM_SINCE}). En Bedrock, un pack de Visuales vibrantes cambia la iluminación, el cielo, la niebla y el agua integrados. Las sombras del sol y los reflejos en Java siguen necesitando Iris u OptiFine. `,
           link('/guides/make-shaders-without-mods', 'Cómo funciona'),
           '.',
         ),

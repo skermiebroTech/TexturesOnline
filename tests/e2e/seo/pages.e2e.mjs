@@ -47,6 +47,7 @@ const PAGES = [
   { path: 'guides/', tool: 'help', ready: '.guides-index .guide-card' },
   { path: 'guides/make-a-texture-pack/', tool: 'help', ready: '.guide-page h1' },
   { path: 'guides/minecraft-pack-format-versions/', tool: 'help', ready: '.formats-table' },
+  { path: 'guides/minecraft-26-4-texture-pack-changes/', tool: 'help', ready: '.guide-page .guide-code' },
   { path: 'guides/install-resource-packs/', tool: 'help', ready: '.guide-page .guide-tabs' },
   { path: 'guides/texture-pack-not-working/', tool: 'help', ready: '.guide-page h1' },
   { path: 'guides/make-a-bedrock-skin-pack/', tool: 'help', ready: '.guide-page .guide-tabs' },
@@ -89,6 +90,7 @@ const LOCALIZED = LANGS.flatMap((l) => [
   { lang: l, path: `${l.code}/guides/rename-items-texture-pack/`, tool: 'help', ready: '.guide-page .guide-code' },
   { lang: l, path: `${l.code}/guides/make-animated-textures/`, tool: 'help', ready: '.guide-page .guide-code' },
   { lang: l, path: `${l.code}/guides/make-a-custom-totem/`, tool: 'help', ready: '.guide-page .guide-code' },
+  { lang: l, path: `${l.code}/guides/minecraft-26-4-texture-pack-changes/`, tool: 'help', ready: '.guide-page .guide-code' },
 ]);
 
 let failed = 0;

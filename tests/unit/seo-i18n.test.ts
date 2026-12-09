@@ -16,7 +16,7 @@ import { FAQ as HELP_FAQ_EN, HELP_EN } from '../../src/tools/help/content';
 import { GUIDE_CONTENT } from '../../src/tools/guides/content';
 import { HOME_EN } from '../../src/tools/home/content';
 import { ABOUT_EN } from '../../src/tools/about/content';
-import { F, LATEST, formatGroups } from '../../src/app/content/facts';
+import { F, LATEST, formatGroups, minFormat } from '../../src/app/content/facts';
 import { parseLocation, resolveRoute, stripBase, toHref } from '../../src/core/router';
 import { LOCALE_TEXT_MODULES, hasLocaleText, loadLocaleText } from '../../src/i18n/locale-text';
 import { readFileSync } from 'node:fs';
@@ -74,6 +74,7 @@ const REQUIRED_ROUTES = [
   '/guides/make-a-skin',
   '/guides/make-shaders-without-mods',
   '/guides/minecraft-pack-format-versions',
+  '/guides/minecraft-26-4-texture-pack-changes',
   '/totem-maker',
   '/font-maker',
   '/guides/bedrock-vibrant-visuals-settings',
@@ -301,7 +302,7 @@ test('facts on translated pages come from the app data', () => {
     const html = byName.get(`${l}/guides/minecraft-pack-format-versions/index.html`)!;
     assert.deepEqual(rows(html), enTable, `${l} format table`);
     assert.ok(html.includes(F(LATEST)) && html.includes(LATEST), `${l} names ${LATEST} and ${F(LATEST)}`);
-    assert.ok(html.includes(`&quot;min_format&quot;: [${F(LATEST).replace('.', ', ')}]`) || html.includes(`"min_format": [${F(LATEST).replace('.', ', ')}]`), `${l} pack.mcmeta example`);
+    assert.ok(html.includes(`&quot;min_format&quot;: ${minFormat(LATEST)}`) || html.includes(`"min_format": ${minFormat(LATEST)}`), `${l} pack.mcmeta example`);
     const meta = guideMeta('minecraft-pack-format-versions', l)!;
     // The title names the version searched for and offers the pack.mcmeta maker; the format itself is on the page.
     assert.ok(meta.title.includes(LATEST) && meta.title.includes('pack.mcmeta'), `${l} title names the version and the file`);

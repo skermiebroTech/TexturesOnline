@@ -16,6 +16,7 @@ import { TOOL_INTROS } from '../content/tools';
 import { DIFFERENCES } from '../../tools/about/content';
 import { prerenderPages, type PrerenderPage } from './pages';
 import { KNOWN_RELEASE_FORMATS, formatPackFormat } from '../../editions/java/packformats';
+import { LATEST } from '../content/facts';
 
 export interface SiteBuildInput {
   /** The index.html Vite produced (asset URLs start with "./") */
@@ -312,14 +313,14 @@ const mdLink = (m: PageMeta, label = m.label) => `[${label}](${absoluteUrl(m.pat
 const toolNames = (): Record<string, string> => Object.fromEntries(Object.values(TOOL_INTROS).map((t) => [TOOL_META[t.tool].path, t.appName]));
 
 export function llmsTxt(): string {
-  const f = formatPackFormat(KNOWN_RELEASE_FORMATS['26.3']);
+  const f = formatPackFormat(KNOWN_RELEASE_FORMATS[LATEST]);
   const names = toolNames();
   const lines = [
     `# ${SITE_NAME}`,
     '',
     `> ${SITE_SUMMARY}`,
     '',
-    `${SITE_NAME} (${SITE_URL}) makes Minecraft texture packs (resource packs), skins and shaders in the browser. It is free, needs no account and uploads nothing: the browser downloads the game's own textures from Mojang for the chosen version, and exports a ready-to-use .zip (Java, with the correct pack.mcmeta for that version) or .mcpack (Bedrock). Java 26.3 is the default (resource pack format ${f}); every Java release back to 1.6.1 is supported, plus Bedrock.`,
+    `${SITE_NAME} (${SITE_URL}) makes Minecraft texture packs (resource packs), skins and shaders in the browser. It is free, needs no account and uploads nothing: the browser downloads the game's own textures from Mojang for the chosen version, and exports a ready-to-use .zip (Java, with the correct pack.mcmeta for that version) or .mcpack (Bedrock). Java ${LATEST} is the default (resource pack format ${f}); every Java release back to 1.6.1 is supported, plus Bedrock.`,
     '',
     '## Tools',
     '',

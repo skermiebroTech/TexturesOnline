@@ -47,7 +47,7 @@ export const INTRO: ToolIntroBody = {
       el(sub, null, 'How the glint works'),
       el('p', null, 'The game doesn’t paint the glint on: it adds the light of the glint picture on top of the item, tilted, scrolling and repeated. So bright colours shine, dark ones barely show, and black adds nothing. One flat colour gives an even shine; streaks give the moving stripes.'),
       el('p', null, strong('Java, older versions:'), ' one picture for everything, ', code('textures/misc/enchanted_item_glint.png'), '.'),
-      el('p', null, strong('Java, newer versions:'), ' ', code('misc/enchanted_glint_item.png'), ' for items, and a second picture for armour: ', code('misc/enchanted_glint_entity.png'), ', or ', code('misc/enchanted_glint_armor.png'), ' in 26.3.'),
+      el('p', null, strong('Java, newer versions:'), ' ', code('misc/enchanted_glint_item.png'), ' for items, and a second picture for armour: ', code('misc/enchanted_glint_entity.png'), ', or ', code('misc/enchanted_glint_armor.png'), ' in 26.3 and newer.'),
       el('p', null, strong('Bedrock:'), ' ', code('textures/misc/enchanted_item_glint.png'), ' for items and ', code('textures/misc/enchanted_actor_glint.png'), ' for armour and mobs.'),
       el('p', null, 'The editor opens whichever your version has. On Java 1.19 and newer, players can also slow the glint down or dim it with Glint Speed and Glint Strength in Accessibility Settings.'),
     ),

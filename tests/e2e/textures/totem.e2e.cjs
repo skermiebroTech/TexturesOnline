@@ -1,13 +1,17 @@
 // End-to-end test of the custom Totem of Undying maker in Chromium.
 // Usage: NODE_PATH=$(npm root -g) TO_FIXTURES=<dir> node tests/e2e/textures/totem.e2e.cjs [baseUrl] [--shots <dir>]
 // Builds skins on the fly (original pixel art, no game files): a 64x64 skin and a legacy 64x32
-// one. Java 26.3 game files (for the gold outline, the default skins and "Open in Texture Pack
+// one. The default Java version's game files (for the gold outline, the default skins and "Open in Texture Pack
 // Maker") come from TO_FIXTURES (client jar, routed locally) or the real network. The username
 // lookup is answered locally. With --shots, every step is captured at 1280 and 390 px, dark and light.
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { ROOT, startVite, launch, routeMojang, fixturesDir, unzip, decodePng, jarEntry } = require('./lib.cjs');
+const { ROOT, startVite, launch, routeMojang, fixturesDir, unzip, decodePng, jarEntry, defaultJava, mcmetaFor } = require('./lib.cjs');
+
+/** The default Java version the maker starts with, and the pack.mcmeta fields of a pack for it alone. */
+const V = defaultJava(fixturesDir());
+const VMETA = fixturesDir() ? mcmetaFor(fixturesDir(), V) : { min_format: 104, max_format: 104 };
 
 const argv = process.argv.slice(2);
 const baseArg = argv.find((a) => /^https?:/.test(a));
@@ -223,7 +227,7 @@ async function noOverflow(page) {
 
     await setToggle(page, 'tt-opt-outline', true);
     await page.waitForSelector('.tt-shape.is-ready', { timeout: 180000 });
-    check('gold outline: the vanilla totem of Java 26.3 is loaded', /Java 26\.3/.test(await page.textContent('.tt-shape')));
+    check(`gold outline: the vanilla totem of Java ${V} is loaded`, (await page.textContent('.tt-shape')).includes(`Java ${V}`));
     pix = await previewPixels(page);
     if (fx) {
       const vanilla = await rgba(jarEntry(fx, JAVA_PATH));
@@ -288,7 +292,7 @@ async function noOverflow(page) {
     check('Java download is a .zip named after the pack', jz.name === 'My Totem.zip', jz.name);
     check('Java zip: pack.mcmeta, pack.png and item/totem_of_undying.png only', Object.keys(zip).sort().join() === [JAVA_PATH, 'pack.mcmeta', 'pack.png'].sort().join(), Object.keys(zip).join());
     const mcmeta = json(zip['pack.mcmeta']);
-    check('pack.mcmeta for Java 26.3', JSON.stringify(mcmeta?.pack?.min_format) === '[97,1]' && mcmeta.pack.max_format === 97, JSON.stringify(mcmeta?.pack));
+    check(`pack.mcmeta for Java ${V}`, JSON.stringify(mcmeta?.pack?.min_format) === JSON.stringify(VMETA.min_format) && mcmeta.pack.max_format === VMETA.max_format, JSON.stringify(mcmeta?.pack));
     check('description names the skin', mcmeta?.pack?.description === 'Totem of Undying that looks like Red Shirt', mcmeta?.pack?.description);
     const tex = await rgba(zip[JAVA_PATH]);
     check('texture in the zip is the totem', tex.w === 16 && same(Array.from(tex.data), pix));
@@ -305,7 +309,7 @@ async function noOverflow(page) {
     await pickVersion(page, '1.10.2');
     check('1.10.2: explains totems came in 1.11 and blocks the download', /no Totem of Undying/.test(await page.textContent('.tt-hint')) && (await page.isDisabled('.tt-dl-btn')));
     await shots(page, '7-too-old');
-    await pickVersion(page, '26.3');
+    await pickVersion(page, V);
 
     // ---------------------------------------------------------------- Bedrock
     await page.click('.tt-ed-choice[data-value="bedrock"]');
@@ -409,7 +413,7 @@ async function noOverflow(page) {
     await page.waitForURL(/textures\/[0-9a-f-]+\/?$/, { timeout: 15000 });
     await page.waitForFunction(() => !!window.__tx && document.querySelector('.tx-main'), null, { timeout: 180000 });
     const opened = await page.evaluate((p) => ({ name: window.__tx.store.project.name, version: window.__tx.store.project.version, edited: window.__tx.store.isEdited(p) }), JAVA_PATH);
-    check('"Open in Texture Pack Maker" opens a project with the totem', opened.name === 'Red Shirt Totem' && opened.version === '26.3' && opened.edited, JSON.stringify(opened));
+    check('"Open in Texture Pack Maker" opens a project with the totem', opened.name === 'Red Shirt Totem' && opened.version === V && opened.edited, JSON.stringify(opened));
     await ctx.close();
   } catch (err) {
     check('no unexpected exception', false, err && err.stack ? err.stack.split('\n').slice(0, 3).join(' | ') : String(err));

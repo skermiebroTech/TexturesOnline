@@ -186,8 +186,8 @@ test('Java version list falls back to the bundled releases on any Mojang failure
   try {
     const list = await listJavaVersions();
     assert.equal(list.length, KNOWN_RELEASES.length);
-    assert.equal(list[0].id, '26.3');
-    assert.deepEqual(list[0].packFormat, { major: 97, minor: 1 });
+    assert.equal(list[0].id, '26.4');
+    assert.deepEqual(list[0].packFormat, { major: 104, minor: 0 });
   } finally {
     globalThis.fetch = realFetch;
   }

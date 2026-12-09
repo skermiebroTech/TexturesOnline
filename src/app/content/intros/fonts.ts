@@ -3,6 +3,7 @@
 
 import { el } from '../../markup';
 import { code, link, strong } from '../blocks';
+import { LATEST } from '../facts';
 import type { ToolIntroBody } from '../tools';
 
 export const INTRO: ToolIntroBody = {
@@ -24,7 +25,7 @@ export const INTRO: ToolIntroBody = {
     'Open an existing font pack (.zip or .mcpack) or start from the game’s own font of any Java version',
     'Live preview in chat, on a sign, in a book, on the title screen splash and in an item tooltip, with character widths and shadow as the game draws them',
     'Characters the font doesn’t have are marked, since the game shows them in its own font',
-    'Java resource pack (.zip) with the right pack.mcmeta and font files for 1.6.1 to 26.3, or a Bedrock .mcpack',
+    `Java resource pack (.zip) with the right pack.mcmeta and font files for 1.6.1 to ${LATEST}, or a Bedrock .mcpack`,
     'Add the font to a texture pack you are making in the Texture Pack Maker',
   ],
   features: [
@@ -76,7 +77,7 @@ export const INTRO: ToolIntroBody = {
         el(
           'p',
           null,
-          'Every Java version from 1.6.1 to 26.3 and Bedrock. Pick your version and the pack gets the files that version reads: ',
+          `Every Java version from 1.6.1 to ${LATEST} and Bedrock. Pick your version and the pack gets the files that version reads: `,
           code('font/default.json'),
           ' for 1.13 and newer, ',
           code('textures/font/ascii.png'),

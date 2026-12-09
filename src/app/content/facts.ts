@@ -4,7 +4,16 @@
 import { KNOWN_RELEASES, KNOWN_RELEASE_FORMATS, formatPackFormat } from '../../editions/java/packformats';
 
 /** The Java release the makers default to. */
-export const LATEST = '26.3';
+export const LATEST = '26.4';
+
+/** First Java release with the always-on full-screen effect that vanilla bloom needs (post_effect/end_of_frame). */
+export const BLOOM_SINCE = '26.3';
+
+/** Newest Java release Iris supports at the time of writing (the Shader Maker's limit, shaders/ui/pack-panel.ts). */
+export const IRIS_UP_TO = '26.3';
+
+/** The newest release whose pack format has a minor number ('26.3', 97.1): the guides' example of one. */
+export const MINOR_EXAMPLE: string = [...KNOWN_RELEASES].reverse().find((id) => KNOWN_RELEASE_FORMATS[id].minor > 0)!;
 
 /** Resource pack format of a Java release as written in the guides ('26.3' -> '97.1'). */
 export const F = (id: string): string => formatPackFormat(KNOWN_RELEASE_FORMATS[id]);
@@ -23,6 +32,11 @@ export function mcmetaFor(id: string, description: string): string {
   return `{\n  "pack": {\n    "description": ${JSON.stringify(description)},\n    "min_format": ${minFormat(id)},\n    "max_format": ${maxFormat(id)}\n  }\n}`;
 }
 
+/** pack.mcmeta of a pack for a range of releases from 1.21.9 on (min_format and max_format only). */
+export function mcmetaSpan(fromId: string, toId: string, description: string): string {
+  return `{\n  "pack": {\n    "description": ${JSON.stringify(description)},\n    "min_format": ${minFormat(fromId)},\n    "max_format": ${maxFormat(toId)}\n  }\n}`;
+}
+
 /** pack.mcmeta of a pack for a range of releases that starts before 1.21.9 (every field each version reads). */
 export function mcmetaRange(fromId: string, toId: string, description: string): string {
   const from = KNOWN_RELEASE_FORMATS[fromId].major;
@@ -36,9 +50,6 @@ export function mcmetaLegacy(id: string, description: string): string {
 
 /** Major and minor number of a release's pack format. */
 export const formatParts = (id: string): { major: number; minor: number } => ({ ...KNOWN_RELEASE_FORMATS[id] });
-
-/** The newest snapshot at the time of writing (not in the release table). */
-export const NEXT_SNAPSHOT = { version: '26.4', format: '98.0' };
 
 /** Default Bedrock min_engine_version of exported packs (editions/bedrock/manifest.ts, checked by a unit test). */
 export const BEDROCK_MIN_ENGINE: [number, number, number] = [1, 21, 0];

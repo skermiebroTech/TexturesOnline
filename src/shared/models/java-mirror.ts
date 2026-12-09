@@ -10,7 +10,7 @@ import { mirrorJson } from './bedrock-java';
 import type { JsonGet } from './java-models';
 
 /** Newest Java release whose shapes are used (the mirror has a branch per version). */
-export const JAVA_MIRROR_VERSION = '26.3';
+export const JAVA_MIRROR_VERSION = '26.4';
 
 const FILES = ['assets/block_definition/data.min.json', 'assets/model/data.min.json'] as const;
 

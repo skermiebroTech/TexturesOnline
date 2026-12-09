@@ -3,7 +3,7 @@
 
 import { el, type Child } from '../../app/markup';
 import { code, figure, link, strong, toolCallout } from '../../app/content/blocks';
-import { F, LATEST } from '../../app/content/facts';
+import { BLOOM_SINCE, F, IRIS_UP_TO, LATEST } from '../../app/content/facts';
 import type { IntroTool, ToolIntroText } from '../../app/content/tools';
 import { discLengths } from '../../app/content/discs';
 import { SHOTS } from './shots';
@@ -429,8 +429,8 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
           'div',
           { class: 'tool-intro-card' },
           el(sub, null, 'Wie lang darf das Lied sein?'),
-          p('In Java 1.21 und neuer hat jede Platte eine feste Länge: Die Jukebox stoppt sie eine Sekunde nach dem Ende des Originals, auch wenn deine Datei länger ist. Nimm eine Platte, die mindestens so lang ist wie dein Lied. Die Längen in Java 26.3:'),
-          discLengths('Längen der Schallplatten in Java 26.3'),
+          p(`In Java 1.21 und neuer hat jede Platte eine feste Länge: Die Jukebox stoppt sie eine Sekunde nach dem Ende des Originals, auch wenn deine Datei länger ist. Nimm eine Platte, die mindestens so lang ist wie dein Lied. Die Längen in Java ${LATEST}:`),
+          discLengths(`Längen der Schallplatten in Java ${LATEST}`),
         ),
         el(
           'div',
@@ -518,7 +518,7 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
         el(sub, null, 'So funktioniert der Glanz'),
         p('Das Spiel malt den Glanz nicht auf: Es addiert das Licht des Glanz-Bildes auf das Item, schräg, laufend und wiederholt. Deshalb leuchten helle Farben, dunkle sieht man kaum, und Schwarz fügt nichts hinzu. Eine einzige flache Farbe ergibt einen gleichmäßigen Schimmer; Streifen ergeben die wandernden Bahnen.'),
         p(strong('Java, ältere Versionen:'), ' ein Bild für alles, ', code('textures/misc/enchanted_item_glint.png'), '.'),
-        p(strong('Java, neuere Versionen:'), ' ', code('misc/enchanted_glint_item.png'), ' für Items und ein zweites Bild für Rüstungen: ', code('misc/enchanted_glint_entity.png'), ' oder in 26.3 ', code('misc/enchanted_glint_armor.png'), '.'),
+        p(strong('Java, neuere Versionen:'), ' ', code('misc/enchanted_glint_item.png'), ' für Items und ein zweites Bild für Rüstungen: ', code('misc/enchanted_glint_entity.png'), ' oder ab 26.3 ', code('misc/enchanted_glint_armor.png'), '.'),
         p(strong('Bedrock:'), ' ', code('textures/misc/enchanted_item_glint.png'), ' für Items und ', code('textures/misc/enchanted_actor_glint.png'), ' für Rüstungen und Mobs.'),
         p('Der Editor öffnet das, was deine Version hat. In Java 1.19 und neuer können Spieler den Glanz in den Barrierefreiheit-Einstellungen außerdem verlangsamen oder abschwächen.'),
       ),
@@ -1281,14 +1281,14 @@ export const TOOLS: Partial<Record<IntroTool, ToolIntroText>> = {
     lead: ['Wähle, wo du spielst, nimm ein Preset, verschiebe ein paar Regler und sieh dir eine 3D-Live-Vorschau mit Tag-Nacht-Wechsel an. Dann exportierst du ein Pack, das direkt ins Spiel kann.'],
     featureList: [
       'Iris-/OptiFine-Shaderpakete für Java: Schatten, wehende Pflanzen, Wasser, Bloom, Lichtstrahlen, Tone Mapping und Color Grading',
-      `Vanilla-Java-Shader ohne Mods: Color Grading, Vignette, Nebel und ab ${LATEST} auch Bloom`,
+      `Vanilla-Java-Shader ohne Mods: Color Grading, Vignette, Nebel und ab ${BLOOM_SINCE} auch Bloom`,
       'Vibrant-Visuals-Pakete für Bedrock: Licht, Himmel, Nebel, Wasser und Color Grading',
       'Presets, gruppierte Regler und eine 3D-Live-Vorschau mit Tag-Nacht-Wechsel',
       'Jeder erzeugte Shader wird auf Kompilierfehler geprüft',
     ],
     features: [
-      [strong('Iris-/OptiFine-Shaderpakete'), ` (Java, braucht die Mod): Sonnenschatten, wehende Pflanzen, Wasser, Bloom, Lichtstrahlen, Tone Mapping und Color Grading, alles auch im Spiel einstellbar. Iris deckt Java 1.16.5 bis ${LATEST} ab; OptiFine reicht bis 26.2.`],
-      [strong('Vanilla Java, ohne Mods:'), ` ein Ressourcenpaket, das die Shader deiner Version anpasst – für Color Grading, Vignette, Nebel und ab ${LATEST} auch Vollbild-Bloom. Braucht Java 1.17 oder neuer.`],
+      [strong('Iris-/OptiFine-Shaderpakete'), ` (Java, braucht die Mod): Sonnenschatten, wehende Pflanzen, Wasser, Bloom, Lichtstrahlen, Tone Mapping und Color Grading, alles auch im Spiel einstellbar. Iris deckt Java 1.16.5 bis ${IRIS_UP_TO} ab; OptiFine reicht bis 26.2.`],
+      [strong('Vanilla Java, ohne Mods:'), ` ein Ressourcenpaket, das die Shader deiner Version anpasst – für Color Grading, Vignette, Nebel und ab ${BLOOM_SINCE} auch Vollbild-Bloom. Braucht Java 1.17 oder neuer.`],
       [strong('Bedrock Vibrant Visuals:'), ' ein Einstellungspaket für Sonnenlicht, Himmel, Nebel, Wasser und Color Grading auf Geräten, die Vibrant Visuals unterstützen.'],
       ['Presets, gruppierte Regler und eine 3D-Live-Vorschau mit Tag-Nacht-Wechsel. Jeder erzeugte Shader wird auf Kompilierfehler geprüft.'],
     ],

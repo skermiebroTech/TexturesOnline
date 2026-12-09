@@ -136,7 +136,7 @@ export const t = defineText('shaders', {
         waving: 'Waving plants on some versions',
       },
       limits: {
-        version: 'Made for one exact version: pick yours (26.3 by default)',
+        version: 'Made for one exact version: pick yours (26.4 by default)',
         shadows: 'No sun shadows or reflections (those need Iris)',
         min: 'Needs Java 1.17 or newer',
       },
